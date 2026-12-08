@@ -58,6 +58,8 @@ endpoint `public/kontakt/wyslij.php`, wymagający działającego `mail()`.
 - `src/details.ts` — dwujęzyczne propozycje treści, wspólne lokalizacje, mapy,
   potwierdzenia danych 2027 i adresy dokumentów.
 - `src/rules.tsx` — wspólny wykaz regulaminów i ich robocze szablony.
+- `src/partner-offer.ts` — teksty podstrony „Dla partnerów” (PL i DE), zdjęcia
+  z podpisami autorów oraz temat wiadomości e-mail. Widok: `src/partner-page.tsx`.
 - `src/components.tsx` — nawigacja, stopka i wspólne elementy.
 - `src/styles.css` — typografia, układ i kolory.
 - `src/data.ts` — dane kontaktowe, partnerzy i tłumaczenia interfejsu.

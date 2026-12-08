@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate } from 'react-router'
 import { contact, labels, partnerGroups, partners, path, searchSlug } from './data'
 import type { Locale } from './data'
 import { edition, events2027, eventPath, menu2027, say } from './edition'
+import { partnerOffer } from './partner-offer'
 import { absoluteUrl, appPath, localHtml, localUrl } from './urls'
 
 const icons = {
@@ -97,6 +98,7 @@ export function Header({ lang, slug }: { lang: Locale; slug: string }) {
           <Dropdown title={say(lang, 'Program', 'Programm')} items={programItems} open={openMenu === 'program'} setOpen={open => changeMenu('program', open)} />
           <Link className="nav-link" to={path(lang, 'dla-zawodnika')} aria-current={slug === 'dla-zawodnika' ? 'page' : undefined}>{say(lang, 'Dla zawodnika', 'Für Teilnehmer')}</Link>
           <Link className="nav-link" to={path(lang, 'dla-kibica')} aria-current={slug === 'dla-kibica' ? 'page' : undefined}>{say(lang, 'Dla kibica', 'Für Zuschauer')}</Link>
+          <Link className="nav-link" to={path(lang, 'dla-partnerow')} aria-current={slug === 'dla-partnerow' ? 'page' : undefined}>{partnerOffer.menu[lang]}</Link>
         </nav>
         <div className="header__actions">
           <Link className="icon-button header__search" to={path(lang, searchSlug(lang))} aria-label={t.search}><Icon name="search" /></Link>
@@ -113,7 +115,7 @@ export function Header({ lang, slug }: { lang: Locale; slug: string }) {
         <Link to={path(lang)}>{t.home}</Link>
         <details><summary>{t.events}<Icon name="chevron" /></summary><div>{eventItems.map(item => <Link key={item.to} to={item.to} aria-current={path(lang, slug) === item.to ? 'page' : undefined}>{item.label}</Link>)}</div></details>
         <details><summary>{say(lang, 'Program', 'Programm')}<Icon name="chevron" /></summary><div>{programItems.map(item => <Link key={item.to} to={item.to} aria-current={path(lang, slug) === item.to ? 'page' : undefined}>{item.label}</Link>)}</div></details>
-        <Link to={path(lang, 'dla-zawodnika')}>{say(lang, 'Dla zawodnika', 'Für Teilnehmer')}</Link><Link to={path(lang, 'dla-kibica')}>{say(lang, 'Dla kibica', 'Für Zuschauer')}</Link>
+        <Link to={path(lang, 'dla-zawodnika')} aria-current={slug === 'dla-zawodnika' ? 'page' : undefined}>{say(lang, 'Dla zawodnika', 'Für Teilnehmer')}</Link><Link to={path(lang, 'dla-kibica')} aria-current={slug === 'dla-kibica' ? 'page' : undefined}>{say(lang, 'Dla kibica', 'Für Zuschauer')}</Link><Link to={path(lang, 'dla-partnerow')} aria-current={slug === 'dla-partnerow' ? 'page' : undefined}>{partnerOffer.menu[lang]}</Link>
         <Link to={path(lang, searchSlug(lang))}>{t.search}<Icon name="search" /></Link>
       </nav>
       <div className="mobile-menu__bottom">{language}<div className="mobile-menu__end"><Link className="button" to={path(lang, 'zapisy')}>{t.signup}</Link><FacebookLink lang={lang} /></div></div>
@@ -135,7 +137,7 @@ export function Footer({ lang }: { lang: Locale }) {
       </nav>
       <nav className="footer__group footer__information" aria-label={t.information}>
         <h2>{t.information}</h2>
-        <div className="footer__links footer__links--columns">{[{ slug: 'program', name: say(lang, 'Program weekendu', 'Wochenendprogramm') }, { slug: 'dla-zawodnika', name: say(lang, 'Dla zawodnika', 'Für Teilnehmer') }, { slug: 'dla-kibica', name: say(lang, 'Dla kibica', 'Für Zuschauer') }, { slug: 'regulaminy', name: t.rules }, { slug: 'partnerzy', name: t.partners }, { slug: 'kontakt', name: t.contact }].map(item => <Link key={item.slug} to={path(lang, item.slug)}>{item.name}</Link>)}{edition.privacy && <a href={edition.privacy.url}>{edition.privacy.name}</a>}</div>
+        <div className="footer__links footer__links--columns">{[{ slug: 'program', name: say(lang, 'Program weekendu', 'Wochenendprogramm') }, { slug: 'dla-zawodnika', name: say(lang, 'Dla zawodnika', 'Für Teilnehmer') }, { slug: 'dla-kibica', name: say(lang, 'Dla kibica', 'Für Zuschauer') }, { slug: 'dla-partnerow', name: partnerOffer.menu[lang] }, { slug: 'regulaminy', name: t.rules }, { slug: 'partnerzy', name: t.partners }, { slug: 'kontakt', name: t.contact }].map(item => <Link key={item.slug} to={path(lang, item.slug)}>{item.name}</Link>)}{edition.privacy && <a href={edition.privacy.url}>{edition.privacy.name}</a>}</div>
       </nav>
       <div className="footer__group footer__contact-group">
         <h2>{t.contact}</h2>
@@ -169,10 +171,10 @@ export function RegistrationBand({ lang }: { lang: Locale }) {
   return <section className="registration-band"><div className="shell registration-band__inner"><div><p className="eyebrow">{edition.weekend[lang]}</p><h2>{say(lang, 'Dołącz do sportowego weekendu', 'Sei beim Sportwochenende dabei')}</h2></div><Link className="button" to={path(lang, 'zapisy')}>{t.signup}</Link></div></section>
 }
 
-export function PageMeta({ title, description, lang }: { title: string; description?: string; lang: Locale }) {
+export function PageMeta({ title, description, lang, documentTitle }: { title: string; description?: string; lang: Locale; documentTitle?: string }) {
   const location = useLocation()
   useEffect(() => {
-    document.title = `${title} — Triathlon Lipiany`
+    document.title = documentTitle || `${title} — Triathlon Lipiany`
     document.documentElement.lang = lang
     const summary = description || labels[lang].lead
     document.querySelector('meta[name="description"]')?.setAttribute('content', summary)
@@ -187,12 +189,12 @@ export function PageMeta({ title, description, lang }: { title: string; descript
     document.querySelector('link[hreflang="pl"]')?.setAttribute('href', absoluteUrl(pl))
     document.querySelector('link[hreflang="de"]')?.setAttribute('href', absoluteUrl(de))
     document.querySelector('meta[property="og:url"]')?.setAttribute('content', absoluteUrl(canonical))
-  }, [title, description, lang, location.pathname])
+  }, [title, description, lang, documentTitle, location.pathname])
   return null
 }
 
-export function PageIntro({ lang, title, lead, children, centered = false, image, eyebrow, tone, meta }: { lang: Locale; title: string; lead?: string; children?: ReactNode; centered?: boolean; image?: string; eyebrow?: string; tone?: string; meta?: string }) {
-  return <section className={`page-intro${centered ? ' page-intro--centered' : ''}${image ? ' page-intro--photo' : ''}${tone ? ` page-intro--${tone}` : ''}`}><div className="shell page-intro__inner"><div className="page-intro__copy"><nav className="breadcrumb" aria-label={lang === 'pl' ? 'Nawigacja okruszkowa' : 'Brotkrümelnavigation'}><Link to={path(lang)}>{labels[lang].home}</Link><span>/</span><span>{title}</span></nav><p className="eyebrow">{eyebrow || edition.weekend[lang]}</p><h1>{title}</h1>{meta && <p className="page-intro__meta">{meta}</p>}</div>{image && <figure className="page-intro__photo"><img src={localUrl(image)} alt="" width="1400" height="934" fetchPriority="high" /><span className="discipline-stripe" aria-hidden="true"><span /><span /><span /></span></figure>}</div>{(lead || children) && <div className="shell page-intro__after">{lead && <p className="page-intro__lead">{lead}</p>}{children && <div className="page-intro__actions">{children}</div>}</div>}</section>
+export function PageIntro({ lang, title, lead, children, centered = false, image, imageSmall, imageAlt = '', credit, crumb, eyebrow, tone, meta }: { lang: Locale; title: string; lead?: string; children?: ReactNode; centered?: boolean; image?: string; imageSmall?: string; imageAlt?: string; credit?: string; crumb?: string; eyebrow?: string; tone?: string; meta?: string }) {
+  return <section className={`page-intro${centered ? ' page-intro--centered' : ''}${image ? ' page-intro--photo' : ''}${tone ? ` page-intro--${tone}` : ''}`}><div className="shell page-intro__inner"><div className="page-intro__copy"><nav className="breadcrumb" aria-label={lang === 'pl' ? 'Nawigacja okruszkowa' : 'Brotkrümelnavigation'}><Link to={path(lang)}>{labels[lang].home}</Link><span>/</span><span>{crumb || title}</span></nav><p className="eyebrow">{eyebrow || edition.weekend[lang]}</p><h1>{title}</h1>{meta && <p className="page-intro__meta">{meta}</p>}</div>{image && <figure className="page-intro__photo"><img src={localUrl(image)} srcSet={imageSmall ? `${localUrl(imageSmall)} 800w, ${localUrl(image)} 1400w` : undefined} sizes={imageSmall ? '(max-width: 767px) 100vw, 680px' : undefined} alt={imageAlt} width="1400" height="934" fetchPriority="high" />{credit && <figcaption className="page-intro__credit">{credit}</figcaption>}<span className="discipline-stripe" aria-hidden="true"><span /><span /><span /></span></figure>}</div>{(lead || children) && <div className="shell page-intro__after">{lead && <p className="page-intro__lead">{lead}</p>}{children && <div className="page-intro__actions">{children}</div>}</div>}</section>
 }
 
 export function Loading({ lang }: { lang: Locale }) { return <div className="loading shell" role="status"><span className="loading__dot" />{labels[lang].loading}</div> }

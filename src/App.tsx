@@ -7,6 +7,7 @@ import type { Locale } from './data'
 import { events2027 } from './edition'
 import { Athlete2027, ContentReviewNotice, Event2027Page, Home2027, Partners2027, Program2027, Registration2027, Rule2027Page, Rules2027, Search2027, Spectator2027 } from './edition-pages'
 import { ArticlePage, ContactPage, ContentRoute, MissingPage } from './pages'
+import { ForPartners2027 } from './partner-page'
 import { SiteMotion } from './motion'
 import { reviewContent, ruleDocuments } from './details'
 
@@ -56,6 +57,7 @@ export default function App() {
   else if (programEvent) page = <Program2027 lang={lang} event={programEvent} />
   else if (slug === 'dla-zawodnika') page = <Athlete2027 lang={lang} />
   else if (slug === 'dla-kibica') page = <Spectator2027 lang={lang} />
+  else if (slug === 'dla-partnerow') page = <ForPartners2027 lang={lang} />
   else if (slug === 'zapisy') page = <Registration2027 lang={lang} />
   else if (legacyRule && reviewContent) page = <Navigate to={`${lang === 'de' ? '/de' : ''}/regulaminy/${legacyRule.id}/`} replace />
   else if (ruleDocument && reviewContent) page = <Rule2027Page lang={lang} document={ruleDocument} />
