@@ -15,7 +15,7 @@ function documentsFor(event: EventId, variant?: string) {
 function DocumentRows({ lang, documents, heading = 'h4' }: { lang: Locale; documents: RuleDocument[]; heading?: 'h3' | 'h4' }) {
   const Heading = heading
   return <div className="document-grid">{documents.map(document => <article className={`document-card document-card--${document.event}`} key={document.id}>
-    <div className="document-card__copy"><Heading>{document.name[lang]}</Heading><div className="document-meta"><span>{document.distances}</span><span>{document.url ? '2027' : say(lang, 'Projekt 2027', 'Entwurf 2027')}</span></div></div>
+    <div className="document-card__copy"><Heading>{document.name[lang]}</Heading><div className="document-meta"><span>{document.distances}</span><span>{document.url ? say(lang, 'PDF · 2027', 'PDF auf Polnisch · 2027') : say(lang, 'Projekt 2027', 'Entwurf 2027')}</span></div></div>
     {document.url ? <a className="text-link" href={localUrl(document.url)}>{say(lang, 'Otwórz regulamin', 'Reglement öffnen')}</a> : reviewContent ? <Link className="text-link" to={path(lang, `regulaminy/${document.id}`)}>{say(lang, 'Otwórz projekt', 'Entwurf öffnen')}</Link> : pending(lang)}
   </article>)}</div>
 }

@@ -72,16 +72,18 @@ export const edition = {
   },
   resources: { triathlon: eventResources('triathlon'), 'open-water': eventResources('open-water'), bieg: eventResources('bieg'), dzieci: eventResources('dzieci') } as Record<EventId, EventResources>,
   // Program od organizatorów podaje 1000 m i 3000 m, a edycja 2026 miała
-  // 1000 m i 5000 m. Pokazujemy nowszy dokument, ale strona mówi wprost, że to
-  // czeka na potwierdzenie. Po potwierdzeniu ustaw flagę na true; gdyby jednak
-  // obowiązywało 5000 m, zmień tę tablicę, id wiersza '3000' w schedule, klucz
-  // w registration.variants oraz opis i distance wydarzenia 'open-water'.
+  // 1000 m i 5000 m. Regulamin Open Water 2027 (przekazany 8.12.2026) potwierdza
+  // 1000 m i 3000 m. Gdyby jednak obowiązywało 5000 m, zmień tę tablicę, id
+  // wiersza '3000' w schedule, klucz w registration.variants oraz opis
+  // i distance wydarzenia 'open-water'.
   openWaterDistances: ['1000', '3000'],
-  openWaterDistancesConfirmed: false,
+  openWaterDistancesConfirmed: true,
   // Program weekendu przekazany przez organizatorów (wiadomość od Macieja,
   // listopad 2026). Godziny i punkty programu przepisane bez zmian; niemieckie
   // etykiety to tłumaczenie tych samych punktów — do przejrzenia przez tłumacza.
   // Miejsca (place) nadal czekają na potwierdzenie.
+  // Regulaminy 2027 podają inne godziny Open Water, biegu i zawodów dzieci —
+  // rozbieżności opisane przy ruleDocuments w details.ts.
   schedule: [
     // --- Sobota: Open Water i Bieg nad Wądołem ---
     { id: 'ow-pakiety-1000', event: 'open-water', name: text('Odbiór pakietów Open Water 1000 m', 'Abholung der Startunterlagen Open Water 1000 m'), day: '2027-06-12', time: '8:30–9:30', place: null },

@@ -59,7 +59,9 @@ export default function App() {
   else if (slug === 'dla-kibica') page = <Spectator2027 lang={lang} />
   else if (slug === 'dla-partnerow') page = <ForPartners2027 lang={lang} />
   else if (slug === 'zapisy') page = <Registration2027 lang={lang} />
-  else if (legacyRule && reviewContent) page = <Navigate to={`${lang === 'de' ? '/de' : ''}/regulaminy/${legacyRule.id}/`} replace />
+  else if (legacyRule && reviewContent && !legacyRule.url) page = <Navigate to={`${lang === 'de' ? '/de' : ''}/regulaminy/${legacyRule.id}/`} replace />
+  // Gotowy regulamin (PDF) zastępuje roboczy szablon; stary adres prowadzi do wykazu.
+  else if (ruleDocument?.url) page = <Navigate to={`${path(lang, 'regulaminy')}#rules-${ruleDocument.event}`} replace />
   else if (ruleDocument && reviewContent) page = <Rule2027Page lang={lang} document={ruleDocument} />
   else if (slug === 'regulaminy') page = <Rules2027 lang={lang} />
   else if (slug === 'partnerzy') page = <Partners2027 lang={lang} />

@@ -148,14 +148,25 @@ export interface RuleDocument {
   distances: string
   proposedLimit: string | null
 }
+// Regulaminy 2027 przekazane 8.12.2026 (PDF, public/assets/pdf/regulaminy-2027/).
+// Uwaga — rozbieżność z programem weekendu w edition.ts (wiadomość od Macieja,
+// listopad 2026). Regulaminy podają godziny identyczne jak w 2026 r., więc
+// harmonogram strony NIE został zmieniony; czeka na decyzję organizatora:
+// - Open Water: start 1000 m 13:00 i 3000 m 14:00, limit 3000 m 2:15
+//   (program: 10:00 / 11:00, proponowany koniec limitu 3000 m 12:30);
+// - Bieg nad Wądołem: start 17:00, biuro 15:00–16:30 (program: 13:30, 10:30–12:45);
+// - dzieci: start 10:00, biuro sob. 17:00–19:00 i niedz. 8:30–9:30
+//   (program: 9:30, niedz. 7:00–8:30).
+// Sztafety sprint mają w regulaminie adres organizatora ul. Barlinecka 3J,
+// pozostałe dokumenty — ul. Przywodzie 19.
 export const ruleDocuments: RuleDocument[] = [
-  { id: 'sprint', event: 'triathlon', name: t('Sprint 4:18:4', 'Sprint 4:18:4'), source: 'https://triathlon-lipiany.pl/regulaminy/#yf55', url: null, startId: 'sprint', distances: '400 m / 18 km / 4 km', proposedLimit: '100 min' },
-  { id: 'olimpijka', event: 'triathlon', name: t('Olimpijka', 'Olympische Distanz'), source: 'https://triathlon-lipiany.pl/regulaminy/#w7bb', url: null, startId: 'olimpijka', distances: '1500 m / 40 km / 10 km', proposedLimit: '255 min' },
-  { id: 'sztafeta-sprint', event: 'triathlon', name: t('Sztafeta sprint', 'Sprintstaffel'), source: 'https://triathlon-lipiany.pl/regulaminy/#x63a', url: null, startId: 'sprint', distances: '400 m / 18 km / 4 km', proposedLimit: null },
-  { id: 'sztafeta-olimpijska', event: 'triathlon', name: t('Sztafeta olimpijska', 'Olympische Staffel'), source: 'https://triathlon-lipiany.pl/regulaminy/#yd23', url: null, startId: 'olimpijka', distances: '1500 m / 40 km / 10 km', proposedLimit: '255 min' },
-  { id: 'open-water', event: 'open-water', name: t('Wądół Open Water — 1000 m i 3000 m', 'Wądół Open Water — 1000 m und 3000 m'), source: 'https://triathlon-lipiany.pl/wp-content/uploads/2026/03/Wadol-Open-Water2.pdf', url: null, startId: '1000', distances: '1000 m / 3000 m', proposedLimit: '40 min / 90 min' },
-  { id: 'bieg', event: 'bieg', name: t('Bieg nad Wądołem', 'Lauf am Wądół'), source: 'https://triathlon-lipiany.pl/wp-content/uploads/2026/06/Regulamin-Bieg-nad-Wadolem-2026.pdf', url: null, startId: 'bieg', distances: runningDistance, proposedLimit: '75 min' },
-  { id: 'dzieci', event: 'dzieci', name: t('Triathlon dzieci i młodzieży', 'Kinder- und Jugendtriathlon'), source: 'https://triathlon-lipiany.pl/wp-content/uploads/2025/11/REGULAMIN-Tri-dzieci-i-Modziez-2026.pdf', url: null, startId: 'dzieci', distances: `${childrenCourse.swim} / ${childrenCourse.bike} / ${childrenCourse.run}`, proposedLimit: null },
+  { id: 'sprint', event: 'triathlon', name: t('Sprint 4:18:4', 'Sprint 4:18:4'), source: 'https://triathlon-lipiany.pl/regulaminy/#yf55', url: '/assets/pdf/regulaminy-2027/regulamin-2027-sprint.pdf', startId: 'sprint', distances: '400 m / 18 km / 4 km', proposedLimit: '100 min' },
+  { id: 'olimpijka', event: 'triathlon', name: t('Olimpijka', 'Olympische Distanz'), source: 'https://triathlon-lipiany.pl/regulaminy/#w7bb', url: '/assets/pdf/regulaminy-2027/regulamin-2027-olimpijka.pdf', startId: 'olimpijka', distances: '1500 m / 40 km / 10 km', proposedLimit: '255 min' },
+  { id: 'sztafeta-sprint', event: 'triathlon', name: t('Sztafeta sprint', 'Sprintstaffel'), source: 'https://triathlon-lipiany.pl/regulaminy/#x63a', url: '/assets/pdf/regulaminy-2027/regulamin-2027-sztafeta-sprint.pdf', startId: 'sprint', distances: '400 m / 18 km / 4 km', proposedLimit: null },
+  { id: 'sztafeta-olimpijska', event: 'triathlon', name: t('Sztafeta olimpijska', 'Olympische Staffel'), source: 'https://triathlon-lipiany.pl/regulaminy/#yd23', url: '/assets/pdf/regulaminy-2027/regulamin-2027-sztafeta-olimpijska.pdf', startId: 'olimpijka', distances: '1500 m / 40 km / 10 km', proposedLimit: '255 min' },
+  { id: 'open-water', event: 'open-water', name: t('Wądół Open Water — 1000 m i 3000 m', 'Wądół Open Water — 1000 m und 3000 m'), source: 'https://triathlon-lipiany.pl/wp-content/uploads/2026/03/Wadol-Open-Water2.pdf', url: '/assets/pdf/regulaminy-2027/regulamin-2027-open-water.pdf', startId: '1000', distances: '1000 m / 3000 m', proposedLimit: '40 min / 90 min' },
+  { id: 'bieg', event: 'bieg', name: t('Bieg nad Wądołem', 'Lauf am Wądół'), source: 'https://triathlon-lipiany.pl/wp-content/uploads/2026/06/Regulamin-Bieg-nad-Wadolem-2026.pdf', url: '/assets/pdf/regulaminy-2027/regulamin-2027-bieg-nad-wadolem.pdf', startId: 'bieg', distances: runningDistance, proposedLimit: '75 min' },
+  { id: 'dzieci', event: 'dzieci', name: t('Triathlon dzieci i młodzieży', 'Kinder- und Jugendtriathlon'), source: 'https://triathlon-lipiany.pl/wp-content/uploads/2025/11/REGULAMIN-Tri-dzieci-i-Modziez-2026.pdf', url: '/assets/pdf/regulaminy-2027/regulamin-2027-triathlon-dzieci.pdf', startId: 'dzieci', distances: `${childrenCourse.swim} / ${childrenCourse.bike} / ${childrenCourse.run}`, proposedLimit: null },
 ]
 
 export const archivalVideo = '/assets/bieg-nad-wadolem-archiwum.mp4'

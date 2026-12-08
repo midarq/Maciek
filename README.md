@@ -75,7 +75,9 @@ Potwierdzenia tras, lokalizacji, sprzętu i świadczeń są oddzielne w
 `confirmations` w `src/details.ts`. Dopóki pozostają `false`, propozycje nie
 pojawiają się w zwykłym buildzie. Gotowe, zatwierdzone regulaminy należy
 przypisać do `ruleDocuments[].url`; ten sam adres jest używany na podstronach
-zawodów, w programie i w informacjach dla zawodnika. Archiwalne dokumenty 2026
+zawodów, w programie i w informacjach dla zawodnika. Regulaminy 2027 (PDF) leżą
+w `public/assets/pdf/regulaminy-2027/`; dla dokumentu z plikiem roboczy szablon
+nie jest już wyświetlany, a jego dawny adres prowadzi do wykazu regulaminów. Archiwalne dokumenty 2026
 są wyłącznie źródłem dla roboczych szablonów; nie są oznaczone jako regulaminy 2027.
 Fonty są hostowane lokalnie; ich licencje znajdują się w `public/assets/fonts/`.
 
