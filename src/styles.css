@@ -1138,3 +1138,11 @@ h4, h5, h6 { font-size: var(--title-sm); }
   .partner-contact .button-row .button { width: 100%; }
   .subpage .partner-current .text-link { font-size: 18px; }
 }
+
+/* Najważniejsze ustalenia z regulaminu pod dokumentem (rule-facts.ts). */
+.subpage .document-card .rule-facts { grid-column: 1 / -1; margin: 0; }
+.subpage .rule-facts > div { grid-template-columns: minmax(0, 10.5rem) minmax(0, 1fr); padding-block: 10px; }
+.subpage .rule-facts dt, .subpage .rule-facts dd { font-size: 15px; line-height: 1.45; }
+@media (max-width: 767px) {
+  .subpage .rule-facts > div { grid-template-columns: 1fr; gap: 2px; }
+}

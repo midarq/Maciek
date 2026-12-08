@@ -37,6 +37,8 @@ export interface EventResources {
 }
 function eventResources(id: EventId): EventResources {
   const routeArea = { triathlon: 'triathlonRoutes', dzieci: 'childrenRoute', 'open-water': 'openWaterRoute', bieg: 'runningRoute' } as const
+  const equipmentArea = { triathlon: 'triathlonEquipment', dzieci: 'childrenEquipment', 'open-water': 'openWaterEquipment', bieg: 'runningEquipment' } as const
+  const packageArea = { triathlon: 'triathlonPackage', dzieci: 'childrenPackage', 'open-water': 'openWaterPackage', bieg: 'runningPackage' } as const
   const startPlace = id === 'triathlon' || id === 'dzieci' ? places.beach : id === 'bieg' ? places.mgok : places.openWaterStart
   return {
     startPlace: showDetail('locations') ? startPlace : null,
@@ -44,8 +46,8 @@ function eventResources(id: EventId): EventResources {
     maps: id === 'triathlon' && showDetail('triathlonRoutes') ? routeMaps.filter(map => map.variant !== '1000')
       : id === 'open-water' && showDetail('openWater1000Route') ? routeMaps.filter(map => map.variant === '1000') : [],
     rules: null,
-    equipment: showDetail('equipment') ? equipment[id] : null,
-    package: showDetail('packages') ? packages[id] : null,
+    equipment: showDetail(equipmentArea[id]) ? equipment[id] : null,
+    package: showDetail(packageArea[id]) ? packages[id] : null,
   }
 }
 

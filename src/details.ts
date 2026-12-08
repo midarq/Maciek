@@ -11,15 +11,27 @@ export const confirmations = {
   locations: false,
   triathlonRoutes: false,
   childrenRoute: false,
-  childrenCategories: false,
-  guardianRules: false,
+  // Kategorie, roczniki i dystanse dzieci, zasady dla opiekunów, dystans biegu
+  // i skład sztafet potwierdzają regulaminy 2027 (8.12.2026).
+  childrenCategories: true,
+  guardianRules: true,
   openWaterRoute: false,
   openWater1000Route: false,
   runningRoute: false,
-  runningDistance: false,
-  relayFormat: false,
-  equipment: false,
-  packages: false,
+  runningDistance: true,
+  relayFormat: true,
+  // Sprzęt i pakiety potwierdzamy osobno dla każdych zawodów: regulaminy 2027
+  // opisują zasady sprzętu Open Water oraz świadczenia biegu i zawodów dzieci.
+  // Pakiet triathlonu (punkty odżywcze, posiłek) i Open Water (napoje, owoce)
+  // nie wynika z regulaminów — czeka na organizatora.
+  triathlonEquipment: false,
+  openWaterEquipment: true,
+  runningEquipment: false,
+  childrenEquipment: false,
+  triathlonPackage: false,
+  openWaterPackage: false,
+  runningPackage: true,
+  childrenPackage: true,
 } satisfies Record<string, boolean>
 export const showDetail = (area: keyof typeof confirmations) => reviewContent || confirmations[area]
 export const runningDistance = '~8 km'
@@ -82,7 +94,7 @@ export const routeDescriptions: Record<EventId, Localized> = {
 
 export const equipment: Record<EventId, Localized[]> = {
   triathlon: [t('Przygotuj strój pływacki, okularki, sprawny rower, kask i buty biegowe. Do biura zawodów zabierz dokument ze zdjęciem. Zasady stosowania pianki, oznaczenia sprzętu i umieszczenia numeru startowego znajdziesz w regulaminie swojego dystansu.', 'Bringe Schwimmbekleidung, Schwimmbrille, ein funktionstüchtiges Fahrrad, Helm und Laufschuhe mit. Für das Wettkampfbüro brauchst du einen Lichtbildausweis. Die Ausschreibung enthält die Regeln für Neoprenanzüge sowie die Kennzeichnung von Ausrüstung und Startnummer.')],
-  'open-water': [t('Zabierz okularki i strój dopasowany do wybranej klasyfikacji. Przed startem sprawdź w regulaminie zasady dotyczące pianki, czepka i bojki oraz sposób odbioru chipa pomiarowego.', 'Bringe eine Schwimmbrille und für deine Wertungsklasse geeignete Schwimmbekleidung mit. Die Regeln für Neoprenanzug, Badekappe, Boje und die Ausgabe des Zeitmesschips findest du in der Ausschreibung.')],
+  'open-water': [t('W klasyfikacji OW startujesz wyłącznie w stroju tekstylnym, a w klasyfikacji TRI — w piance. Możesz użyć okularków pływackich, klipsa na nos i zatyczek do uszu. Sprzęt pomocniczy, taki jak bojka, deska czy łapki, jest niedozwolony. Organizator nie zapewnia szatni.', 'In der Wertung OW startest du ausschließlich in textiler Schwimmbekleidung, in der Wertung TRI im Neoprenanzug. Erlaubt sind Schwimmbrille, Nasenklammer und Ohrstöpsel. Hilfsmittel wie Boje, Brett oder Paddles sind nicht erlaubt. Der Veranstalter stellt keine Umkleiden zur Verfügung.')],
   bieg: [t('Wybierz obuwie odpowiednie do biegu w terenie. Zabierz do biura dokumenty wymagane przez regulamin. Numer startowy otrzymasz przy odbiorze pakietu.', 'Wähle Schuhe, die für das Laufen im Gelände geeignet sind. Bringe die in der Ausschreibung genannten Unterlagen mit. Du erhältst deine Startnummer bei der Abholung der Startunterlagen.')],
   dzieci: [t('Przygotujcie strój pływacki, okularki, rower, kask, buty do biegania i dokument potwierdzający wiek dziecka. Przy odbiorze pakietu rodzic lub opiekun prawny podpisuje zgodę według zasad regulaminu.', 'Bringt Schwimmbekleidung, Schwimmbrille, Fahrrad, Helm, Laufschuhe und einen Altersnachweis des Kindes mit. Die Einwilligung unterschreibt ein Elternteil oder eine erziehungsberechtigte Person bei der Abholung der Startunterlagen im Wettkampfbüro.')],
 }
@@ -90,7 +102,7 @@ export const equipment: Record<EventId, Localized[]> = {
 export const packages: Record<EventId, Localized[]> = {
   triathlon: [t('W pakiecie otrzymasz numery startowe. Na zawodach działa elektroniczny pomiar czasu. Na trasie rowerowej i biegowej przewidziane są punkty odżywcze. Na mecie otrzymasz medal finiszera, a po starcie będzie dostępny posiłek regeneracyjny.', 'Das Startpaket enthält die Startnummern. Die Zeitmessung erfolgt elektronisch. Auf der Rad- und Laufstrecke gibt es Verpflegungsstellen. Im Ziel erhältst du eine Finisher-Medaille. Nach dem Wettkampf gibt es eine Mahlzeit zur Regeneration.')],
   'open-water': [t('Podczas zawodów działa elektroniczny pomiar czasu. Po zakończeniu wyścigu dla uczestników przewidziane są napoje i owoce. Zawodnicy, którzy ukończą wyścig, otrzymają pamiątkowy medal.', 'Die Zeitmessung erfolgt elektronisch. Nach dem Wettkampf stehen Getränke und Obst bereit. Wer das Rennen beendet, erhält eine Finisher-Medaille.')],
-  bieg: [t('Przed startem otrzymasz numer startowy. Czas zostanie zmierzony elektronicznie, a po ukończeniu biegu otrzymasz medal. Na mecie przewidziane są napoje i owoce.', 'Deine Startnummer erhältst du vor dem Lauf. Die Zeitmessung erfolgt elektronisch. Im Ziel erhältst du eine Finisher-Medaille. Getränke und Obst stehen im Zielbereich bereit.')],
+  bieg: [t('Przed startem otrzymasz numer startowy. Czas zostanie zmierzony elektronicznie, a po ukończeniu biegu otrzymasz medal. Organizator zapewnia też owoce i wodę.', 'Deine Startnummer erhältst du vor dem Lauf. Die Zeitmessung erfolgt elektronisch. Im Ziel erhältst du eine Finisher-Medaille. Der Veranstalter stellt außerdem Obst und Wasser bereit.')],
   dzieci: [t('Pakiet młodego zawodnika obejmuje numery startowe, czepek i posiłek regeneracyjny. Każdy zawodnik, który ukończy zawody, otrzyma medal.', 'Das Startpaket enthält die Startnummern, eine Badekappe und eine Mahlzeit zur Regeneration. Wer den Wettkampf beendet, erhält eine Medaille.')],
 }
 
@@ -120,8 +132,8 @@ export const relayVariants = [
   t('Sprint: 400 m pływania, 18 km na rowerze i 4 km biegu.', 'Sprint: 400 m Schwimmen, 18 km Radfahren und 4 km Laufen.'),
   t('Olimpijka: 1500 m pływania, 40 km na rowerze i 10 km biegu.', 'Olympische Distanz: 1500 m Schwimmen, 40 km Radfahren und 10 km Laufen.'),
 ]
-export const relayTeam = t('Sztafeta liczy trzy osoby. Każdy zawodnik pokonuje jeden etap. Przy zgłoszeniu drużyny wskażcie, kto płynie, kto jedzie na rowerze i kto biegnie.', 'Ein Team besteht aus drei Personen. Jede Person übernimmt eine Disziplin. Gebt bei der Teamanmeldung an, wer schwimmt, wer Rad fährt und wer läuft.')
-export const guardianRules = t('Do startu dziecka potrzebna jest pisemna zgoda rodzica lub opiekuna prawnego. Zgodę podpisuje się w biurze zawodów przy odbiorze pakietu. Zabierzcie legitymację szkolną lub inny dokument dziecka pozwalający potwierdzić jego wiek. Zasady towarzyszenia dziecku na poszczególnych etapach podamy w regulaminie zawodów.', 'Für den Start ist die schriftliche Einwilligung eines Elternteils oder einer erziehungsberechtigten Person erforderlich. Sie wird bei der Abholung der Startunterlagen im Wettkampfbüro unterschrieben. Bitte bringt einen Schülerausweis oder einen anderen Altersnachweis des Kindes mit. Die Regeln zur Begleitung auf der Strecke stehen in der Ausschreibung.')
+export const relayTeam = t('Drużyna składa się z trzech osób, bez względu na płeć i wiek: jedna osoba płynie, druga jedzie na rowerze, a trzecia biegnie.', 'Ein Team besteht aus drei Personen, unabhängig von Geschlecht und Alter: Eine Person schwimmt, die zweite fährt Rad und die dritte läuft.')
+export const guardianRules = t('Dziecko startuje za pisemną zgodą rodzica lub opiekuna prawnego. Opiekun podpisuje zgodę w biurze zawodów przy odbiorze pakietu startowego. Podczas weryfikacji w biurze zawodnik powinien mieć legitymację szkolną lub inny dokument potwierdzający dane i wiek. Zawody mają charakter rodzinny: mogą w nich wystartować także dorośli, rodzice i opiekunowie, ale nie są klasyfikowani.', 'Kinder starten mit schriftlicher Einwilligung eines Elternteils oder einer erziehungsberechtigten Person. Die Einwilligung wird bei der Abholung der Startunterlagen im Wettkampfbüro unterschrieben. Zur Überprüfung im Wettkampfbüro brauchen die Kinder einen Schülerausweis oder ein anderes Dokument, das Personalien und Alter bestätigt. Es ist ein Familienwettkampf: Auch Erwachsene, Eltern und Betreuer können starten, werden aber nicht gewertet.')
 const childrenCourse = { swim: '100 m', bike: '6 km', run: '1 km', time: null }
 export const childrenCategories = [
   { name: t('Dzieci', 'Kinder'), age: '8–10', birthYears: '2017–2019', ...childrenCourse },
@@ -159,6 +171,8 @@ export interface RuleDocument {
 //   (program: 9:30, niedz. 7:00–8:30).
 // Sztafety sprint mają w regulaminie adres organizatora ul. Barlinecka 3J,
 // pozostałe dokumenty — ul. Przywodzie 19.
+// Najważniejsze ustalenia z regulaminów (opłaty, limity, warunki udziału)
+// są w rule-facts.ts i pokazują się pod dokumentami na stronach zawodów.
 export const ruleDocuments: RuleDocument[] = [
   { id: 'sprint', event: 'triathlon', name: t('Sprint 4:18:4', 'Sprint 4:18:4'), source: 'https://triathlon-lipiany.pl/regulaminy/#yf55', url: '/assets/pdf/regulaminy-2027/regulamin-2027-sprint.pdf', startId: 'sprint', distances: '400 m / 18 km / 4 km', proposedLimit: '100 min' },
   { id: 'olimpijka', event: 'triathlon', name: t('Olimpijka', 'Olympische Distanz'), source: 'https://triathlon-lipiany.pl/regulaminy/#w7bb', url: '/assets/pdf/regulaminy-2027/regulamin-2027-olimpijka.pdf', startId: 'olimpijka', distances: '1500 m / 40 km / 10 km', proposedLimit: '255 min' },

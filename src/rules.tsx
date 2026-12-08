@@ -6,22 +6,25 @@ import type { EventId } from './edition'
 import { reviewContent, ruleDocuments } from './details'
 import type { RuleDocument } from './details'
 import { localUrl } from './urls'
+import { ruleFacts } from './rule-facts'
 
 type Props = { lang: Locale; event: EventId; variant?: string }
 const pending = (lang: Locale) => <span className="table-placeholder">{say(lang, 'Do uzupełnienia', 'Wird ergänzt')}</span>
 function documentsFor(event: EventId, variant?: string) {
   return ruleDocuments.filter(document => document.event === event && (!variant || document.id === variant))
 }
-function DocumentRows({ lang, documents, heading = 'h4' }: { lang: Locale; documents: RuleDocument[]; heading?: 'h3' | 'h4' }) {
+function DocumentRows({ lang, documents, heading = 'h4', facts = false }: { lang: Locale; documents: RuleDocument[]; heading?: 'h3' | 'h4'; facts?: boolean }) {
   const Heading = heading
   return <div className="document-grid">{documents.map(document => <article className={`document-card document-card--${document.event}`} key={document.id}>
     <div className="document-card__copy"><Heading>{document.name[lang]}</Heading><div className="document-meta"><span>{document.distances}</span><span>{document.url ? say(lang, 'PDF · 2027', 'PDF auf Polnisch · 2027') : say(lang, 'Projekt 2027', 'Entwurf 2027')}</span></div></div>
     {document.url ? <a className="text-link" href={localUrl(document.url)}>{say(lang, 'Otwórz regulamin', 'Reglement öffnen')}</a> : reviewContent ? <Link className="text-link" to={path(lang, `regulaminy/${document.id}`)}>{say(lang, 'Otwórz projekt', 'Entwurf öffnen')}</Link> : pending(lang)}
+    {facts && document.url && ruleFacts[document.id] && <dl className="detail-list rule-facts">{ruleFacts[document.id].map(fact => <div key={fact.label.pl}><dt>{fact.label[lang]}</dt><dd>{fact.value[lang]}</dd></div>)}</dl>}
   </article>)}</div>
 }
-export function RulesFor({ lang, event, variant }: Props) {
+// facts: pod dokumentem lista najważniejszych ustaleń z regulaminu (rule-facts.ts).
+export function RulesFor({ lang, event, variant, facts = false }: Props & { facts?: boolean }) {
   const approved = edition.resources[event].rules
-  return approved ? <a className="text-link" href={localUrl(approved.url)}>{approved.name[lang]}</a> : <DocumentRows lang={lang} documents={documentsFor(event, variant)} />
+  return approved ? <a className="text-link" href={localUrl(approved.url)}>{approved.name[lang]}</a> : <DocumentRows lang={lang} documents={documentsFor(event, variant)} facts={facts} />
 }
 
 export function RuleDocumentArticle({ lang, document }: { lang: Locale; document: RuleDocument }) {
