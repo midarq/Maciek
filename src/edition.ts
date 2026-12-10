@@ -64,12 +64,23 @@ export const events2027: Event2027[] = [
 export const edition = {
   year: 2027,
   weekend: text('12–13 czerwca 2027', '12.–13. Juni 2027'),
-  days: [{ date: '2027-06-12', name: text('Sobota, 12 czerwca', 'Samstag, 12. Juni') }, { date: '2027-06-13', name: text('Niedziela, 13 czerwca', 'Sonntag, 13. Juni') }],
+  // title: nagłówek dnia w programie weekendu; notes: informacje pod tabelą
+  // (**…** — wyróżnienie). Niedziela według dokumentu organizatora z 10.12.2026.
+  days: [
+    { date: '2027-06-12', name: text('Sobota, 12 czerwca', 'Samstag, 12. Juni') },
+    { date: '2027-06-13', name: text('Niedziela, 13 czerwca', 'Sonntag, 13. Juni'), title: text('Niedziela, 13 czerwca 2027 — Triathlon Lipiany', 'Sonntag, 13. Juni 2027 — Triathlon Lipiany'), notes: [
+      text('Dzieci i młodzież muszą zakończyć wstawianie rowerów oraz przygotowania odpowiednio wcześniej, aby stawić się na odprawie o **9:30**.', 'Kinder und Jugendliche müssen ihre Räder rechtzeitig in die Wechselzone bringen und die Vorbereitungen so früh abschließen, dass sie um **9:30 Uhr** bei der Wettkampfbesprechung sind.'),
+      text('Limit ukończenia olimpijki i sztafet olimpijskich wynosi **4 godziny od startu**.', 'Das Zeitlimit für die olympische Distanz und die olympischen Staffeln beträgt **4 Stunden ab dem Start**.'),
+      text('Pakiety na wszystkie niedzielne konkurencje można odebrać również **w sobotę, 12 czerwca, w godzinach 17:00–20:00**, w Hali Sportowej przy ul. Kopernika 9 w Lipianach.', 'Die Startunterlagen für alle Wettkämpfe am Sonntag können auch **am Samstag, 12. Juni, von 17:00 bis 20:00 Uhr** in der Sporthalle an der ul. Kopernika 9 in Lipiany abgeholt werden.'),
+    ] },
+  ] as { date: string; name: Localized; title?: Localized; notes?: Localized[] }[],
   location: 'Lipiany',
   heroImage: '/assets/img/home-hero-panorama.webp',
   heroMobileImage: '/assets/img/home-hero-triathlon.webp',
   registration: {
-    events: { triathlon: null, 'open-water': null, bieg: null, dzieci: null } as Record<EventId, string | null>,
+    // Strony zapisów w Foxterze (przekazane 10.12.2026). Zapisy dzieci są na
+    // stronie triathlonu, razem z pozostałymi dystansami niedzieli.
+    events: { triathlon: 'https://foxter-sport.pl/triathlon-lipiany-2027', 'open-water': 'https://foxter-sport.pl/wado-open-water-2027', bieg: 'https://foxter-sport.pl/bieg-nad-wadolem-2027', dzieci: 'https://foxter-sport.pl/triathlon-lipiany-2027' } as Record<EventId, string | null>,
     variants: { sprint: null, olimpijka: null, sztafety: null, dzieci: null, '1000': null, '3000': null } as Record<string, string | null>,
   },
   resources: { triathlon: eventResources('triathlon'), 'open-water': eventResources('open-water'), bieg: eventResources('bieg'), dzieci: eventResources('dzieci') } as Record<EventId, EventResources>,
@@ -83,9 +94,13 @@ export const edition = {
   // Program weekendu przekazany przez organizatorów (wiadomość od Macieja,
   // listopad 2026). Godziny i punkty programu przepisane bez zmian; niemieckie
   // etykiety to tłumaczenie tych samych punktów — do przejrzenia przez tłumacza.
-  // Miejsca (place) nadal czekają na potwierdzenie.
-  // Regulaminy 2027 podają inne godziny Open Water, biegu i zawodów dzieci —
-  // rozbieżności opisane przy ruleDocuments w details.ts.
+  // Miejsca (place) soboty nadal czekają na potwierdzenie.
+  // Niedziela: 19 pozycji z miejscami według dokumentu organizatora z 10.12.2026
+  // („Triathlon Lipiany 2027 — harmonogram”); sztafety startują razem
+  // z olimpijką (11:00) i dystansem 4:18:4 (11:45), bez osobnego wiersza.
+  // Regulaminy 2027 (PDF) podają inne godziny Open Water, biegu i zawodów dzieci
+  // oraz limit olimpijki 4 h 15 min — rozbieżności opisane przy ruleDocuments
+  // w details.ts.
   schedule: [
     // --- Sobota: Open Water i Bieg nad Wądołem ---
     { id: 'ow-pakiety-1000', event: 'open-water', name: text('Odbiór pakietów Open Water 1000 m', 'Abholung der Startunterlagen Open Water 1000 m'), day: '2027-06-12', time: '8:30–9:30', place: null },
@@ -107,25 +122,28 @@ export const edition = {
     { id: 'festyn-dzieci', event: 'weekend', name: text('Proponowane biegi dzieci w ramach festynu', 'Geplante Kinderläufe im Rahmen des Festes'), day: '2027-06-12', time: '15:30–16:15', place: null },
     { id: 'spotkanie', event: 'weekend', name: text('Główny program festynu', 'Hauptprogramm des Festes'), day: '2027-06-12', time: 'od 16:00', place: null },
     // --- Niedziela: Triathlon Lipiany ---
-    { id: 'tri-pakiety-dzieci', event: 'dzieci', name: text('Odbiór pakietów dzieci i młodzieży', 'Abholung der Startunterlagen für Kinder und Jugendliche'), day: '2027-06-13', time: '7:00–8:30', place: null },
-    { id: 'triathlon-office', event: 'triathlon', name: text('Odbiór pakietów dorosłych i sztafet', 'Abholung der Startunterlagen für Erwachsene und Staffeln'), day: '2027-06-13', time: '7:00–9:30', place: null },
-    { id: 'triathlon-rowery', event: 'triathlon', name: text('Wstawianie rowerów do strefy zmian', 'Räder in die Wechselzone bringen'), day: '2027-06-13', time: '7:15–9:00', place: null },
-    { id: 'dzieci-odprawa', event: 'dzieci', name: text('Odprawa dzieci i opiekunów', 'Wettkampfbesprechung für Kinder und Betreuer'), day: '2027-06-13', time: '9:15', place: null },
-    { id: 'dzieci', event: 'dzieci', name: text('Początek rywalizacji dzieci i młodzieży', 'Beginn des Kinder- und Jugendtriathlons'), day: '2027-06-13', time: '9:30', place: null },
-    { id: 'dzieci-dekoracja', event: 'dzieci', name: text('Dekoracja dzieci; dodatkowe okno wstawiania rowerów dorosłych po zwolnieniu strefy', 'Siegerehrung Kinder; zusätzliches Zeitfenster für Räder der Erwachsenen, sobald die Wechselzone frei ist'), day: '2027-06-13', time: '10:30–10:45', place: null },
-    { id: 'triathlon-odprawa', event: 'triathlon', name: text('Odprawa olimpijki', 'Wettkampfbesprechung olympische Distanz'), day: '2027-06-13', time: '10:45', place: null },
-    { id: 'olimpijka', event: 'triathlon', name: text('Start olimpijki i sztafet: 1500 m / 40 km / 10 km', 'Start olympische Distanz und Staffeln: 1500 m / 40 km / 10 km'), day: '2027-06-13', time: '11:00', place: null },
-    { id: 'sztafety', event: 'triathlon', name: text('Start sztafet', 'Staffelstart'), day: '2027-06-13', time: '11:00 / 12:00', place: null },
-    { id: 'sprint-odprawa', event: 'triathlon', name: text('Odprawa krótkiego dystansu', 'Wettkampfbesprechung kurze Distanz'), day: '2027-06-13', time: '11:45', place: null },
-    { id: 'sprint', event: 'triathlon', name: text('Start 4:18:4 i sztafet: 400 m / 18 km / 4 km', 'Start 4:18:4 und Staffeln: 400 m / 18 km / 4 km'), day: '2027-06-13', time: '12:00', place: null },
-    { id: 'sprint-limit', event: 'triathlon', name: text('Koniec limitu sprintu indywidualnego', 'Ende des Zeitlimits für den Einzelsprint'), day: '2027-06-13', time: '13:40', place: null },
-    { id: 'sprint-dekoracja', event: 'triathlon', name: text('Dekoracja 4:18:4 i sztafet krótkich', 'Siegerehrung 4:18:4 und kurze Staffeln'), day: '2027-06-13', time: '14:00–14:30', place: null },
-    { id: 'olimpijka-limit', event: 'triathlon', name: text('Koniec limitu olimpijki', 'Ende des Zeitlimits der olympischen Distanz'), day: '2027-06-13', time: '15:15', place: null },
-    { id: 'olimpijka-dekoracja', event: 'triathlon', name: text('Dekoracja olimpijki i sztafet', 'Siegerehrung olympische Distanz und Staffeln'), day: '2027-06-13', time: '15:30–16:00', place: null },
-    { id: 'weekend-zakonczenie', event: 'weekend', name: text('Zakończenie sportowego weekendu', 'Abschluss des Sportwochenendes'), day: '2027-06-13', time: '16:00', place: null },
-    { id: 'triathlon-rowery-odbior', event: 'triathlon', name: text('Odbiór rowerów ze strefy zmian', 'Räder aus der Wechselzone abholen'), day: '2027-06-13', time: 'do 16:30', place: null },
+    { id: 'tri-pakiety-dzieci', event: 'dzieci', name: text('Odbiór pakietów dzieci i młodzieży', 'Abholung der Startunterlagen für Kinder und Jugendliche'), day: '2027-06-13', time: '7:00–8:45', place: places.office },
+    { id: 'triathlon-office', event: 'triathlon', name: text('Odbiór pakietów dorosłych i sztafet', 'Abholung der Startunterlagen für Erwachsene und Staffeln'), day: '2027-06-13', time: '7:00–9:30', place: places.office },
+    { id: 'triathlon-rowery', event: 'triathlon', name: text('Wstawianie rowerów do strefy zmian', 'Räder in die Wechselzone bringen'), day: '2027-06-13', time: '8:00–9:45', place: places.transition },
+    { id: 'dzieci-odprawa', event: 'dzieci', name: text('Odprawa dzieci i opiekunów', 'Wettkampfbesprechung für Kinder und Betreuer'), day: '2027-06-13', time: '9:30', place: places.beach },
+    { id: 'dzieci', event: 'dzieci', name: text('Start dzieci i młodzieży', 'Start Kinder und Jugendliche'), day: '2027-06-13', time: '9:45', place: places.beach },
+    { id: 'dzieci-dekoracja', event: 'dzieci', name: text('Dekoracja dzieci i młodzieży', 'Siegerehrung Kinder und Jugendliche'), day: '2027-06-13', time: '10:45–11:00', place: places.announced },
+    { id: 'triathlon-odprawa', event: 'triathlon', name: text('Odprawa olimpijki i sztafet olimpijskich', 'Wettkampfbesprechung olympische Distanz und olympische Staffeln'), day: '2027-06-13', time: '10:45', place: places.beach },
+    { id: 'olimpijka', event: 'triathlon', name: text('Start olimpijki i sztafet olimpijskich: 1500 m / 40 km / 10 km', 'Start olympische Distanz und olympische Staffeln: 1500 m / 40 km / 10 km'), day: '2027-06-13', time: '11:00', place: places.beach },
+    { id: 'sprint-odprawa', event: 'triathlon', name: text('Odprawa dystansu 4:18:4 i sztafet krótkich', 'Wettkampfbesprechung Distanz 4:18:4 und kurze Staffeln'), day: '2027-06-13', time: '11:30', place: places.beach },
+    { id: 'sprint', event: 'triathlon', name: text('Start dystansu 4:18:4 i sztafet krótkich: 400 m / 18 km / 4 km', 'Start Distanz 4:18:4 und kurze Staffeln: 400 m / 18 km / 4 km'), day: '2027-06-13', time: '11:45', place: places.beach },
+    { id: 'sprint-limit', event: 'triathlon', name: text('Koniec limitu czasu dystansu 4:18:4 - starty indywidualne', 'Ende des Zeitlimits Distanz 4:18:4 – Einzelstarter'), day: '2027-06-13', time: '13:25', place: places.finish },
+    { id: 'sztafety-sprint-limit', event: 'triathlon', name: text('Koniec limitu czasu sztafet krótkich', 'Ende des Zeitlimits der kurzen Staffeln'), day: '2027-06-13', time: '13:35', place: places.finish },
+    { id: 'olimpijka-limit-rower', event: 'triathlon', name: text('Koniec łącznego limitu pływania i jazdy na rowerze olimpijki oraz sztafet olimpijskich', 'Ende des gemeinsamen Zeitlimits für Schwimmen und Radfahren der olympischen Distanz und der olympischen Staffeln'), day: '2027-06-13', time: '13:45', place: places.transition },
+    { id: 'trasa-kolarska-zamkniecie', event: 'triathlon', name: text('Zamknięcie trasy kolarskiej', 'Schließung der Radstrecke'), day: '2027-06-13', time: '14:00', place: places.bikeCourse },
+    { id: 'sprint-dekoracja', event: 'triathlon', name: text('Dekoracja dystansu 4:18:4 i sztafet krótkich', 'Siegerehrung Distanz 4:18:4 und kurze Staffeln'), day: '2027-06-13', time: '14:00–14:30', place: places.announced },
+    { id: 'olimpijka-limit', event: 'triathlon', name: text('Zamknięcie trasy biegowej i koniec limitu czasu olimpijki oraz sztafet olimpijskich', 'Schließung der Laufstrecke und Ende des Zeitlimits der olympischen Distanz und der olympischen Staffeln'), day: '2027-06-13', time: '15:00', place: places.runCourseFinish },
+    { id: 'olimpijka-dekoracja', event: 'triathlon', name: text('Dekoracja olimpijki i sztafet olimpijskich', 'Siegerehrung olympische Distanz und olympische Staffeln'), day: '2027-06-13', time: '15:30–16:00', place: places.announced },
+    { id: 'weekend-zakonczenie', event: 'weekend', name: text('Zakończenie sportowego weekendu', 'Abschluss des Sportwochenendes'), day: '2027-06-13', time: '16:00', place: places.ceremony },
+    { id: 'triathlon-rowery-odbior', event: 'triathlon', name: text('Odbiór rowerów ze strefy zmian - po otwarciu wydawania przez obsługę', 'Räder aus der Wechselzone abholen – sobald das Personal die Ausgabe öffnet'), day: '2027-06-13', time: 'do 16:30', place: places.transition },
   ].map(row => ({ ...row,
-    place: showDetail('locations') ? schedulePlaces[row.id] || null : null,
+    // Miejsca podane wprost przez organizatora (niedziela) są zawsze widoczne.
+    place: row.place || (showDetail('locations') ? schedulePlaces[row.id] || null : null),
     name: row.id === 'bieg' ? text(
       `Start Biegu nad Wądołem${showDetail('runningDistance') ? ` — ${runningDistance}` : ''}`,
       `Start Lauf am Wądół${showDetail('runningDistance') ? ` — ${runningDistance}` : ''}`,
@@ -136,7 +154,7 @@ export const edition = {
   firstTriathlon: { criteria: null as string | null, classification: null as string | null, prizes: null as string | null },
   running: { distance: showDetail('runningDistance') ? runningDistance : null, memorial: null as string | null },
   party: { audience: null as string | null, entryRules: null as string | null },
-  logistics: { office: showDetail('locations') ? officeInfo : null, arrival: showDetail('locations') ? arrivalInfo : null, parking: [] as Localized[], spectatorPoints: showDetail('locations') ? spectatorPoints : [], spectatorActivities: [festivalInfo] },
+  logistics: { office: [showDetail('locations') ? officeInfo[0] : null, officeInfo[1]] as (Localized | null)[], arrival: showDetail('locations') ? arrivalInfo : null, parking: [] as Localized[], spectatorPoints: showDetail('locations') ? spectatorPoints : [], spectatorActivities: [festivalInfo] },
   privacy: null as { name: string; url: string } | null,
   partnersConfirmed: false,
 }
@@ -147,11 +165,19 @@ export const triathlonVariants = [
 ]
 // Punkty programu pokazywane jako „starty zawodów” — kolejność bierze się
 // z kolejności w edition.schedule, więc lista sama układa się chronologicznie.
-export const startIds = ['1000', '3000', 'bieg', 'dzieci', 'olimpijka', 'sztafety', 'sprint']
+export const startIds = ['1000', '3000', 'bieg', 'dzieci', 'olimpijka', 'sprint']
+// Starty wyróżnione w niedzielnym harmonogramie.
+export const highlightedStarts = ['dzieci', 'olimpijka', 'sprint']
 export function eventById(id: EventId) { return events2027.find(event => event.id === id)! }
 export function signupUrl(id: EventId, variant?: string) { return (variant ? edition.registration.variants[variant] : null) || edition.registration.events[id] }
 export function eventSchedule(id: EventId) { return edition.schedule.filter(row => row.event === id || (id === 'triathlon' && row.event === 'dzieci')) }
 export function startSlot(id: string) { return edition.schedule.find(row => row.id === id) }
+// Sztafety nie mają osobnego wiersza: startują z olimpijką i dystansem 4:18:4.
+export function variantStart(id: string): ScheduleItem | undefined {
+  if (id !== 'sztafety') return startSlot(id)
+  const olympic = startSlot('olimpijka'), sprint = startSlot('sprint')
+  return olympic && sprint ? { ...sprint, id, time: `${olympic.time} / ${sprint.time}` } : undefined
+}
 export function eventPath(event: Event2027, lang: Locale) { const [slug, hash] = event.slug.split('#'); return `${lang === 'de' ? '/de' : ''}/${slug}/${hash ? `#${hash}` : ''}` }
 export const menu2027 = {
   events: events2027.filter(event => event.id !== 'dzieci').map(event => ({ label: event.name, slug: event.slug })),

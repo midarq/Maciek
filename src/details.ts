@@ -44,6 +44,12 @@ export const places = {
   office: t('Biuro zawodów, Hala Sportowa, ul. Kopernika 9, Lipiany', 'Wettkampfbüro, Sporthalle, ul. Kopernika 9, Lipiany'),
   beach: t('Plaża miejska nad jeziorem Wądół, ul. Lipowa, Lipiany', 'Stadtstrand am Wądół-See, ul. Lipowa, Lipiany'),
   transition: t('Strefa zmian przy Stadionie Miejskim, Lipiany', 'Wechselzone am Stadtstadion, Lipiany'),
+  // Miejsca z niedzielnego harmonogramu organizatora (10.12.2026).
+  announced: t('Miejsce zostanie podane w komunikacie organizacyjnym', 'Der Ort wird in der Organisationsmitteilung bekanntgegeben'),
+  finish: t('Meta zawodów', 'Ziel'),
+  bikeCourse: t('Trasa kolarska', 'Radstrecke'),
+  runCourseFinish: t('Trasa biegowa i meta zawodów', 'Laufstrecke und Ziel'),
+  ceremony: t('Miejsce dekoracji', 'Ort der Siegerehrung'),
 }
 
 export const schedulePlaces: Record<string, Localized> = {
@@ -59,18 +65,7 @@ export const schedulePlaces: Record<string, Localized> = {
   'bieg-odprawa': places.mgok,
   bieg: places.mgok,
   'bieg-limit': places.mgok,
-  'tri-pakiety-dzieci': places.office,
-  'triathlon-office': places.office,
-  'triathlon-rowery': places.transition,
-  'dzieci-odprawa': places.beach,
-  dzieci: places.beach,
-  'dzieci-dekoracja': t('Strefa zmian przy Stadionie Miejskim; miejsce dekoracji do uzupełnienia', 'Wechselzone am Stadtstadion; Ort der Siegerehrung wird ergänzt'),
-  'triathlon-odprawa': places.beach,
-  olimpijka: places.beach,
-  sztafety: places.beach,
-  'sprint-odprawa': places.beach,
-  sprint: places.beach,
-  'triathlon-rowery-odbior': places.transition,
+  // Niedziela: miejsca są wpisane bezpośrednio w edition.schedule.
 }
 
 export const routeDescriptions: Record<EventId, Localized> = {
@@ -144,7 +139,7 @@ export const childrenCategories = [
 
 export const officeInfo = [
   t('W sobotę 12 czerwca pakiety Open Water i Biegu nad Wądołem odbierzesz w biurze zawodów w rejonie MGOK przy ul. Okrzei 1. Odbiór dla Open Water 1000 m jest planowany w godz. 8:30–9:30, dla 3000 m w godz. 8:30–10:30, a dla biegu w godz. 10:30–12:45.', 'Am Samstag, 12. Juni, werden die Startunterlagen für Wądół Open Water und den Lauf am Wądół im Wettkampfbüro beim Kulturzentrum MGOK an der ul. Okrzei 1 ausgegeben: Open Water 1000 m von 8:30 bis 9:30 Uhr, Open Water 3000 m von 8:30 bis 10:30 Uhr und der Lauf am Wądół von 10:30 bis 12:45 Uhr.'),
-  t('W niedzielę 13 czerwca biuro triathlonu działa w Hali Sportowej przy ul. Kopernika 9. Pakiety dzieci i młodzieży będą wydawane w godz. 7:00–8:30, a pakiety dorosłych i sztafet w godz. 7:00–9:30. Strefa zmian i start są w rejonie plaży miejskiej przy ul. Lipowej.', 'Am Sonntag, 13. Juni, ist das Triathlon-Wettkampfbüro in der Sporthalle an der ul. Kopernika 9. Startunterlagen für Kinder und Jugendliche werden von 7:00 bis 8:30 Uhr ausgegeben, für Erwachsene und Staffeln von 7:00 bis 9:30 Uhr. Wechselzone und Triathlonstarts liegen im Bereich des Stadtstrands an der ul. Lipowa.'),
+  t('W niedzielę 13 czerwca biuro zawodów działa w Hali Sportowej przy ul. Kopernika 9. Pakiety dzieci i młodzieży będą wydawane w godz. 7:00–8:45, a pakiety dorosłych i sztafet w godz. 7:00–9:30. Pakiety na wszystkie niedzielne konkurencje można odebrać również w sobotę, 12 czerwca, w godz. 17:00–20:00 w Hali Sportowej przy ul. Kopernika 9. Rowery wstawisz do strefy zmian przy Stadionie Miejskim w godz. 8:00–9:45.', 'Am Sonntag, 13. Juni, ist das Wettkampfbüro in der Sporthalle an der ul. Kopernika 9. Startunterlagen für Kinder und Jugendliche werden von 7:00 bis 8:45 Uhr ausgegeben, für Erwachsene und Staffeln von 7:00 bis 9:30 Uhr. Die Startunterlagen für alle Wettkämpfe am Sonntag gibt es auch am Samstag, 12. Juni, von 17:00 bis 20:00 Uhr in der Sporthalle an der ul. Kopernika 9. Die Räder bringst du von 8:00 bis 9:45 Uhr in die Wechselzone am Stadtstadion.'),
 ]
 export const arrivalInfo = t('Sobotnie zawody Open Water i Bieg nad Wądołem odbywają się w rejonie MGOK przy ul. Okrzei 1 w Lipianach. W niedzielę kieruj się na plażę miejską przy ul. Lipowej, jeśli chcesz zobaczyć start triathlonu. Biuro niedzielnych zawodów mieści się w Hali Sportowej przy ul. Kopernika 9. Plan parkingów i zmiany w organizacji ruchu opublikujemy przed weekendem.', 'Am Samstag finden Wądół Open Water und der Lauf am Wądół beim Kulturzentrum MGOK an der ul. Okrzei 1 statt. Am Sonntag könnt ihr die Triathlonstarts am Stadtstrand an der ul. Lipowa verfolgen. Das Wettkampfbüro am Sonntag befindet sich in der Sporthalle an der ul. Kopernika 9. Informationen zu Parkplätzen und Verkehrsänderungen veröffentlichen wir vor dem Sportwochenende.')
 export const spectatorPoints = [t('W sobotę zawodnikom można kibicować w wyznaczonej strefie nad jeziorem przy MGOK oraz w rejonie startu i mety biegu. W niedzielę dobre miejsca do obserwowania triathlonu znajdziesz w strefie startu przy plaży miejskiej oraz przy wyznaczonych punktach na trasie biegowej i mecie. Dokładne lokalizacje i dojścia pokażemy na planie zawodów.', 'Am Samstag könnt ihr die Wettkämpfe von den ausgewiesenen Bereichen am See beim Kulturzentrum MGOK und am Start und Ziel des Laufs verfolgen. Am Sonntag gibt es Zuschauerbereiche am Start am Stadtstrand sowie an ausgewiesenen Punkten der Laufstrecke und im Zielbereich. Die genauen Standorte stehen im Veranstaltungsplan.')]
@@ -168,16 +163,20 @@ export interface RuleDocument {
 //   (program: 10:00 / 11:00, proponowany koniec limitu 3000 m 12:30);
 // - Bieg nad Wądołem: start 17:00, biuro 15:00–16:30 (program: 13:30, 10:30–12:45);
 // - dzieci: start 10:00, biuro sob. 17:00–19:00 i niedz. 8:30–9:30
-//   (program: 9:30, niedz. 7:00–8:30).
+//   (harmonogram niedzieli z 10.12.2026: start 9:45, pakiety niedz. 7:00–8:45
+//   oraz sob. 17:00–20:00);
+// - olimpijka i sztafety olimpijskie: limit całkowity 4 h 15 min (harmonogram
+//   z 10.12.2026: 4 h od startu, koniec o 15:00). Strona podaje 4 h; regulaminy
+//   w PDF wymagają podmiany na poprawione — nie zmieniamy ich sami.
 // Sztafety sprint mają w regulaminie adres organizatora ul. Barlinecka 3J,
 // pozostałe dokumenty — ul. Przywodzie 19.
 // Najważniejsze ustalenia z regulaminów (opłaty, limity, warunki udziału)
 // są w rule-facts.ts i pokazują się pod dokumentami na stronach zawodów.
 export const ruleDocuments: RuleDocument[] = [
   { id: 'sprint', event: 'triathlon', name: t('Sprint 4:18:4', 'Sprint 4:18:4'), source: 'https://triathlon-lipiany.pl/regulaminy/#yf55', url: '/assets/pdf/regulaminy-2027/regulamin-2027-sprint.pdf', startId: 'sprint', distances: '400 m / 18 km / 4 km', proposedLimit: '100 min' },
-  { id: 'olimpijka', event: 'triathlon', name: t('Olimpijka', 'Olympische Distanz'), source: 'https://triathlon-lipiany.pl/regulaminy/#w7bb', url: '/assets/pdf/regulaminy-2027/regulamin-2027-olimpijka.pdf', startId: 'olimpijka', distances: '1500 m / 40 km / 10 km', proposedLimit: '255 min' },
-  { id: 'sztafeta-sprint', event: 'triathlon', name: t('Sztafeta sprint', 'Sprintstaffel'), source: 'https://triathlon-lipiany.pl/regulaminy/#x63a', url: '/assets/pdf/regulaminy-2027/regulamin-2027-sztafeta-sprint.pdf', startId: 'sprint', distances: '400 m / 18 km / 4 km', proposedLimit: null },
-  { id: 'sztafeta-olimpijska', event: 'triathlon', name: t('Sztafeta olimpijska', 'Olympische Staffel'), source: 'https://triathlon-lipiany.pl/regulaminy/#yd23', url: '/assets/pdf/regulaminy-2027/regulamin-2027-sztafeta-olimpijska.pdf', startId: 'olimpijka', distances: '1500 m / 40 km / 10 km', proposedLimit: '255 min' },
+  { id: 'olimpijka', event: 'triathlon', name: t('Olimpijka', 'Olympische Distanz'), source: 'https://triathlon-lipiany.pl/regulaminy/#w7bb', url: '/assets/pdf/regulaminy-2027/regulamin-2027-olimpijka.pdf', startId: 'olimpijka', distances: '1500 m / 40 km / 10 km', proposedLimit: '240 min' },
+  { id: 'sztafeta-sprint', event: 'triathlon', name: t('Sztafeta sprint', 'Sprintstaffel'), source: 'https://triathlon-lipiany.pl/regulaminy/#x63a', url: '/assets/pdf/regulaminy-2027/regulamin-2027-sztafeta-sprint.pdf', startId: 'sprint', distances: '400 m / 18 km / 4 km', proposedLimit: '110 min' },
+  { id: 'sztafeta-olimpijska', event: 'triathlon', name: t('Sztafeta olimpijska', 'Olympische Staffel'), source: 'https://triathlon-lipiany.pl/regulaminy/#yd23', url: '/assets/pdf/regulaminy-2027/regulamin-2027-sztafeta-olimpijska.pdf', startId: 'olimpijka', distances: '1500 m / 40 km / 10 km', proposedLimit: '240 min' },
   { id: 'open-water', event: 'open-water', name: t('Wądół Open Water — 1000 m i 3000 m', 'Wądół Open Water — 1000 m und 3000 m'), source: 'https://triathlon-lipiany.pl/wp-content/uploads/2026/03/Wadol-Open-Water2.pdf', url: '/assets/pdf/regulaminy-2027/regulamin-2027-open-water.pdf', startId: '1000', distances: '1000 m / 3000 m', proposedLimit: '40 min / 90 min' },
   { id: 'bieg', event: 'bieg', name: t('Bieg nad Wądołem', 'Lauf am Wądół'), source: 'https://triathlon-lipiany.pl/wp-content/uploads/2026/06/Regulamin-Bieg-nad-Wadolem-2026.pdf', url: '/assets/pdf/regulaminy-2027/regulamin-2027-bieg-nad-wadolem.pdf', startId: 'bieg', distances: runningDistance, proposedLimit: '75 min' },
   { id: 'dzieci', event: 'dzieci', name: t('Triathlon dzieci i młodzieży', 'Kinder- und Jugendtriathlon'), source: 'https://triathlon-lipiany.pl/wp-content/uploads/2025/11/REGULAMIN-Tri-dzieci-i-Modziez-2026.pdf', url: '/assets/pdf/regulaminy-2027/regulamin-2027-triathlon-dzieci.pdf', startId: 'dzieci', distances: `${childrenCourse.swim} / ${childrenCourse.bike} / ${childrenCourse.run}`, proposedLimit: null },

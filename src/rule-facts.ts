@@ -24,7 +24,9 @@ const label = {
 const triathlonDeadline = t('do 6 czerwca 2027, godz. 23:59, lub do wyczerpania limitu miejsc', 'bis 6. Juni 2027, 23:59 Uhr, oder bis das Teilnehmerlimit erreicht ist')
 const triathlonRefund = t('zwrot 50% opłaty przy rezygnacji do 31 stycznia 2027, 25% do 31 marca 2027, później bez zwrotu', 'Erstattung von 50 % der Gebühr bei Rücktritt bis 31. Januar 2027, von 25 % bis 31. März 2027, danach keine Erstattung')
 const sprintLimits = t('pływanie 20 min · pływanie i rower 1 h 10 min', 'Schwimmen 20 Min. · Schwimmen und Rad 1 Std. 10 Min.')
-const olympicLimits = t('pływanie 45 min · pływanie i rower 2 h 45 min · całość 4 h 15 min', 'Schwimmen 45 Min. · Schwimmen und Rad 2 Std. 45 Min. · gesamt 4 Std. 15 Min.')
+// Całość: 4 h od startu według harmonogramu niedzieli z 10.12.2026 (nowszy
+// dokument); regulaminy w PDF nadal podają 4 h 15 min i czekają na podmianę.
+const olympicLimits = t('pływanie 45 min · pływanie i rower 2 h 45 min · całość 4 h', 'Schwimmen 45 Min. · Schwimmen und Rad 2 Std. 45 Min. · gesamt 4 Std.')
 const relayEntry = t('ukończone 16 lat w dniu zawodów; osoba niepełnoletnia startuje za pisemną zgodą opiekuna prawnego', 'vollendetes 16. Lebensjahr am Wettkampftag; Minderjährige starten mit schriftlicher Einwilligung der erziehungsberechtigten Person')
 const relayCapacity = t('20 sztafet (60 osób); jeden pakiet obejmuje trzyosobową drużynę', '20 Staffeln (60 Personen); ein Paket gilt für ein Dreierteam')
 const fee = (pl: string, de: string) => ({ label: label.fee, value: t(pl, de) })

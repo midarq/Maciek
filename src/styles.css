@@ -1146,3 +1146,20 @@ h4, h5, h6 { font-size: var(--title-sm); }
 @media (max-width: 767px) {
   .subpage .rule-facts > div { grid-template-columns: 1fr; gap: 2px; }
 }
+
+/* Niedzielny harmonogram: wyróżnione starty dzieci, olimpijki i dystansu 4:18:4. */
+.subpage .schedule-list tr.schedule-row--start td { background: rgba(253, 184, 19, .14); }
+.subpage .schedule-list tr.schedule-row--start td:first-child { padding-left: 12px; box-shadow: inset 3px 0 0 var(--yellow); }
+.subpage .schedule-list tr.schedule-row--start td:last-child { padding-right: 12px; }
+.subpage .schedule-list tr.schedule-row--start .schedule-name { color: var(--navy); font-weight: 700; }
+.subpage .schedule-notes { max-width: 72ch; margin-top: 28px; padding: 20px 24px; border-left: 3px solid var(--blue); background: rgba(17, 111, 182, .06); }
+.subpage .schedule-notes h3 { margin: 0 0 12px; font-size: 21px; }
+.subpage .schedule-notes ul { display: grid; gap: 10px; margin: 0; padding-left: 1.1em; }
+.subpage .schedule-notes li { font-size: 16px; line-height: 1.5; }
+@media (max-width: 767px) {
+  .subpage .schedule-list tr.schedule-row--start { padding-inline: 12px; background: rgba(253, 184, 19, .14); box-shadow: inset 3px 0 0 var(--yellow); }
+  .subpage .schedule-list tr.schedule-row--start td, .subpage .schedule-list tr.schedule-row--start td:first-child { padding-left: 0; padding-right: 0; background: transparent; box-shadow: none; }
+  .subpage .schedule-notes { padding: 16px 16px 16px 18px; }
+  /* Na telefonie nazwa wydarzenia zajmuje całą kolumnę obok godziny. */
+  .subpage .schedule-list .schedule-name { width: auto; }
+}
