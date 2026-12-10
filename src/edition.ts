@@ -39,9 +39,10 @@ function eventResources(id: EventId): EventResources {
   const routeArea = { triathlon: 'triathlonRoutes', dzieci: 'childrenRoute', 'open-water': 'openWaterRoute', bieg: 'runningRoute' } as const
   const equipmentArea = { triathlon: 'triathlonEquipment', dzieci: 'childrenEquipment', 'open-water': 'openWaterEquipment', bieg: 'runningEquipment' } as const
   const packageArea = { triathlon: 'triathlonPackage', dzieci: 'childrenPackage', 'open-water': 'openWaterPackage', bieg: 'runningPackage' } as const
+  // Miejsca startu podają regulaminy 2027 (wersja uzgodniona 9.12.2026).
   const startPlace = id === 'triathlon' || id === 'dzieci' ? places.beach : id === 'bieg' ? places.mgok : places.openWaterStart
   return {
-    startPlace: showDetail('locations') ? startPlace : null,
+    startPlace,
     routeDescription: showDetail(routeArea[id]) ? routeDescriptions[id] : null,
     maps: id === 'triathlon' && showDetail('triathlonRoutes') ? routeMaps.filter(map => map.variant !== '1000')
       : id === 'open-water' && showDetail('openWater1000Route') ? routeMaps.filter(map => map.variant === '1000') : [],
@@ -92,33 +93,34 @@ export const edition = {
   openWaterDistances: ['1000', '3000'],
   openWaterDistancesConfirmed: true,
   // Program weekendu przekazany przez organizatorów (wiadomość od Macieja,
-  // listopad 2026). Godziny i punkty programu przepisane bez zmian; niemieckie
-  // etykiety to tłumaczenie tych samych punktów — do przejrzenia przez tłumacza.
-  // Miejsca (place) soboty nadal czekają na potwierdzenie.
+  // listopad 2026); niemieckie etykiety to tłumaczenie tych samych punktów —
+  // do przejrzenia przez tłumacza.
+  // Sobota: godziny i miejsca według regulaminów Open Water i biegu w wersji
+  // uzgodnionej 9.12.2026. Zmiany względem programu z listopada: jedna wspólna
+  // dekoracja obu dystansów Open Water 12:45–13:05 (zamiast osobnej dekoracji
+  // 1000 m o 11:15–11:40), dekoracja biegu bez Wądół Challenge, limity 3000 m
+  // i biegu potwierdzone. Biegi dzieci w ramach festynu nie są objęte
+  // regulaminem triathlonu dzieci — wymagają własnych zasad, jeśli zostaną.
   // Niedziela: 19 pozycji z miejscami według dokumentu organizatora z 10.12.2026
-  // („Triathlon Lipiany 2027 — harmonogram”); sztafety startują razem
-  // z olimpijką (11:00) i dystansem 4:18:4 (11:45), bez osobnego wiersza.
-  // Regulaminy 2027 (PDF) podają inne godziny Open Water, biegu i zawodów dzieci
-  // oraz limit olimpijki 4 h 15 min — rozbieżności opisane przy ruleDocuments
-  // w details.ts.
+  // („Triathlon Lipiany 2027 — harmonogram”), zgodne z regulaminami; sztafety
+  // startują razem z olimpijką (11:00) i dystansem 4:18:4 (11:45), bez osobnego wiersza.
   schedule: [
     // --- Sobota: Open Water i Bieg nad Wądołem ---
-    { id: 'ow-pakiety-1000', event: 'open-water', name: text('Odbiór pakietów Open Water 1000 m', 'Abholung der Startunterlagen Open Water 1000 m'), day: '2027-06-12', time: '8:30–9:30', place: null },
-    { id: 'ow-pakiety-3000', event: 'open-water', name: text('Odbiór pakietów Open Water 3000 m', 'Abholung der Startunterlagen Open Water 3000 m'), day: '2027-06-12', time: '8:30–10:30', place: null },
-    { id: 'weekend-otwarcie', event: 'weekend', name: text('Otwarcie weekendu', 'Eröffnung des Wochenendes'), day: '2027-06-12', time: '9:40', place: null },
-    { id: 'ow-odprawa-1000', event: 'open-water', name: text('Odprawa dystansu 1000 m', 'Wettkampfbesprechung 1000 m'), day: '2027-06-12', time: '9:45', place: null },
-    { id: '1000', event: 'open-water', name: text('Start Open Water 1000 m', 'Start Open Water 1000 m'), day: '2027-06-12', time: '10:00', place: null },
-    { id: 'ow-limit-1000', event: 'open-water', name: text('Koniec limitu 1000 m', 'Ende des Zeitlimits 1000 m'), day: '2027-06-12', time: '10:40', place: null },
-    { id: 'ow-odprawa-3000', event: 'open-water', name: text('Odprawa dystansu 3000 m', 'Wettkampfbesprechung 3000 m'), day: '2027-06-12', time: '10:45', place: null },
-    { id: '3000', event: 'open-water', name: text('Start Open Water 3000 m', 'Start Open Water 3000 m'), day: '2027-06-12', time: '11:00', place: null },
-    { id: 'ow-dekoracja-1000', event: 'open-water', name: text('Dekoracja dystansu 1000 m', 'Siegerehrung 1000 m'), day: '2027-06-12', time: '11:15–11:40', place: null },
-    { id: 'bieg-pakiety', event: 'bieg', name: text('Odbiór pakietów biegu', 'Abholung der Startunterlagen Lauf'), day: '2027-06-12', time: '10:30–12:45', place: null },
-    { id: 'ow-limit-3000', event: 'open-water', name: text('Koniec proponowanego limitu 3000 m', 'Ende des vorgeschlagenen Zeitlimits 3000 m'), day: '2027-06-12', time: '12:30', place: null },
-    { id: 'ow-dekoracja-3000', event: 'open-water', name: text('Dekoracja dystansu 3000 m', 'Siegerehrung 3000 m'), day: '2027-06-12', time: '12:45–13:05', place: null },
-    { id: 'bieg-odprawa', event: 'bieg', name: text('Odprawa przed biegiem', 'Wettkampfbesprechung vor dem Lauf'), day: '2027-06-12', time: '13:15', place: null },
-    { id: 'bieg', event: 'bieg', name: text('Start Biegu nad Wądołem — około 8 km', 'Start Lauf am Wądół — ca. 8 km'), day: '2027-06-12', time: '13:30', place: null },
-    { id: 'bieg-limit', event: 'bieg', name: text('Koniec proponowanego limitu biegu', 'Ende des vorgeschlagenen Zeitlimits für den Lauf'), day: '2027-06-12', time: '14:45', place: null },
-    { id: 'bieg-dekoracja', event: 'bieg', name: text('Dekoracja biegu i Wądół Challenge oraz otwarcie festynu', 'Siegerehrung Lauf und Wądół Challenge sowie Eröffnung des Festes'), day: '2027-06-12', time: '15:00–15:30', place: null },
+    { id: 'ow-pakiety-1000', event: 'open-water', name: text('Odbiór pakietów Open Water 1000 m', 'Abholung der Startunterlagen Open Water 1000 m'), day: '2027-06-12', time: '8:30–9:30', place: places.saturdayOffice },
+    { id: 'ow-pakiety-3000', event: 'open-water', name: text('Odbiór pakietów Open Water 3000 m', 'Abholung der Startunterlagen Open Water 3000 m'), day: '2027-06-12', time: '8:30–10:30', place: places.saturdayOffice },
+    { id: 'weekend-otwarcie', event: 'weekend', name: text('Otwarcie sportowego weekendu', 'Eröffnung des Sportwochenendes'), day: '2027-06-12', time: '9:40', place: places.announced },
+    { id: 'ow-odprawa-1000', event: 'open-water', name: text('Odprawa dystansu 1000 m', 'Wettkampfbesprechung 1000 m'), day: '2027-06-12', time: '9:45', place: places.openWaterStart },
+    { id: '1000', event: 'open-water', name: text('Start Open Water 1000 m', 'Start Open Water 1000 m'), day: '2027-06-12', time: '10:00', place: places.openWaterStart },
+    { id: 'ow-limit-1000', event: 'open-water', name: text('Koniec limitu 1000 m (40 minut)', 'Ende des Zeitlimits 1000 m (40 Minuten)'), day: '2027-06-12', time: '10:40', place: null },
+    { id: 'bieg-pakiety', event: 'bieg', name: text('Odbiór pakietów biegu', 'Abholung der Startunterlagen Lauf'), day: '2027-06-12', time: '10:30–12:45', place: places.saturdayOffice },
+    { id: 'ow-odprawa-3000', event: 'open-water', name: text('Odprawa dystansu 3000 m', 'Wettkampfbesprechung 3000 m'), day: '2027-06-12', time: '10:45', place: places.openWaterStart },
+    { id: '3000', event: 'open-water', name: text('Start Open Water 3000 m', 'Start Open Water 3000 m'), day: '2027-06-12', time: '11:00', place: places.openWaterStart },
+    { id: 'ow-limit-3000', event: 'open-water', name: text('Koniec limitu 3000 m (90 minut)', 'Ende des Zeitlimits 3000 m (90 Minuten)'), day: '2027-06-12', time: '12:30', place: null },
+    { id: 'ow-dekoracja', event: 'open-water', name: text('Wspólna dekoracja obu dystansów Open Water', 'Gemeinsame Siegerehrung beider Open-Water-Distanzen'), day: '2027-06-12', time: '12:45–13:05', place: places.announced },
+    { id: 'bieg-odprawa', event: 'bieg', name: text('Odprawa zawodników biegu', 'Wettkampfbesprechung Lauf'), day: '2027-06-12', time: '13:15', place: places.mgok },
+    { id: 'bieg', event: 'bieg', name: text('Start Biegu nad Wądołem — około 8 km', 'Start Lauf am Wądół — ca. 8 km'), day: '2027-06-12', time: '13:30', place: places.mgok },
+    { id: 'bieg-limit', event: 'bieg', name: text('Koniec limitu biegu (75 minut)', 'Ende des Zeitlimits Lauf (75 Minuten)'), day: '2027-06-12', time: '14:45', place: places.runFinish },
+    { id: 'bieg-dekoracja', event: 'bieg', name: text('Dekoracja Biegu nad Wądołem oraz otwarcie festynu', 'Siegerehrung Lauf am Wądół und Eröffnung des Festes'), day: '2027-06-12', time: '15:00–15:30', place: places.announced },
     { id: 'festyn-dzieci', event: 'weekend', name: text('Proponowane biegi dzieci w ramach festynu', 'Geplante Kinderläufe im Rahmen des Festes'), day: '2027-06-12', time: '15:30–16:15', place: null },
     { id: 'spotkanie', event: 'weekend', name: text('Główny program festynu', 'Hauptprogramm des Festes'), day: '2027-06-12', time: 'od 16:00', place: null },
     // --- Niedziela: Triathlon Lipiany ---
@@ -142,7 +144,7 @@ export const edition = {
     { id: 'weekend-zakonczenie', event: 'weekend', name: text('Zakończenie sportowego weekendu', 'Abschluss des Sportwochenendes'), day: '2027-06-13', time: '16:00', place: places.ceremony },
     { id: 'triathlon-rowery-odbior', event: 'triathlon', name: text('Odbiór rowerów ze strefy zmian - po otwarciu wydawania przez obsługę', 'Räder aus der Wechselzone abholen – sobald das Personal die Ausgabe öffnet'), day: '2027-06-13', time: 'do 16:30', place: places.transition },
   ].map(row => ({ ...row,
-    // Miejsca podane wprost przez organizatora (niedziela) są zawsze widoczne.
+    // Miejsca podane wprost przez organizatora (regulaminy, harmonogram) są zawsze widoczne.
     place: row.place || (showDetail('locations') ? schedulePlaces[row.id] || null : null),
     name: row.id === 'bieg' ? text(
       `Start Biegu nad Wądołem${showDetail('runningDistance') ? ` — ${runningDistance}` : ''}`,
@@ -154,7 +156,7 @@ export const edition = {
   firstTriathlon: { criteria: null as string | null, classification: null as string | null, prizes: null as string | null },
   running: { distance: showDetail('runningDistance') ? runningDistance : null, memorial: null as string | null },
   party: { audience: null as string | null, entryRules: null as string | null },
-  logistics: { office: [showDetail('locations') ? officeInfo[0] : null, officeInfo[1]] as (Localized | null)[], arrival: showDetail('locations') ? arrivalInfo : null, parking: [] as Localized[], spectatorPoints: showDetail('locations') ? spectatorPoints : [], spectatorActivities: [festivalInfo] },
+  logistics: { office: [officeInfo[0], officeInfo[1]] as (Localized | null)[], arrival: showDetail('locations') ? arrivalInfo : null, parking: [] as Localized[], spectatorPoints: showDetail('locations') ? spectatorPoints : [], spectatorActivities: [festivalInfo] },
   privacy: null as { name: string; url: string } | null,
   partnersConfirmed: false,
 }

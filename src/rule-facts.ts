@@ -4,12 +4,11 @@ const t = (pl: string, de: string): Localized => ({ pl, de })
 
 export interface RuleFact { label: Localized; value: Localized }
 
-// Najważniejsze ustalenia przepisane z regulaminów 2027 (PDF przekazane
-// 8.12.2026, public/assets/pdf/regulaminy-2027/). Klucze to id z ruleDocuments.
-// Godzin startów i biura celowo tu nie ma: regulaminy podają godziny z 2026 r.,
-// sprzeczne z programem weekendu — opis przy ruleDocuments w details.ts.
-// Regulamin biegu nie podaje limitu czasu, a regulaminy triathlonu nie wymieniają
-// kategorii „Mój pierwszy triathlon” — obie sprawy czekają na organizatora.
+// Najważniejsze ustalenia przepisane z regulaminów 2027 w wersji uzgodnionej
+// 9.12.2026 (public/assets/pdf/regulaminy-2027/). Klucze to id z ruleDocuments.
+// Godziny startów, biura i dekoracji są w programie weekendu (edition.ts) —
+// regulaminy podają te same godziny. Regulaminy nie wymieniają kategorii
+// „Mój pierwszy triathlon” — ta sprawa czeka na organizatora.
 const label = {
   limits: t('Limity czasu', 'Zeitlimits'),
   entry: t('Warunki udziału', 'Teilnahme'),
@@ -19,26 +18,37 @@ const label = {
   deadline: t('Zapisy i płatności', 'Anmeldung und Zahlung'),
   discount: t('Rabat', 'Rabatt'),
   refund: t('Rezygnacja', 'Rücktritt'),
+  noSwim: t('Wariant bez pływania', 'Variante ohne Schwimmen'),
+  onSite: t('Na miejscu', 'Vor Ort'),
 }
 
 const triathlonDeadline = t('do 6 czerwca 2027, godz. 23:59, lub do wyczerpania limitu miejsc', 'bis 6. Juni 2027, 23:59 Uhr, oder bis das Teilnehmerlimit erreicht ist')
 const triathlonRefund = t('zwrot 50% opłaty przy rezygnacji do 31 stycznia 2027, 25% do 31 marca 2027, później bez zwrotu', 'Erstattung von 50 % der Gebühr bei Rücktritt bis 31. Januar 2027, von 25 % bis 31. März 2027, danach keine Erstattung')
 const sprintLimits = t('pływanie 20 min · pływanie i rower 1 h 10 min', 'Schwimmen 20 Min. · Schwimmen und Rad 1 Std. 10 Min.')
-// Całość: 4 h od startu według harmonogramu niedzieli z 10.12.2026 (nowszy
-// dokument); regulaminy w PDF nadal podają 4 h 15 min i czekają na podmianę.
-const olympicLimits = t('pływanie 45 min · pływanie i rower 2 h 45 min · całość 4 h', 'Schwimmen 45 Min. · Schwimmen und Rad 2 Std. 45 Min. · gesamt 4 Std.')
-const relayEntry = t('ukończone 16 lat w dniu zawodów; osoba niepełnoletnia startuje za pisemną zgodą opiekuna prawnego', 'vollendetes 16. Lebensjahr am Wettkampftag; Minderjährige starten mit schriftlicher Einwilligung der erziehungsberechtigten Person')
+const olympicLimits = t('pływanie 45 min · pływanie i rower 2 h 45 min · całość 4 h (do 15:00)', 'Schwimmen 45 Min. · Schwimmen und Rad 2 Std. 45 Min. · gesamt 4 Std. (bis 15:00 Uhr)')
+const minorConsent = t('osoba niepełnoletnia startuje za pisemną zgodą rodzica lub opiekuna prawnego', 'Minderjährige starten mit schriftlicher Einwilligung eines Elternteils oder einer erziehungsberechtigten Person')
+const relayEntry = t('każda osoba w drużynie ma ukończone 16 lat w dniu zawodów; osoba niepełnoletnia startuje za pisemną zgodą opiekuna prawnego', 'jede Person im Team hat am Wettkampftag das 16. Lebensjahr vollendet; Minderjährige starten mit schriftlicher Einwilligung der erziehungsberechtigten Person')
 const relayCapacity = t('20 sztafet (60 osób); jeden pakiet obejmuje trzyosobową drużynę', '20 Staffeln (60 Personen); ein Paket gilt für ein Dreierteam')
+const onSite = { label: label.onSite, value: t('szatnie z natryskami i depozyt', 'Umkleiden mit Duschen und Gepäckaufbewahrung') }
+// Gdy pływanie nie będzie bezpieczne: bieg zastępczy przed rowerem, końcowy bieg bez zmian.
+const noSwim = (pl: string, de: string) => ({ label: label.noSwim, value: t(
+  `jeśli pływanie nie będzie bezpieczne, organizator może zastąpić je biegiem ${pl} przed etapem rowerowym; końcowy bieg bez zmian, a w sztafecie bieg zastępczy pokonuje osoba zgłoszona do pływania`,
+  `wenn das Schwimmen nicht sicher möglich ist, kann der Veranstalter es durch einen Lauf von ${de} vor der Radstrecke ersetzen; der abschließende Lauf bleibt gleich, in der Staffel läuft die für das Schwimmen gemeldete Person`,
+) })
+const sprintNoSwim = noSwim('ok. 2,5 km (1 pętla)', 'ca. 2,5 km (1 Runde)')
+const olympicNoSwim = noSwim('ok. 5 km (2 pętle po ok. 2,5 km)', 'ca. 5 km (2 Runden à ca. 2,5 km)')
 const fee = (pl: string, de: string) => ({ label: label.fee, value: t(pl, de) })
 
 export const ruleFacts: Record<string, RuleFact[]> = {
   sprint: [
-    { label: label.limits, value: t(`${sprintLimits.pl} · całość 1 h 40 min`, `${sprintLimits.de} · gesamt 1 Std. 40 Min.`) },
-    { label: label.entry, value: t('najmłodsza kategoria K1/M1: 15–17 lat; osoba niepełnoletnia startuje za pisemną zgodą opiekuna prawnego', 'jüngste Altersklasse K1/M1: 15–17 Jahre; Minderjährige starten mit schriftlicher Einwilligung der erziehungsberechtigten Person') },
+    { label: label.limits, value: t(`${sprintLimits.pl} · całość 1 h 40 min (do 13:25)`, `${sprintLimits.de} · gesamt 1 Std. 40 Min. (bis 13:25 Uhr)`) },
+    { label: label.entry, value: t(`ukończone 16 lat w dniu startu; ${minorConsent.pl}; najmłodsza kategoria K1/M1: 16–17 lat`, `vollendetes 16. Lebensjahr am Wettkampftag; ${minorConsent.de}; jüngste Altersklasse K1/M1: 16–17 Jahre`) },
     { label: label.capacity, value: t('220 zawodników', '220 Teilnehmende') },
     fee('219 zł (opłacone pakiety 1–40) · 249 zł (41–140) · 279 zł (141–220)', '219 zł (bezahlte Startplätze 1–40) · 249 zł (41–140) · 279 zł (141–220)'),
     { label: label.deadline, value: triathlonDeadline },
     { label: label.refund, value: triathlonRefund },
+    sprintNoSwim,
+    onSite,
   ],
   olimpijka: [
     { label: label.limits, value: olympicLimits },
@@ -47,15 +57,19 @@ export const ruleFacts: Record<string, RuleFact[]> = {
     fee('259 zł (opłacone pakiety 1–40) · 299 zł (41–140) · 339 zł (141–220)', '259 zł (bezahlte Startplätze 1–40) · 299 zł (41–140) · 339 zł (141–220)'),
     { label: label.deadline, value: triathlonDeadline },
     { label: label.refund, value: triathlonRefund },
+    olympicNoSwim,
+    onSite,
   ],
   'sztafeta-sprint': [
-    { label: label.limits, value: t(`${sprintLimits.pl} · całość 1 h 50 min`, `${sprintLimits.de} · gesamt 1 Std. 50 Min.`) },
+    { label: label.limits, value: t(`${sprintLimits.pl} · całość 1 h 50 min (do 13:35)`, `${sprintLimits.de} · gesamt 1 Std. 50 Min. (bis 13:35 Uhr)`) },
     { label: label.entry, value: relayEntry },
     { label: label.classification, value: t('drużyn oraz dodatkowo sztafet firmowych', 'Teamwertung und zusätzlich Firmenstaffeln') },
     { label: label.capacity, value: relayCapacity },
     fee('za drużynę: 349 zł (opłacone pakiety 1–5) · 389 zł (6–15) · 429 zł (16–20)', 'pro Team: 349 zł (bezahlte Pakete 1–5) · 389 zł (6–15) · 429 zł (16–20)'),
     { label: label.deadline, value: triathlonDeadline },
     { label: label.refund, value: triathlonRefund },
+    sprintNoSwim,
+    onSite,
   ],
   'sztafeta-olimpijska': [
     { label: label.limits, value: olympicLimits },
@@ -65,9 +79,11 @@ export const ruleFacts: Record<string, RuleFact[]> = {
     fee('za drużynę: 389 zł (opłacone pakiety 1–5) · 429 zł (6–15) · 469 zł (16–20)', 'pro Team: 389 zł (bezahlte Pakete 1–5) · 429 zł (6–15) · 469 zł (16–20)'),
     { label: label.deadline, value: triathlonDeadline },
     { label: label.refund, value: t(`${triathlonRefund.pl}; opłaty nie można przenieść na inną drużynę`, `${triathlonRefund.de}; die Gebühr kann nicht auf ein anderes Team übertragen werden`) },
+    olympicNoSwim,
+    onSite,
   ],
   'open-water': [
-    { label: label.limits, value: t('1000 m — 40 min · 3000 m — 2 h 15 min', '1000 m — 40 Min. · 3000 m — 2 Std. 15 Min.') },
+    { label: label.limits, value: t('1000 m — 40 min (do 10:40) · 3000 m — 90 min (do 12:30)', '1000 m — 40 Min. (bis 10:40 Uhr) · 3000 m — 90 Min. (bis 12:30 Uhr)') },
     { label: label.entry, value: t('osoby pełnoletnie', 'nur Volljährige') },
     { label: label.classification, value: t('OW — wyłącznie w stroju tekstylnym, TRI — w piance; na 1000 m także kategorie wiekowe', 'OW — nur in textiler Schwimmbekleidung, TRI — im Neoprenanzug; über 1000 m zusätzlich Altersklassen') },
     { label: label.capacity, value: t('1000 m — 100 pakietów · 3000 m — 120 pakietów', '1000 m — 100 Startplätze · 3000 m — 120 Startplätze') },
@@ -77,14 +93,17 @@ export const ruleFacts: Record<string, RuleFact[]> = {
     { label: label.deadline, value: t('do 6 czerwca 2027, godz. 23:59, lub do wyczerpania limitu na danym dystansie', 'bis 6. Juni 2027, 23:59 Uhr, oder bis das Limit der jeweiligen Distanz erreicht ist') },
   ],
   bieg: [
-    { label: label.entry, value: t('osoby pełnoletnie; roczniki 2011–2013 za zgodą rodzica lub opiekuna, który jest obecny z dowodem osobistym przy weryfikacji w biurze zawodów', 'Volljährige; Jahrgänge 2011–2013 mit Einwilligung eines Elternteils oder einer erziehungsberechtigten Person, die bei der Überprüfung im Wettkampfbüro mit Personalausweis anwesend ist') },
+    { label: label.limits, value: t('75 min od startu (do 14:45)', '75 Min. ab dem Start (bis 14:45 Uhr)') },
+    { label: label.entry, value: t('ukończone 16 lat w dniu startu; osoba niepełnoletnia startuje za pisemną zgodą rodzica lub opiekuna prawnego, który jest obecny z dokumentem tożsamości przy weryfikacji w biurze zawodów', 'vollendetes 16. Lebensjahr am Wettkampftag; Minderjährige starten mit schriftlicher Einwilligung eines Elternteils oder einer erziehungsberechtigten Person, die bei der Überprüfung im Wettkampfbüro mit Ausweis anwesend ist') },
+    { label: label.classification, value: t('OPEN oraz kategorie wiekowe od K-16/M-16 (16–19 lat) do K70+/M70+; nagrody się nie dublują', 'OPEN und Altersklassen von K-16/M-16 (16–19 Jahre) bis K70+/M70+; keine doppelten Preise') },
     { label: label.capacity, value: t('220 opłaconych pakietów', '220 bezahlte Startplätze') },
     fee('59 zł (opłacone pakiety 1–40) · 69 zł (41–140) · 79 zł (141–220)', '59 zł (bezahlte Startplätze 1–40) · 69 zł (41–140) · 79 zł (141–220)'),
     { label: label.discount, value: t('30% przy opłaconym starcie w Triathlonie Lipiany 2027; start w Open Water nie zwiększa rabatu', '30 % bei bezahltem Start beim Triathlon Lipiany 2027; ein Open-Water-Start erhöht den Rabatt nicht') },
     { label: label.deadline, value: t('do 6 czerwca 2027, godz. 23:59, lub do wyczerpania limitu; w dniu biegu tylko przy wolnych miejscach', 'bis 6. Juni 2027, 23:59 Uhr, oder bis das Limit erreicht ist; am Lauftag nur bei freien Plätzen') },
-    { label: label.refund, value: t('opłata nie podlega zwrotowi', 'die Gebühr wird nicht erstattet') },
+    { label: label.refund, value: t('przy dobrowolnej rezygnacji opłata nie podlega zwrotowi', 'bei freiwilligem Rücktritt wird die Gebühr nicht erstattet') },
   ],
   dzieci: [
+    { label: label.entry, value: t('dzieci i młodzież 8–15 lat według rocznika (urodzeni w latach 2012–2019), za pisemną zgodą rodzica lub opiekuna prawnego', 'Kinder und Jugendliche von 8 bis 15 Jahren nach Jahrgang (Geburtsjahre 2012–2019) mit schriftlicher Einwilligung eines Elternteils oder einer erziehungsberechtigten Person') },
     { label: label.capacity, value: t('80 opłaconych pakietów', '80 bezahlte Startplätze') },
     fee('80 zł za zawodnika — jedna stała cena przez cały okres zapisów', '80 zł pro Kind — ein fester Preis während der gesamten Anmeldezeit'),
     { label: label.deadline, value: t('do 9 czerwca 2027, godz. 23:59, lub do wyczerpania limitu', 'bis 9. Juni 2027, 23:59 Uhr, oder bis das Limit erreicht ist') },
