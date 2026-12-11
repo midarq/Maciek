@@ -299,17 +299,6 @@ h4, h5, h6 { font-size: var(--title-sm); }
 .form-status { font-size: var(--text-small); line-height: var(--line-compact); }
 .form-status .text-link { margin-top: 10px; }
 .form-status--success { display: flex; align-items: center; gap: 8px; color: #245b0f; }
-.search-page { max-width: 1050px; }
-.search-form { display: flex; align-items: center; gap: 16px; min-height: 65px; padding: 15px 22px; border: 1px solid #c4d0d8; background: var(--white); border-radius: 5px; }
-.search-form:focus-within { outline: 2px solid var(--blue); outline-offset: 2px; }
-.search-form > .icon { color: var(--blue); }
-.search-form input { flex: 1; min-width: 0; padding: 5px 0; border: 0; outline: 0; background: transparent; font-size: var(--text-base); }
-.search-results { margin-top: 22px; }
-.search-result { display: flex; align-items: center; gap: 25px; padding-block: 27px; border-bottom: 1px solid var(--line); text-decoration: none; }
-.search-result > div { flex: 1; min-width: 0; }
-.search-result h2 { font-size: var(--title-md); }
-.search-result p { margin-top: 10px; color: var(--muted); line-height: var(--line-compact); font-size: var(--text-small); }
-.search-result:hover h2 { color: var(--blue); }
 .empty-state { padding-block: 30px; color: var(--muted); font-size: var(--text-base); line-height: var(--line-body); }
 .loading { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 260px; color: var(--muted); }
 .loading__dot { width: 17px; height: 17px; border: 2px solid #dce7ed; border-top-color: var(--blue); border-radius: 50%; animation: spin .7s linear infinite; }
@@ -378,7 +367,7 @@ h4, h5, h6 { font-size: var(--title-sm); }
     --title-sm: 1.125rem;
     --title-card: clamp(1.125rem,5vw,1.375rem);
   }
-  .header__languages, .header__search { display: none; }
+  .header__languages { display: none; }
   .brand__name { font-size: 1.6rem; }
   .brand__mark { width: 43px; height: 36px; }
   .header__signup { min-height: 43px; padding: 10px 14px; }
@@ -434,8 +423,6 @@ h4, h5, h6 { font-size: var(--title-sm); }
   .rich-content .vc-row { display: block; }
   .rich-content .vc-col + .vc-col { margin-top: 22px; }
   .form-grid { grid-template-columns: 1fr; }
-  .search-form { gap: 10px; padding-inline: 14px; }
-  .search-form input { font-size: var(--text-base); }
   .mobile-menu__top .brand__name { font-size: 1.35rem; }
 }
 @media (max-width:359px) {
@@ -485,7 +472,6 @@ h4, h5, h6 { font-size: var(--title-sm); }
 .mobile-menu details a[aria-current] { text-decoration-color: var(--green); }
 .mobile-menu__bottom .button { padding-inline: 16px; }
 .mobile-menu__end { display: flex; align-items: center; gap: 8px; }
-.header__search { display: none; }
 .edition-race-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
 .race-card__image { display: block; text-decoration: none; }
 .race-card__image::after { inset: 20% 0 0; background: linear-gradient(transparent 10%,#061b2b40 40%,#061b2be8 100%); }
@@ -582,8 +568,6 @@ h4, h5, h6 { font-size: var(--title-sm); }
 @media (max-width: 767px) {
   .route-map-grid { grid-template-columns: 1fr; gap: 24px; }
   .rule-draft { padding: 12px 16px; }
-  .children-table { overflow-x: auto; }
-  .children-table table { min-width: 660px; }
   .content-review-notice .shell { padding-inline: var(--gutter); }
 }
 @media print {
@@ -790,7 +774,6 @@ h4, h5, h6 { font-size: var(--title-sm); }
   .contact-details > a { padding-block: 12px; }
   .contact-form, .form-grid { gap: 14px; }
   .contact-form input:not([type=checkbox]), .contact-form textarea { min-height: 44px; padding: 10px 12px; }
-  .search-form { min-height: 48px; padding-block: 10px; }
 }
 
 /* Subtelne tło pojezierza widoczne pomiędzy kartami i sekcjami. */
@@ -958,10 +941,6 @@ h4, h5, h6 { font-size: var(--title-sm); }
 .subpage .contact-form input:not([type=checkbox]), .subpage .contact-form textarea { background: #fff; }
 .subpage .contact-details > a { font-size: 18px; overflow-wrap: anywhere; }
 .subpage .contact-strip { display: flex; flex-wrap: wrap; gap: 16px 32px; font-size: 18px; }
-.subpage .search-page { max-width: none; }
-.subpage .search-result { display: block; padding: 24px 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; }
-.subpage .search-result h2 { font-size: 22px; }
-.subpage .search-result p { color: var(--muted); margin-top: 8px; }
 .subpage .triathlon-course { margin: 24px 0 0; }
 .subpage .triathlon-options { padding-top: 24px; }
 .subpage .variant-accordion { border-top: 1px solid var(--line); }
@@ -1166,3 +1145,14 @@ h4, h5, h6 { font-size: var(--title-sm); }
 
 /* Kolejność fal pod tabelą kategorii dzieci. */
 .children-waves { margin: 0.75rem 0 0; max-width: 72ch; font-size: var(--text-small); }
+/* Tabela kategorii dzieci na telefonie: każdy wiersz jako karta, jak w harmonogramie. */
+@media (max-width: 767px) {
+  .subpage .children-table { overflow: visible; }
+  .subpage .children-table thead { display: none; }
+  .subpage .children-table table, .subpage .children-table tbody, .subpage .children-table tr, .subpage .children-table th, .subpage .children-table td { display: block; width: 100%; min-width: 0; }
+  .subpage .children-table tr { padding: 12px 16px; margin-bottom: 14px; border: 1px solid var(--line); border-radius: 4px; background: var(--white); }
+  .subpage .children-table th[scope=row] { padding: 2px 0 8px; border: 0; font-size: 18px; }
+  .subpage .children-table td { display: grid; grid-template-columns: 96px minmax(0,1fr); gap: 10px; padding: 6px 0; border: 0; }
+  .subpage .children-table td::before { content: attr(data-label); font-size: var(--text-caption); font-weight: 600; color: var(--muted); }
+  .subpage .children-table td[colspan] { display: block; }
+}

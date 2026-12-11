@@ -1,12 +1,12 @@
 import { Component, useEffect } from 'react'
 import type { ErrorInfo, ReactNode } from 'react'
-import { Link, Navigate, useLocation } from 'react-router'
-import { Footer, Header, PageIntro, PageMeta } from './components'
-import { history, labels, path } from './data'
+import { Navigate, useLocation } from 'react-router'
+import { Footer, Header } from './components'
+import { labels, path } from './data'
 import type { Locale } from './data'
 import { events2027 } from './edition'
-import { Athlete2027, ContentReviewNotice, Event2027Page, Home2027, Partners2027, Program2027, Registration2027, Rule2027Page, Rules2027, Search2027, Spectator2027 } from './edition-pages'
-import { ArticlePage, ContactPage, ContentRoute, MissingPage } from './pages'
+import { Athlete2027, ContentReviewNotice, Event2027Page, Home2027, Partners2027, Program2027, Registration2027, Rule2027Page, Rules2027, Spectator2027 } from './edition-pages'
+import { ContactPage, ContentRoute, MissingPage } from './pages'
 import { ForPartners2027 } from './partner-page'
 import { SiteMotion } from './motion'
 import { reviewContent, ruleDocuments } from './details'
@@ -22,7 +22,7 @@ const redirects: Record<string, string> = {
   'triathlon-dzieci': 'zawody/triathlon-lipiany#dzieci', 'triathlon-dzieci-i-mlodzikow': 'zawody/triathlon-lipiany#dzieci',
   harmonogram: 'program', trasy: 'program/triathlon-lipiany', 'plan-sytuacyjny': 'program/triathlon-lipiany',
   'opis-imprezy': 'zawody/triathlon-lipiany', 'pakiet-startowy': 'dla-zawodnika#pakiety', dojazd: 'dla-zawodnika#dojazd',
-  noclegi: 'dla-kibica', 'utrudnienia-w-ruchu': 'dla-zawodnika#dojazd', 'dane-konta': 'zapisy',
+  'dane-konta': 'zapisy',
   'regulaminy-puchar': 'regulaminy', 'bieg-nad-wadolem': 'zawody/bieg-nad-wadolem', 'open-water-13-czerwca-2026': 'zawody/open-water',
 }
 export default function App() {
@@ -66,11 +66,7 @@ export default function App() {
   else if (slug === 'regulaminy') page = <Rules2027 lang={lang} />
   else if (slug === 'partnerzy') page = <Partners2027 lang={lang} />
   else if (slug === 'kontakt') page = <ContactPage lang={lang} />
-  else if (['szukaj', 'suche'].includes(slug)) page = <Search2027 lang={lang} />
-  else if (slug === 'aktualnosci') page = <Home2027 lang={lang} />
-  else if (slug === 'wyniki') page = <><PageMeta lang={lang} title={labels[lang].results} /><PageIntro lang={lang} title={labels[lang].results} /><section className="section"><div className="shell"><Link to={path(lang, 'program')}>{lang === 'pl' ? 'Program weekendu' : 'Wochenendprogramm'}</Link></div></section></>
-  else if (history.some(item => item.slug === slug)) page = <ArticlePage lang={lang} slug={slug} />
   else if (/^(?:2026\/|category\/|portfolio\/|pl\/|opis-imprezy|regulamin|formularz|rejestracja|blog-home-page|search-results-page|triathlon-lipiany-2024)/.test(slug)) page = <ContentRoute lang={lang} slug={slug} />
   else page = <MissingPage lang={lang} />
-  return <><a className="skip-link" href="#main">{labels[lang].skip}</a><Header lang={lang} slug={slug} /><main id="main" className={slug && slug !== 'aktualnosci' ? `subpage${ruleDocument ? ' subpage--document' : ''}` : undefined} tabIndex={-1}><ContentReviewNotice lang={lang} /><PageBoundary key={`${lang}/${slug}`}>{page}</PageBoundary></main><Footer lang={lang} /><SiteMotion pageKey={location.pathname} /></>
+  return <><a className="skip-link" href="#main">{labels[lang].skip}</a><Header lang={lang} slug={slug} /><main id="main" className={slug ? `subpage${ruleDocument ? ' subpage--document' : ''}` : undefined} tabIndex={-1}><ContentReviewNotice lang={lang} /><PageBoundary key={`${lang}/${slug}`}>{page}</PageBoundary></main><Footer lang={lang} /><SiteMotion pageKey={location.pathname} /></>
 }

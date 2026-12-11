@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import type { MouseEvent, ReactNode } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
-import { contact, labels, partnerGroups, partners, path, searchSlug } from './data'
+import { contact, labels, partnerGroups, partners, path } from './data'
 import type { Locale } from './data'
 import { edition, events2027, eventPath, menu2027, say } from './edition'
 import { partnerOffer } from './partner-offer'
@@ -79,8 +79,7 @@ export function Header({ lang, slug }: { lang: Locale; slug: string }) {
     return () => mq.removeEventListener('change', close)
   }, [])
   function languageLink(next: Locale) {
-    const nextSlug = ['suche', 'szukaj'].includes(slug) ? searchSlug(next) : slug
-    return path(next, nextSlug) + location.search + location.hash
+    return path(next, slug) + location.search + location.hash
   }
   const language = <div className="languages" role="group" aria-label={t.language}>{(['pl', 'de'] as const).map(value => <Link key={value} to={languageLink(value)} lang={value} aria-label={value === 'pl' ? 'Polski' : 'Deutsch'} title={value === 'pl' ? 'Polski' : 'Deutsch'} aria-current={value === lang ? 'page' : undefined}>
     <svg className="language-flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false">
@@ -101,7 +100,6 @@ export function Header({ lang, slug }: { lang: Locale; slug: string }) {
           <Link className="nav-link" to={path(lang, 'dla-partnerow')} aria-current={slug === 'dla-partnerow' ? 'page' : undefined}>{partnerOffer.menu[lang]}</Link>
         </nav>
         <div className="header__actions">
-          <Link className="icon-button header__search" to={path(lang, searchSlug(lang))} aria-label={t.search}><Icon name="search" /></Link>
           <div className="header__languages">{language}</div>
           <button className="icon-button burger" type="button" onClick={() => setMobile(true)} aria-label={t.menu} aria-expanded={mobile} aria-controls="mobile-menu"><Icon name="menu" /></button>
           <Link className="button header__signup" to={path(lang, 'zapisy')} aria-current={slug === 'zapisy' ? 'page' : undefined}>{t.signup}</Link>
@@ -116,7 +114,6 @@ export function Header({ lang, slug }: { lang: Locale; slug: string }) {
         <details><summary>{t.events}<Icon name="chevron" /></summary><div>{eventItems.map(item => <Link key={item.to} to={item.to} aria-current={path(lang, slug) === item.to ? 'page' : undefined}>{item.label}</Link>)}</div></details>
         <details><summary>{say(lang, 'Program', 'Programm')}<Icon name="chevron" /></summary><div>{programItems.map(item => <Link key={item.to} to={item.to} aria-current={path(lang, slug) === item.to ? 'page' : undefined}>{item.label}</Link>)}</div></details>
         <Link to={path(lang, 'dla-zawodnika')} aria-current={slug === 'dla-zawodnika' ? 'page' : undefined}>{say(lang, 'Dla zawodnika', 'Für Teilnehmer')}</Link><Link to={path(lang, 'dla-kibica')} aria-current={slug === 'dla-kibica' ? 'page' : undefined}>{say(lang, 'Dla kibica', 'Für Zuschauer')}</Link><Link to={path(lang, 'dla-partnerow')} aria-current={slug === 'dla-partnerow' ? 'page' : undefined}>{partnerOffer.menu[lang]}</Link>
-        <Link to={path(lang, searchSlug(lang))}>{t.search}<Icon name="search" /></Link>
       </nav>
       <div className="mobile-menu__bottom">{language}<div className="mobile-menu__end"><Link className="button" to={path(lang, 'zapisy')}>{t.signup}</Link><FacebookLink lang={lang} /></div></div>
     </dialog>

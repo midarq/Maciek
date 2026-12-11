@@ -82,6 +82,10 @@ wersja uzgodniona 9.12.2026) leżą w `public/assets/pdf/regulaminy-2027/`; nows
 wersje wgrywaj pod tymi samymi nazwami plików, żeby linki się nie zmieniły. Dla
 dokumentu z plikiem roboczy szablon nie jest już wyświetlany, a jego dawny adres
 prowadzi do wykazu regulaminów. Stare regulaminy z 2026 r. usunięto z serwisu.
+Korekty klienta z 11.12.2026 (4 pętle biegu olimpijki i sztafety olimpijskiej,
+kontakt w regulaminie biegu) są naniesione w PDF-ach olimpijki, sztafety
+olimpijskiej i biegu, w tym samym układzie co pozostałe dokumenty; organizator
+powinien nanieść je też w swoich plikach źródłowych.
 Fonty są hostowane lokalnie; ich licencje znajdują się w `public/assets/fonts/`.
 
 Tło jezior pozostaje nieruchome podczas przewijania. Kliknięcie lub pojedyncze

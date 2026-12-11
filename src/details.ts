@@ -111,21 +111,22 @@ export const routeMaps: RouteMap[] = [
   map('sprint-run', 'sprint', 'Sprint — bieg 4 km, dwie pętle po 2 km', 'Sprint — Laufen 4 km, zwei Runden à 2 km', '8e22c2c0-f823-4c67-935e-3af35d89d1f7.jpg'),
   map('olympic-swim', 'olimpijka', 'Olimpijka — pływanie 1500 m', 'Olympische Distanz — Schwimmen 1500 m', 'trasa-pływacka-Olimpijka.jpg'),
   map('olympic-bike', 'olimpijka', 'Olimpijka — rower 40 km, dwie pętle po 20 km', 'Olympische Distanz — Radfahren 40 km, zwei Runden à 20 km', 'trasa-rowerowa-Olimpijka.jpg'),
-  // Mapa z 2026 r. (cztery pętle po 2,5 km); regulamin 2027 podaje 3 pętle —
-  // do wymiany na mapę organizatora.
-  map('olympic-run', 'olimpijka', 'Olimpijka — bieg 10 km', 'Olympische Distanz — Laufen 10 km', 'trasa-biegowa-Olimpijka.jpg'),
+  // Cztery pętle po 2,5 km — tak jak na mapie i w regulaminie po korekcie z 11.12.2026.
+  map('olympic-run', 'olimpijka', 'Olimpijka — bieg 10 km, cztery pętle po 2,5 km', 'Olympische Distanz — Laufen 10 km, vier Runden à 2,5 km', 'trasa-biegowa-Olimpijka.jpg'),
   map('ow-1000', '1000', 'Open Water — jedna pętla 1000 m wyznaczona bojami', 'Open Water — eine mit Bojen markierte Runde über 1000 m', 'trasa-1km.jpg'),
 ]
 
 export const routeLaps = {
   sprint: t('400 m w jeziorze Wądół · 18 km rowerem: jedna pętla · 4 km biegiem: dwie pętle po 2 km.', '400 m im Wądół-See · 18 km Radfahren: eine Runde · 4 km Laufen: zwei Runden à 2 km.'),
-  olimpijka: t('1500 m w jeziorze Wądół · 40 km rowerem: dwie pętle po 20 km · 10 km biegiem: trzy pętle.', '1500 m im Wądół-See · 40 km Radfahren: zwei Runden à 20 km · 10 km Laufen: drei Runden.'),
+  olimpijka: t('1500 m w jeziorze Wądół · 40 km rowerem: dwie pętle po 20 km · 10 km biegiem: cztery pętle po 2,5 km.', '1500 m im Wądół-See · 40 km Radfahren: zwei Runden à 20 km · 10 km Laufen: vier Runden à 2,5 km.'),
 }
 export const relayVariants = [
   t('Sprint: 400 m pływania, 18 km na rowerze i 4 km biegu.', 'Sprint: 400 m Schwimmen, 18 km Radfahren und 4 km Laufen.'),
   t('Olimpijka: 1500 m pływania, 40 km na rowerze i 10 km biegu.', 'Olympische Distanz: 1500 m Schwimmen, 40 km Radfahren und 10 km Laufen.'),
 ]
 export const relayTeam = t('Drużyna składa się z trzech osób, bez względu na płeć: jedna osoba płynie, druga jedzie na rowerze, a trzecia biegnie. Każda osoba musi mieć ukończone 16 lat w dniu zawodów; osoba niepełnoletnia startuje za pisemną zgodą opiekuna prawnego.', 'Ein Team besteht aus drei Personen, unabhängig vom Geschlecht: Eine Person schwimmt, die zweite fährt Rad und die dritte läuft. Jede Person muss am Wettkampftag das 16. Lebensjahr vollendet haben; Minderjährige starten mit schriftlicher Einwilligung der erziehungsberechtigten Person.')
+// Zmiany składu sztafety: decyzja klienta z 11.12.2026 (regulaminy sztafet o tym nie mówią).
+export const relayChanges = t('Skład drużyny można zmieniać do końca zapisów.', 'Die Teambesetzung kann bis zum Ende der Anmeldung geändert werden.')
 export const guardianRules = t('Dziecko startuje za pisemną zgodą rodzica lub opiekuna prawnego. Opiekun podpisuje zgodę w biurze zawodów przy odbiorze pakietu startowego. Podczas weryfikacji w biurze zawodnik powinien mieć legitymację szkolną lub inny dokument potwierdzający dane i wiek. Zawody mają charakter rodzinny: mogą w nich wystartować także dorośli, rodzice i opiekunowie, ale nie są klasyfikowani.', 'Kinder starten mit schriftlicher Einwilligung eines Elternteils oder einer erziehungsberechtigten Person. Die Einwilligung wird bei der Abholung der Startunterlagen im Wettkampfbüro unterschrieben. Zur Überprüfung im Wettkampfbüro brauchen die Kinder einen Schülerausweis oder ein anderes Dokument, das Personalien und Alter bestätigt. Es ist ein Familienwettkampf: Auch Erwachsene, Eltern und Betreuer können starten, werden aber nicht gewertet.')
 const childrenCourse = { swim: '100 m', bike: '6 km', run: '1 km' }
 // Fale startują od najstarszej kategorii: pierwsza o 9:45, kolejne na sygnał sędziego.
@@ -142,6 +143,9 @@ export const officeInfo = [
   t('W sobotę 12 czerwca pakiety Open Water i Biegu nad Wądołem odbierzesz w biurze zawodów w rejonie MGOK przy ul. Okrzei 1. Pakiety Open Water 1000 m wydajemy w godz. 8:30–9:30, 3000 m w godz. 8:30–10:30, a biegu w godz. 10:30–12:45.', 'Am Samstag, 12. Juni, werden die Startunterlagen für Wądół Open Water und den Lauf am Wądół im Wettkampfbüro beim Kulturzentrum MGOK an der ul. Okrzei 1 ausgegeben: Open Water 1000 m von 8:30 bis 9:30 Uhr, Open Water 3000 m von 8:30 bis 10:30 Uhr und der Lauf am Wądół von 10:30 bis 12:45 Uhr.'),
   t('W niedzielę 13 czerwca biuro zawodów działa w Hali Sportowej przy ul. Kopernika 9. Pakiety dzieci i młodzieży będą wydawane w godz. 7:00–8:45, a pakiety dorosłych i sztafet w godz. 7:00–9:30. Pakiety na wszystkie niedzielne konkurencje można odebrać również w sobotę, 12 czerwca, w godz. 17:00–20:00 w Hali Sportowej przy ul. Kopernika 9. Rowery wstawisz do strefy zmian przy Stadionie Miejskim w godz. 8:00–9:45.', 'Am Sonntag, 13. Juni, ist das Wettkampfbüro in der Sporthalle an der ul. Kopernika 9. Startunterlagen für Kinder und Jugendliche werden von 7:00 bis 8:45 Uhr ausgegeben, für Erwachsene und Staffeln von 7:00 bis 9:30 Uhr. Die Startunterlagen für alle Wettkämpfe am Sonntag gibt es auch am Samstag, 12. Juni, von 17:00 bis 20:00 Uhr in der Sporthalle an der ul. Kopernika 9. Die Räder bringst du von 8:00 bis 9:45 Uhr in die Wechselzone am Stadtstadion.'),
 ]
+// Decyzja klienta z 11.12.2026: szczegóły dojazdu, parkingów i utrudnień w ruchu
+// organizator poda 1–2 tygodnie przed zawodami; wtedy trafią do logistics.parking.
+export const arrivalLater = t('Szczegółowe informacje o dojeździe, parkingach i utrudnieniach w ruchu opublikujemy 1–2 tygodnie przed zawodami.', 'Genaue Informationen zu Anreise, Parkplätzen und Verkehrsbehinderungen veröffentlichen wir 1–2 Wochen vor dem Wettkampf.')
 export const arrivalInfo = t('Sobotnie zawody Open Water i Bieg nad Wądołem odbywają się w rejonie MGOK przy ul. Okrzei 1 w Lipianach. W niedzielę kieruj się na plażę miejską przy ul. Lipowej, jeśli chcesz zobaczyć start triathlonu. Biuro niedzielnych zawodów mieści się w Hali Sportowej przy ul. Kopernika 9. Plan parkingów i zmiany w organizacji ruchu opublikujemy przed weekendem.', 'Am Samstag finden Wądół Open Water und der Lauf am Wądół beim Kulturzentrum MGOK an der ul. Okrzei 1 statt. Am Sonntag könnt ihr die Triathlonstarts am Stadtstrand an der ul. Lipowa verfolgen. Das Wettkampfbüro am Sonntag befindet sich in der Sporthalle an der ul. Kopernika 9. Informationen zu Parkplätzen und Verkehrsänderungen veröffentlichen wir vor dem Sportwochenende.')
 export const spectatorPoints = [t('W sobotę zawodnikom można kibicować w wyznaczonej strefie nad jeziorem przy MGOK oraz w rejonie startu i mety biegu. W niedzielę dobre miejsca do obserwowania triathlonu znajdziesz w strefie startu przy plaży miejskiej oraz przy wyznaczonych punktach na trasie biegowej i mecie. Dokładne lokalizacje i dojścia pokażemy na planie zawodów.', 'Am Samstag könnt ihr die Wettkämpfe von den ausgewiesenen Bereichen am See beim Kulturzentrum MGOK und am Start und Ziel des Laufs verfolgen. Am Sonntag gibt es Zuschauerbereiche am Start am Stadtstrand sowie an ausgewiesenen Punkten der Laufstrecke und im Zielbereich. Die genauen Standorte stehen im Veranstaltungsplan.')]
 export const festivalInfo = t('Po sobotnich startach planujemy festyn dla mieszkańców, rodzin i kibiców. Szczegółowy program, miejsce i zasady udziału w aktywnościach podamy w programie weekendu.', 'Nach den Wettkämpfen am Samstag ist ein Fest für Einwohner, Familien und Zuschauer geplant. Weitere Informationen zum Programm, zum Veranstaltungsort und zur Teilnahme findet ihr im Wochenendprogramm.')
@@ -159,8 +163,9 @@ export interface RuleDocument {
 // Regulaminy 2027 w wersji uzgodnionej 9.12.2026 (PDF, public/assets/pdf/regulaminy-2027/;
 // zastąpiły wersję z 8.12.2026). Godziny, limity i miejsca są zgodne z programem
 // weekendu w edition.ts; adres organizatora: ul. Barlinecka 3J, 74-240 Lipiany.
-// Regulamin biegu podaje w części 11 kontakt eventy@epidemiasportu-team.pl,
-// a reklamacje i pozostałe regulaminy — info@triathlon-lipiany.pl (do wyjaśnienia).
+// Korekty klienta z 11.12.2026 naniesione w PDF-ach: bieg olimpijki i sztafety
+// olimpijskiej — 4 pętle po 2,5 km (było 3); kontakt w części 11 regulaminu biegu —
+// info@triathlon-lipiany.pl (było eventy@epidemiasportu-team.pl).
 // Najważniejsze ustalenia z regulaminów (opłaty, limity, warunki udziału)
 // są w rule-facts.ts i pokazują się pod dokumentami na stronach zawodów.
 export const ruleDocuments: RuleDocument[] = [

@@ -1,5 +1,5 @@
 import type { Locale, Localized } from './data'
-import { arrivalInfo, childrenCategories, equipment, festivalInfo, guardianRules, officeInfo, packages, places, relayTeam, relayVariants, routeDescriptions, routeMaps, runningDistance, schedulePlaces, showDetail, spectatorPoints } from './details'
+import { arrivalInfo, childrenCategories, equipment, festivalInfo, guardianRules, officeInfo, packages, places, relayChanges, relayTeam, relayVariants, routeDescriptions, routeMaps, runningDistance, schedulePlaces, showDetail, spectatorPoints } from './details'
 import type { RouteMap } from './details'
 
 export const text = (pl: string, de: string): Localized => ({ pl, de })
@@ -55,7 +55,7 @@ function eventResources(id: EventId): EventResources {
 export const events2027: Event2027[] = [
   { id: 'triathlon', titleAccent: text('Triathlon', 'Triathlon'), name: text('Triathlon Lipiany', 'Triathlon Lipiany'), titleLines: [text('Triathlon', 'Triathlon'), text('Lipiany', 'Lipiany')], slug: 'zawody/triathlon-lipiany', programSlug: 'program/triathlon-lipiany', image: '/assets/img/home-triathlon-clean.webp', imageWidth: 1402, imageHeight: 1122, description: text('Sprint, olimpijka i wspólny start w sztafecie. Znajdź swój sposób na triathlon w Lipianach.', 'Sprint, olympische Distanz und gemeinsam als Staffel. Finde deinen Triathlon in Lipiany.'), distance: text('Sprint · Olimpijka · Sztafety', 'Sprint · Olympisch · Staffeln') },
   { id: 'open-water', titleAccent: text('Open Water', 'Open Water'), name: text('Wądół Open Water', 'Wądół Open Water'), titleLines: [text('Wądół', 'Wądół'), text('Open Water', 'Open Water')], slug: 'zawody/open-water', programSlug: 'program/open-water', image: '/assets/img/home-open-water-clean.webp', imageWidth: 1402, imageHeight: 1122, description: text('Wybierz 1000 m lub 3000 m i podejmij wyzwanie na wodach otwartych w Lipianach.', 'Wähle 1000 m oder 3000 m und stelle dich der Freiwasser-Herausforderung in Lipiany.'), distance: text('1000 m · 3000 m', '1000 m · 3000 m') },
-  { id: 'bieg', titleAccent: text('Bieg', 'Lauf'), name: text('Bieg nad Wądołem', 'Lauf am Wądół'), titleLines: [text('Bieg nad', 'Lauf am'), text('Wądołem', 'Wądół')], slug: 'zawody/bieg-nad-wadolem', programSlug: 'program/bieg-nad-wadolem', image: '/assets/img/home-bieg-clean.webp', imageWidth: 1402, imageHeight: 1122, description: text('Bieg ku czci Aleksa. Dołącz do wspólnego sportowego spotkania w Lipianach.', 'Ein Lauf zu Ehren von Aleks. Sei beim gemeinsamen Sportwochenende in Lipiany dabei.'), distance: text('', '') },
+  { id: 'bieg', titleAccent: text('Bieg', 'Lauf'), name: text('Bieg nad Wądołem', 'Lauf am Wądół'), titleLines: [text('Bieg nad', 'Lauf am'), text('Wądołem', 'Wądół')], slug: 'zawody/bieg-nad-wadolem', programSlug: 'program/bieg-nad-wadolem', image: '/assets/img/home-bieg-clean.webp', imageWidth: 1402, imageHeight: 1122, description: text('Bieg ku czci Alexa. Dołącz do wspólnego sportowego spotkania w Lipianach.', 'Ein Lauf zu Ehren von Alex. Sei beim gemeinsamen Sportwochenende in Lipiany dabei.'), distance: text('', '') },
   { id: 'dzieci', titleAccent: text('Triathlon', 'Triathlon'), name: text('Triathlon dzieci', 'Kindertriathlon'), titleLines: [text('Triathlon', 'Triathlon'), text('dzieci', 'für Kinder')], slug: 'zawody/triathlon-lipiany#dzieci', programSlug: 'program/triathlon-lipiany', image: '/assets/img/tresc/289594026_567886484706034_4173012077054302764_n.jpg', imageWidth: 1400, imageHeight: 934, description: text('Sportowa przygoda dla najmłodszych.', 'Sport für die Jüngsten.'), distance: text('', '') },
 ]
 
@@ -151,7 +151,7 @@ export const edition = {
       `Start Lauf am Wądół${showDetail('runningDistance') ? ` — ${runningDistance}` : ''}`,
     ) : row.name,
   })) as ScheduleItem[],
-  relay: { variants: showDetail('relayFormat') ? relayVariants : null, teamComposition: showDetail('relayFormat') ? relayTeam : null, rules: null as Localized | null },
+  relay: { variants: showDetail('relayFormat') ? relayVariants : null, teamComposition: showDetail('relayFormat') ? relayTeam : null, rules: relayChanges as Localized | null },
   children: { categories: showDetail('childrenCategories') ? childrenCategories : [], guardianRules: showDetail('guardianRules') ? guardianRules : null },
   firstTriathlon: { criteria: null as string | null, classification: null as string | null, prizes: null as string | null },
   running: { distance: showDetail('runningDistance') ? runningDistance : null, memorial: null as string | null },
@@ -193,7 +193,7 @@ export const editionCopy = {
   relay: text('Jeden zespół, wspólny cel. Zbierz znajomych, współpracowników lub klubową ekipę i podzielcie między siebie sportowe wyzwanie. Sztafeta to okazja do wspólnego startu i kibicowania sobie na trasie.', 'Ein Team, ein gemeinsames Ziel. Teile die sportliche Herausforderung mit Freunden, Kollegen oder deinem Verein. Eine Staffel verbindet einen gemeinsamen Start mit gegenseitiger Unterstützung.'),
   children: text('Triathlon dzieci to zaproszenie do sportowej przygody w Lipianach.', 'Der Kindertriathlon lädt zu einem sportlichen Abenteuer in Lipiany ein.'),
   first: text('Pierwszy start? Sprint może być Twoim początkiem z triathlonem. Organizator przewidział kategorię „Mój pierwszy triathlon”.', 'Dein erster Start? Der Sprint kann dein Einstieg in den Triathlon sein. Die Kategorie „Mein erster Triathlon“ ist vorgesehen.'),
-  memorial: text('Ten bieg odbywa się ku czci Aleksa. Łączy nas sport i pamięć.', 'Dieser Lauf findet zu Ehren von Aleks statt. Sport und Erinnerung verbinden uns.'),
+  memorial: text('Ten bieg odbywa się ku czci Alexa. Łączy nas sport i pamięć.', 'Dieser Lauf findet zu Ehren von Alex statt. Sport und Erinnerung verbinden uns.'),
 }
 
 export function eventDistance(event: Event2027, lang: Locale) { return event.id === 'bieg' ? edition.running.distance || event.distance[lang] : event.id === 'dzieci' && edition.children.categories.length ? edition.children.categories.map(row => `${row.age} ${lang === 'pl' ? 'lat' : 'Jahre'}`).join(' · ') : event.distance[lang] }

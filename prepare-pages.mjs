@@ -17,7 +17,6 @@ const routes = new Set([
   ...Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), match => new URL(match[1]).pathname),
   ...Object.keys(content.redirects),
   ...Object.keys(content.pages).flatMap(slug => [`/${slug}/`, `/de/${slug}/`]),
-  '/szukaj/', '/de/suche/', '/aktualnosci/', '/de/aktualnosci/',
 ])
 // Real index files let Pages serve refreshed/deep links without an SPA redirect.
 for (const route of routes) {
