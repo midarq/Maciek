@@ -1,6 +1,7 @@
 import type { Locale, Localized } from './data'
 import { arrivalInfo, childrenCategories, equipment, festivalInfo, guardianRules, officeInfo, packages, places, relayChanges, relayTeam, relayVariants, routeDescriptions, routeMaps, runningDistance, schedulePlaces, showDetail, spectatorPoints } from './details'
 import type { RouteMap } from './details'
+import { kidsRuns } from './kids-runs'
 
 export const text = (pl: string, de: string): Localized => ({ pl, de })
 export const say = (lang: Locale, pl: string, de: string) => lang === 'pl' ? pl : de
@@ -21,7 +22,7 @@ export interface Event2027 {
 }
 export interface ScheduleItem {
   id: string
-  event: EventId | 'weekend'
+  event: EventId | 'weekend' | 'biegi-dzieci'
   name: Localized
   day: string | null
   time: string | null
@@ -80,7 +81,9 @@ export const edition = {
   heroMobileImage: '/assets/img/home-hero-triathlon.webp',
   registration: {
     // Strony zapisów w Foxterze (przekazane 10.12.2026). Zapisy dzieci są na
-    // stronie triathlonu, razem z pozostałymi dystansami niedzieli.
+    // stronie triathlonu, razem z pozostałymi dystansami niedzieli. Osobne
+    // formularze dystansów (np. bezpośrednio do Sprintu) wpisz w variants.
+    // Formularz sobotnich biegów dzieci: kidsRuns.signupUrl w kids-runs.ts.
     events: { triathlon: 'https://foxter-sport.pl/triathlon-lipiany-2027', 'open-water': 'https://foxter-sport.pl/wado-open-water-2027', bieg: 'https://foxter-sport.pl/bieg-nad-wadolem-2027', dzieci: 'https://foxter-sport.pl/triathlon-lipiany-2027' } as Record<EventId, string | null>,
     variants: { sprint: null, olimpijka: null, sztafety: null, dzieci: null, '1000': null, '3000': null } as Record<string, string | null>,
   },
@@ -95,34 +98,42 @@ export const edition = {
   // Program weekendu przekazany przez organizatorów (wiadomość od Macieja,
   // listopad 2026); niemieckie etykiety to tłumaczenie tych samych punktów —
   // do przejrzenia przez tłumacza.
-  // Sobota: godziny i miejsca według regulaminów Open Water i biegu w wersji
-  // uzgodnionej 9.12.2026. Zmiany względem programu z listopada: jedna wspólna
-  // dekoracja obu dystansów Open Water 12:45–13:05 (zamiast osobnej dekoracji
-  // 1000 m o 11:15–11:40), dekoracja biegu bez Wądół Challenge, limity 3000 m
-  // i biegu potwierdzone. Biegi dzieci w ramach festynu nie są objęte
-  // regulaminem triathlonu dzieci — wymagają własnych zasad, jeśli zostaną.
+  // Sobota: program z dokumentu „Lipiany 2027 — Sobota: harmonogram i zmiany”
+  // (grudzień 2026) i instrukcji A2 (bezpłatne biegi dzieci w ramach festynu,
+  // własny regulamin 08). Te same godziny są w regulaminach Open Water i biegu.
+  // Dokument soboty jest opisany jako propozycja do uzgodnienia z organizatorem
+  // i obsługą zawodów — zmiana godziny wymaga też zmiany w regulaminach (PDF).
   // Niedziela: 19 pozycji z miejscami według dokumentu organizatora z 10.12.2026
   // („Triathlon Lipiany 2027 — harmonogram”), zgodne z regulaminami; sztafety
   // startują razem z olimpijką (11:00) i dystansem 4:18:4 (11:45), bez osobnego wiersza.
   schedule: [
-    // --- Sobota: Open Water i Bieg nad Wądołem ---
-    { id: 'ow-pakiety-1000', event: 'open-water', name: text('Odbiór pakietów Open Water 1000 m', 'Abholung der Startunterlagen Open Water 1000 m'), day: '2027-06-12', time: '8:30–9:30', place: places.saturdayOffice },
-    { id: 'ow-pakiety-3000', event: 'open-water', name: text('Odbiór pakietów Open Water 3000 m', 'Abholung der Startunterlagen Open Water 3000 m'), day: '2027-06-12', time: '8:30–10:30', place: places.saturdayOffice },
-    { id: 'weekend-otwarcie', event: 'weekend', name: text('Otwarcie sportowego weekendu', 'Eröffnung des Sportwochenendes'), day: '2027-06-12', time: '9:40', place: places.announced },
-    { id: 'ow-odprawa-1000', event: 'open-water', name: text('Odprawa dystansu 1000 m', 'Wettkampfbesprechung 1000 m'), day: '2027-06-12', time: '9:45', place: places.openWaterStart },
-    { id: '1000', event: 'open-water', name: text('Start Open Water 1000 m', 'Start Open Water 1000 m'), day: '2027-06-12', time: '10:00', place: places.openWaterStart },
-    { id: 'ow-limit-1000', event: 'open-water', name: text('Koniec limitu 1000 m (40 minut)', 'Ende des Zeitlimits 1000 m (40 Minuten)'), day: '2027-06-12', time: '10:40', place: null },
-    { id: 'bieg-pakiety', event: 'bieg', name: text('Odbiór pakietów biegu', 'Abholung der Startunterlagen Lauf'), day: '2027-06-12', time: '10:30–12:45', place: places.saturdayOffice },
-    { id: 'ow-odprawa-3000', event: 'open-water', name: text('Odprawa dystansu 3000 m', 'Wettkampfbesprechung 3000 m'), day: '2027-06-12', time: '10:45', place: places.openWaterStart },
-    { id: '3000', event: 'open-water', name: text('Start Open Water 3000 m', 'Start Open Water 3000 m'), day: '2027-06-12', time: '11:00', place: places.openWaterStart },
-    { id: 'ow-limit-3000', event: 'open-water', name: text('Koniec limitu 3000 m (90 minut)', 'Ende des Zeitlimits 3000 m (90 Minuten)'), day: '2027-06-12', time: '12:30', place: null },
-    { id: 'ow-dekoracja', event: 'open-water', name: text('Wspólna dekoracja obu dystansów Open Water', 'Gemeinsame Siegerehrung beider Open-Water-Distanzen'), day: '2027-06-12', time: '12:45–13:05', place: places.announced },
-    { id: 'bieg-odprawa', event: 'bieg', name: text('Odprawa zawodników biegu', 'Wettkampfbesprechung Lauf'), day: '2027-06-12', time: '13:15', place: places.mgok },
-    { id: 'bieg', event: 'bieg', name: text('Start Biegu nad Wądołem — około 8 km', 'Start Lauf am Wądół — ca. 8 km'), day: '2027-06-12', time: '13:30', place: places.mgok },
-    { id: 'bieg-limit', event: 'bieg', name: text('Koniec limitu biegu (75 minut)', 'Ende des Zeitlimits Lauf (75 Minuten)'), day: '2027-06-12', time: '14:45', place: places.runFinish },
-    { id: 'bieg-dekoracja', event: 'bieg', name: text('Dekoracja Biegu nad Wądołem oraz otwarcie festynu', 'Siegerehrung Lauf am Wądół und Eröffnung des Festes'), day: '2027-06-12', time: '15:00–15:30', place: places.announced },
-    { id: 'festyn-dzieci', event: 'weekend', name: text('Proponowane biegi dzieci w ramach festynu', 'Geplante Kinderläufe im Rahmen des Festes'), day: '2027-06-12', time: '15:30–16:15', place: null },
-    { id: 'spotkanie', event: 'weekend', name: text('Główny program festynu', 'Hauptprogramm des Festes'), day: '2027-06-12', time: 'od 16:00', place: null },
+    // --- Sobota: Open Water, Bieg nad Wądołem i festyn rodzinny ---
+    { id: 'ow-pakiety-1000', event: 'open-water', name: text('Odbiór pakietów Open Water 1000 m', 'Abholung der Startunterlagen Open Water 1000 m'), day: '2027-06-12', time: '9:30–11:00', place: places.saturdayOffice },
+    { id: 'ow-pakiety-3000', event: 'open-water', name: text('Odbiór pakietów Open Water 3000 m', 'Abholung der Startunterlagen Open Water 3000 m'), day: '2027-06-12', time: '9:30–12:00', place: places.saturdayOffice },
+    { id: 'weekend-otwarcie', event: 'weekend', name: text('Otwarcie Sportowego Weekendu w Lipianach', 'Eröffnung des Sportwochenendes in Lipiany'), day: '2027-06-12', time: '11:00', place: places.announced },
+    { id: 'ow-odprawa-1000', event: 'open-water', name: text('Odprawa dystansu 1000 m', 'Wettkampfbesprechung 1000 m'), day: '2027-06-12', time: '11:15', place: places.openWaterStart },
+    { id: '1000', event: 'open-water', name: text('Start Open Water 1000 m', 'Start Open Water 1000 m'), day: '2027-06-12', time: '11:30', place: places.openWaterStart },
+    { id: 'bieg-pakiety', event: 'bieg', name: text('Odbiór pakietów biegu', 'Abholung der Startunterlagen Lauf'), day: '2027-06-12', time: '12:00–14:15', place: places.saturdayOffice },
+    { id: 'ow-limit-1000', event: 'open-water', name: text('Koniec limitu 1000 m (40 minut)', 'Ende des Zeitlimits 1000 m (40 Minuten)'), day: '2027-06-12', time: '12:10', place: null },
+    { id: 'ow-odprawa-3000', event: 'open-water', name: text('Odprawa dystansu 3000 m', 'Wettkampfbesprechung 3000 m'), day: '2027-06-12', time: '12:15', place: places.openWaterStart },
+    { id: '3000', event: 'open-water', name: text('Start Open Water 3000 m', 'Start Open Water 3000 m'), day: '2027-06-12', time: '12:30', place: places.openWaterStart },
+    { id: 'festyn-gastronomia', event: 'weekend', name: text('Otwarcie gastronomii i strefy wystawców', 'Gastronomie und Ausstellerbereich öffnen'), day: '2027-06-12', time: '13:00', place: places.festival },
+    { id: 'ow-limit-3000', event: 'open-water', name: text('Koniec limitu 3000 m (90 minut)', 'Ende des Zeitlimits 3000 m (90 Minuten)'), day: '2027-06-12', time: '14:00', place: null },
+    { id: 'ow-dekoracja', event: 'open-water', name: text('Wspólna dekoracja obu dystansów Open Water', 'Gemeinsame Siegerehrung beider Open-Water-Distanzen'), day: '2027-06-12', time: '14:15–14:35', place: places.announced },
+    { id: 'bieg-odprawa', event: 'bieg', name: text('Odprawa i wspólna rozgrzewka biegaczy', 'Wettkampfbesprechung und gemeinsames Aufwärmen der Läufer'), day: '2027-06-12', time: '14:45', place: places.mgok },
+    { id: 'bieg', event: 'bieg', name: text('Start Biegu nad Wądołem — około 8 km', 'Start Lauf am Wądół — ca. 8 km'), day: '2027-06-12', time: '15:00', place: places.mgok },
+    { id: 'festyn-otwarcie', event: 'weekend', name: text('Otwarcie festynu rodzinnego', 'Eröffnung des Familienfestes'), day: '2027-06-12', time: '15:00', place: places.festival },
+    { id: 'biegi-dzieci-numery', event: 'biegi-dzieci', name: text('Odbiór numerów dzieci i zapisy na miejscu w miarę wolnych miejsc', 'Startnummern für Kinder und Anmeldung vor Ort bei freien Plätzen'), day: '2027-06-12', time: '15:00–16:30', place: places.kidsRunsDesk },
+    { id: 'bieg-pierwsi', event: 'bieg', name: text('Spodziewani pierwsi biegacze na mecie', 'Erste Läufer im Ziel erwartet'), day: '2027-06-12', time: 'ok. 15:30', place: places.runFinish },
+    { id: 'bieg-limit', event: 'bieg', name: text('Koniec limitu biegu (75 minut)', 'Ende des Zeitlimits Lauf (75 Minuten)'), day: '2027-06-12', time: '16:15', place: places.runFinish },
+    { id: 'bieg-dekoracja', event: 'bieg', name: text('Dekoracja Biegu nad Wądołem', 'Siegerehrung Lauf am Wądół'), day: '2027-06-12', time: '16:30–16:45', place: places.announced },
+    { id: 'biegi-dzieci-rozgrzewka', event: 'biegi-dzieci', name: text('Zbiórka i wspólna rozgrzewka dzieci', 'Treffpunkt und gemeinsames Aufwärmen der Kinder'), day: '2027-06-12', time: '16:35', place: places.kidsRuns },
+    { id: 'biegi-dzieci', event: 'biegi-dzieci', name: text('Bezpłatne biegi dzieci — start pierwszej serii', 'Kostenlose Kinderläufe — Start des ersten Durchgangs'), day: '2027-06-12', time: '16:45', place: places.kidsRuns },
+    { id: 'triathlon-pakiety-sobota', event: 'triathlon', name: text('Odbiór pakietów na niedzielne konkurencje triathlonu', 'Abholung der Startunterlagen für die Triathlonwettkämpfe am Sonntag'), day: '2027-06-12', time: '17:00–20:00', place: places.office },
+    { id: 'biegi-dzieci-dekoracja', event: 'biegi-dzieci', name: text('Wspólna dekoracja dzieci i pamiątkowe zdjęcie', 'Gemeinsame Siegerehrung der Kinder und Erinnerungsfoto'), day: '2027-06-12', time: '17:30', place: places.kidsRuns },
+    { id: 'festyn-konkursy', event: 'weekend', name: text('Konkursy rodzinne i atrakcje partnerów', 'Familienwettbewerbe und Attraktionen der Partner'), day: '2027-06-12', time: '17:45', place: places.festival },
+    { id: 'festyn-final', event: 'weekend', name: text('Finał konkursów z nagrodami', 'Finale der Wettbewerbe mit Preisen'), day: '2027-06-12', time: '18:30', place: places.festival },
+    { id: 'festyn-zakonczenie', event: 'weekend', name: text('Zakończenie festynu', 'Ende des Familienfestes'), day: '2027-06-12', time: '19:00', place: places.festival },
     // --- Niedziela: Triathlon Lipiany ---
     { id: 'tri-pakiety-dzieci', event: 'dzieci', name: text('Odbiór pakietów dzieci i młodzieży', 'Abholung der Startunterlagen für Kinder und Jugendliche'), day: '2027-06-13', time: '7:00–8:45', place: places.office },
     { id: 'triathlon-office', event: 'triathlon', name: text('Odbiór pakietów dorosłych i sztafet', 'Abholung der Startunterlagen für Erwachsene und Staffeln'), day: '2027-06-13', time: '7:00–9:30', place: places.office },
@@ -153,11 +164,9 @@ export const edition = {
   })) as ScheduleItem[],
   relay: { variants: showDetail('relayFormat') ? relayVariants : null, teamComposition: showDetail('relayFormat') ? relayTeam : null, rules: relayChanges as Localized | null },
   children: { categories: showDetail('childrenCategories') ? childrenCategories : [], guardianRules: showDetail('guardianRules') ? guardianRules : null },
-  firstTriathlon: { criteria: null as string | null, classification: null as string | null, prizes: null as string | null },
   running: { distance: showDetail('runningDistance') ? runningDistance : null, memorial: null as string | null },
   party: { audience: null as string | null, entryRules: null as string | null },
   logistics: { office: [officeInfo[0], officeInfo[1]] as (Localized | null)[], arrival: showDetail('locations') ? arrivalInfo : null, parking: [] as Localized[], spectatorPoints: showDetail('locations') ? spectatorPoints : [], spectatorActivities: [festivalInfo] },
-  privacy: null as { name: string; url: string } | null,
   partnersConfirmed: false,
 }
 
@@ -167,7 +176,7 @@ export const triathlonVariants = [
 ]
 // Punkty programu pokazywane jako „starty zawodów” — kolejność bierze się
 // z kolejności w edition.schedule, więc lista sama układa się chronologicznie.
-export const startIds = ['1000', '3000', 'bieg', 'dzieci', 'olimpijka', 'sprint']
+export const startIds = ['1000', '3000', 'bieg', 'biegi-dzieci', 'dzieci', 'olimpijka', 'sprint']
 // Starty wyróżnione w niedzielnym harmonogramie.
 export const highlightedStarts = ['dzieci', 'olimpijka', 'sprint']
 export function eventById(id: EventId) { return events2027.find(event => event.id === id)! }
@@ -182,17 +191,17 @@ export function variantStart(id: string): ScheduleItem | undefined {
 }
 export function eventPath(event: Event2027, lang: Locale) { const [slug, hash] = event.slug.split('#'); return `${lang === 'de' ? '/de' : ''}/${slug}/${hash ? `#${hash}` : ''}` }
 export const menu2027 = {
-  events: events2027.filter(event => event.id !== 'dzieci').map(event => ({ label: event.name, slug: event.slug })),
+  // Biegi dzieci (sobota) mają własną podstronę; niedzielny triathlon dzieci jest sekcją strony triathlonu.
+  events: [...events2027.filter(event => event.id !== 'dzieci').map(event => ({ label: event.name, slug: event.slug })), { label: kidsRuns.name, slug: kidsRuns.slug }],
   program: [{ label: text('Opis weekendu', 'Das Wochenende'), slug: 'program' }, { label: text('Triathlon Lipiany', 'Triathlon Lipiany'), slug: 'program/triathlon-lipiany' }, { label: text('Bieg nad Wądołem', 'Lauf am Wądół'), slug: 'program/bieg-nad-wadolem' }, { label: text('Open Water', 'Open Water'), slug: 'program/open-water' }],
 }
 
 export const editionCopy = {
   heroLead: text('Triathlon, pływanie na wodach otwartych i bieg. Dołącz do sportowego weekendu w Lipianach.', 'Triathlon, Freiwasserschwimmen und Laufen. Sei beim Sportwochenende in Lipiany dabei.'),
-  weekend: text('Dwa dni sportowych emocji w Lipianach. W programie triathlon, pływanie na wodach otwartych, bieg i sportowa przygoda dla dzieci. W sobotę po zawodach przewidziana jest impreza dla uczestników.', 'Zwei Tage Sport in Lipiany: Triathlon, Freiwasserschwimmen, Laufen und ein sportliches Abenteuer für Kinder. Am Samstag ist nach den Wettkämpfen ein Treffen für Teilnehmer vorgesehen.'),
+  weekend: text('Dwa dni sportowych emocji w Lipianach. W programie triathlon, pływanie na wodach otwartych, bieg i sportowa przygoda dla dzieci. W sobotę po południu zapraszamy na rodzinny festyn z bezpłatnymi biegami dzieci.', 'Zwei Tage Sport in Lipiany: Triathlon, Freiwasserschwimmen, Laufen und ein sportliches Abenteuer für Kinder. Am Samstagnachmittag laden wir zum Familienfest mit kostenlosen Kinderläufen ein.'),
   party: festivalInfo,
   relay: text('Jeden zespół, wspólny cel. Zbierz znajomych, współpracowników lub klubową ekipę i podzielcie między siebie sportowe wyzwanie. Sztafeta to okazja do wspólnego startu i kibicowania sobie na trasie.', 'Ein Team, ein gemeinsames Ziel. Teile die sportliche Herausforderung mit Freunden, Kollegen oder deinem Verein. Eine Staffel verbindet einen gemeinsamen Start mit gegenseitiger Unterstützung.'),
   children: text('Triathlon dzieci to zaproszenie do sportowej przygody w Lipianach.', 'Der Kindertriathlon lädt zu einem sportlichen Abenteuer in Lipiany ein.'),
-  first: text('Pierwszy start? Sprint może być Twoim początkiem z triathlonem. Organizator przewidział kategorię „Mój pierwszy triathlon”.', 'Dein erster Start? Der Sprint kann dein Einstieg in den Triathlon sein. Die Kategorie „Mein erster Triathlon“ ist vorgesehen.'),
   memorial: text('Ten bieg odbywa się ku czci Alexa. Łączy nas sport i pamięć.', 'Dieser Lauf findet zu Ehren von Alex statt. Sport und Erinnerung verbinden uns.'),
 }
 

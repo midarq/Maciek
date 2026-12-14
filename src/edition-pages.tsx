@@ -9,10 +9,13 @@ import { localUrl } from './urls'
 import { archivedSitePlan, archivalVideo, arrivalLater, childrenWaves, confirmations, reviewContent, routeLaps, ruleDocuments, showDetail } from './details'
 import type { RouteMap, RuleDocument } from './details'
 import { RuleDocumentArticle, RulesDirectory, RulesFor } from './rules'
+import { faq, firstTriathlon, kidsRuns } from './kids-runs'
 
 type Props = { lang: Locale }
 const ui = say
-function TablePlaceholder({ lang }: Props) { return <span className="table-placeholder">{ui(lang, 'Do uzupełnienia', 'Wird ergänzt')}</span> }
+// Znaczniki braków widać tylko w podglądzie roboczym; zwykły build pokazuje „Szczegóły wkrótce”.
+const pendingLabel = (lang: Locale) => reviewContent ? ui(lang, 'Do uzupełnienia', 'Wird ergänzt') : ui(lang, 'Szczegóły wkrótce', 'Details folgen')
+function TablePlaceholder({ lang }: Props) { return <span className="table-placeholder">{pendingLabel(lang)}</span> }
 function Facts({ rows }: { rows: { label: string; value: ReactNode }[] }) {
   return <dl className="detail-list">{rows.map(row => <div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>)}</dl>
 }
@@ -20,9 +23,9 @@ function PendingDetails({ lang, fields }: Props & { fields: Localized[] }) {
   return <Facts rows={fields.map(field => ({ label: field[lang], value: <TablePlaceholder lang={lang} /> }))} />
 }
 function Paragraphs({ lang, items }: Props & { items: Localized[] | null }) {
-  return items?.length ? <div className="prose-stack">{items.map((item, index) => <p key={index}>{item[lang]}</p>)}</div> : <Missing lang={lang} />
+  return items?.length ? <div className="prose-stack">{items.map((item, index) => <p key={index}>{item[lang]}</p>)}</div> : <p><Missing lang={lang} /></p>
 }
-function Section({ id, eyebrow, title, children, className = '' }: { id?: string; eyebrow?: string; title: string; children: ReactNode; className?: string }) {
+export function Section({ id, eyebrow, title, children, className = '' }: { id?: string; eyebrow?: string; title: string; children: ReactNode; className?: string }) {
   return <section className={`section content-section${!title && !eyebrow ? ' content-section--plain' : ''} ${className}`} id={id}><div className="shell">{(eyebrow || title) && <header className="section-heading">{eyebrow && <p className="eyebrow">{eyebrow}</p>}<h2>{title}</h2></header>}<div className="section-body">{children}</div></div></section>
 }
 function SectionNav({ lang, items, activeId, onSelect }: Props & { items: [string, string][]; activeId?: string | null; onSelect?: (id: string) => void }) {
@@ -35,24 +38,42 @@ export function ContentReviewNotice({ lang }: Props) {
 function ArchivalSitePlan({ lang }: Props) {
   return <figure className="site-plan-card"><a href={localUrl(archivedSitePlan)} target="_blank" rel="noopener noreferrer"><img src={localUrl(archivedSitePlan)} alt={ui(lang, 'Archiwalny plan: start, strefa zmian, meta i parking przy biurze', 'Archivierter Lageplan: Start, Wechselzone, Ziel und Parkplatz am Wettkampfbüro')} width="1400" height="910" loading="lazy" /></a><figcaption><strong>{ui(lang, 'Archiwalny plan sytuacyjny', 'Archivierter Lageplan')}</strong><span>{ui(lang, 'Materiał z poprzedniej edycji. Plan 2027 do uzupełnienia.', 'Material einer früheren Ausgabe. Lageplan 2027 wird ergänzt.')}</span><a href={localUrl(archivedSitePlan)} target="_blank" rel="noopener noreferrer">{ui(lang, 'Otwórz plan', 'Lageplan öffnen')}</a></figcaption></figure>
 }
+// Wyróżniona sekcja Sprintu (instrukcja A1). Przycisk prowadzi do formularza Sprintu.
 function FirstTriathlon({ lang }: Props) {
-  return <aside className="info-panel info-panel--yellow"><p className="eyebrow">{ui(lang, 'Dla debiutantów', 'Für Einsteiger')}</p><h3>{ui(lang, 'Mój pierwszy triathlon', 'Mein erster Triathlon')}</h3><p>{editionCopy.first[lang]}</p>{reviewContent && <Unconfirmed lang={lang} what={ui(lang, 'regulaminy triathlonu 2027 nie wymieniają tej kategorii', 'die Triathlon-Reglements 2027 nennen diese Kategorie nicht')} />}<Facts rows={[
-    { label: ui(lang, 'Warunki kwalifikacji', 'Teilnahmevoraussetzungen'), value: edition.firstTriathlon.criteria || <TablePlaceholder lang={lang} /> },
-    { label: ui(lang, 'Zgłoszenie do klasyfikacji', 'Anmeldung zur Wertung'), value: edition.firstTriathlon.classification || <TablePlaceholder lang={lang} /> },
-    { label: ui(lang, 'Nagrody', 'Preise'), value: edition.firstTriathlon.prizes || <TablePlaceholder lang={lang} /> },
-  ]} /></aside>
+  const copy = firstTriathlon, sprintRules = ruleDocuments.find(document => document.id === 'sprint')
+  return <aside className="first-triathlon-panel" id="moj-pierwszy-triathlon" aria-labelledby="moj-pierwszy-triathlon-title">
+    <p className="eyebrow">{copy.eyebrow[lang]}</p>
+    <h3 id="moj-pierwszy-triathlon-title">{copy.title[lang]}</h3>
+    <div className="prose-stack">{copy.paragraphs.map(paragraph => <p key={paragraph.pl}>{paragraph[lang]}</p>)}</div>
+    <h4>{copy.offerTitle[lang]}</h4>
+    <ul className="check-list">{copy.offer.map(item => <li key={item.pl}><Icon name="check" />{item[lang]}</li>)}</ul>
+    <p className="first-triathlon-panel__call">{copy.call[lang]}</p>
+    <SignupLink lang={lang} url={signupUrl('triathlon', 'sprint')} label={copy.button[lang]} />
+    <details className="first-triathlon-panel__rules"><summary>{copy.rulesTitle[lang]}</summary><ul>{copy.rules.map(rule => <li key={rule.pl}>{rule[lang]}</li>)}</ul>{sprintRules?.url && <a className="text-link" href={localUrl(sprintRules.url)}>{ui(lang, 'Regulamin Sprintu 4:18:4 (PDF) — części III–VI', 'Reglement Sprint 4:18:4 (PDF auf Polnisch) — Teile III–VI')}</a>}</details>
+    <span className="discipline-stripe" aria-hidden="true"><span /><span /><span /></span>
+  </aside>
 }
 export function Missing({ lang, what }: Props & { what?: string }) {
-  return <span className="missing">{ui(lang, 'Do uzupełnienia', 'Wird ergänzt')}{what ? `: ${what}` : ''}</span>
+  return <span className="missing">{pendingLabel(lang)}{reviewContent && what ? `: ${what}` : ''}</span>
 }
+// Uwagi dla organizatora — tylko w podglądzie roboczym.
 export function Unconfirmed({ lang, what }: Props & { what: string }) {
-  return <span className="unconfirmed">{ui(lang, 'Do potwierdzenia', 'Zu bestätigen')}: {what}</span>
+  return reviewContent ? <span className="unconfirmed">{ui(lang, 'Do potwierdzenia', 'Zu bestätigen')}: {what}</span> : null
+}
+// Przycisk zapisu do zewnętrznego formularza. Bez adresu: nieaktywny „Zapisy wkrótce”
+// (bez pozornych linków); w podglądzie roboczym dodatkowo znacznik braku.
+export function SignupLink({ lang, url, label, compact = false }: Props & { url: string | null; label?: string; compact?: boolean }) {
+  const title = label || labels[lang].signup
+  const soon = ui(lang, 'Zapisy wkrótce', 'Anmeldung in Kürze')
+  if (url) return <a className="button event-signup" href={url}>{title}<Icon name="external" /></a>
+  if (compact) return <p className="signup-placeholder">{title}: {soon}</p>
+  return <div className="signup-state"><button className="button event-signup" type="button" disabled>{soon}</button>{reviewContent && <Missing lang={lang} what={ui(lang, `link do zapisów (${title})`, `Anmeldelink (${title})`)} />}</div>
 }
 export function SignupButton({ lang, event, variant, label, compact = false }: Props & { event: EventId; variant?: string; label?: string; compact?: boolean }) {
-  const url = signupUrl(event, variant)
-  const title = label || labels[lang].signup
-  if (compact && !url) return <p className="signup-placeholder">{title}: <TablePlaceholder lang={lang} /></p>
-  return url ? <a className="button event-signup" href={url}>{title}<Icon name="external" /></a> : <div className="signup-state"><button className="button event-signup" disabled>{title}</button><Missing lang={lang} what={ui(lang, 'link do zapisów', 'Anmeldelink')} /></div>
+  return <SignupLink lang={lang} url={signupUrl(event, variant)} label={label} compact={compact} />
+}
+function FoxterNote({ lang }: Props) {
+  return <p className="signup-note">{ui(lang, 'Zapisy prowadzi Foxter Sport — przejdziesz do serwisu foxter-sport.pl.', 'Die Anmeldung läuft über Foxter Sport — du wechselst zu foxter-sport.pl.')}</p>
 }
 function CardTitle({ lang, event }: Props & { event: Event2027 }) {
   const accent = event.titleAccent[lang]
@@ -82,10 +103,11 @@ export function Home2027({ lang }: Props) {
       <div className="discipline-stripe" aria-hidden="true"><span /><span /><span /></div>
     </section>
     <section className="section races-section" id="zawody"><div className="shell"><header className="section-heading"><p className="eyebrow">{ui(lang, 'Wybierz swoją konkurencję', 'Wähle deine Disziplin')}</p><h2>{ui(lang, 'Zawody', 'Wettkämpfe')}</h2></header><div className="race-grid edition-race-grid">{events2027.map(event => <EventCard lang={lang} event={event} key={event.id} />)}</div></div></section>
+    <NewsSection lang={lang} />
     <section className="section weekend-overview"><div className="shell">
       <header className="weekend-overview__heading"><p className="eyebrow">{ui(lang, 'Jeden weekend. Wiele powodów, by tu być.', 'Ein Wochenende. Viele Gründe, dabei zu sein.')}</p><h2>{ui(lang, 'Sport i spotkanie', 'Sport und Begegnung')}</h2></header>
       <div className="audience-grid">{[
-        { slug: 'program', image: '/assets/img/weekend-program.jpg', imageSmall: '/assets/img/weekend-program-800.jpg', height: 933, title: ui(lang, 'Program weekendu', 'Wochenendprogramm'), accent: ui(lang, 'Program', 'Wochenendprogramm'), copy: ui(lang, 'W sobotę po zawodach przewidziana jest impreza dla uczestników.', 'Am Samstag ist nach den Wettkämpfen ein Treffen für Teilnehmer vorgesehen.') },
+        { slug: 'program', image: '/assets/img/weekend-program.jpg', imageSmall: '/assets/img/weekend-program-800.jpg', height: 933, title: ui(lang, 'Program weekendu', 'Wochenendprogramm'), accent: ui(lang, 'Program', 'Wochenendprogramm'), copy: ui(lang, 'Godziny startów obu dni. W sobotę od 15:00 rodzinny festyn i bezpłatne biegi dzieci.', 'Startzeiten an beiden Tagen. Am Samstag ab 15:00 Uhr Familienfest und kostenlose Kinderläufe.') },
         { slug: 'dla-zawodnika', image: '/assets/img/tresc/290691924_571654034329279_7826286303397459888_n.jpg', imageSmall: '/assets/img/tresc/290691924_571654034329279_7826286303397459888_n-w800.jpg', height: 934, title: ui(lang, 'Dla zawodnika', 'Für Teilnehmer'), accent: ui(lang, 'zawodnika', 'Teilnehmer'), copy: ui(lang, 'Przygotuj swój start. Pakiety, regulaminy, dojazd i kontakt w jednym miejscu.', 'Bereite deinen Start vor. Unterlagen, Regeln, Anreise und Kontakt an einem Ort.') },
         { slug: 'dla-kibica', image: '/assets/img/weekend-spectators.jpg', imageSmall: '/assets/img/weekend-spectators-800.jpg', height: 933, title: ui(lang, 'Dla kibica', 'Für Zuschauer'), accent: ui(lang, 'kibica', 'Zuschauer'), copy: ui(lang, 'Zaplanuj sportowy weekend z bliskimi. Sprawdź program i informacje dla kibiców.', 'Plane ein Sportwochenende mit deinen Liebsten. Programm und Informationen für Zuschauer.') },
       ].map(item => {
@@ -100,6 +122,16 @@ export function Home2027({ lang }: Props) {
     <section className="partners-section"><div className="shell"><PartnerGroups lang={lang} /></div></section>
   </>
 }
+// Nowości 2027 (instrukcje A1 i A2): klasyfikacja debiutantów i bezpłatne biegi dzieci.
+function NewsCards({ lang }: Props) {
+  return <div className="news-grid">
+    <article className="news-card news-card--first"><p className="eyebrow">{ui(lang, 'Nowość 2027 · Sprint 4:18:4', 'Neu 2027 · Sprint 4:18:4')}</p><h3>{firstTriathlon.eyebrow[lang]}</h3><p>{firstTriathlon.short[lang]}</p><Link className="text-link" to={`${path(lang, 'zawody/triathlon-lipiany')}#sprint`}>{ui(lang, 'Poznaj zasady', 'Zu den Regeln')}<Icon /></Link></article>
+    <article className="news-card news-card--kids"><p className="eyebrow">{ui(lang, 'Sobota, 12 czerwca · udział bezpłatny', 'Samstag, 12. Juni · kostenlos')}</p><h3>{kidsRuns.title[lang]}</h3><p>{kidsRuns.description[lang]} {ui(lang, 'Start od 16:45, limit 150 dzieci.', 'Start ab 16:45 Uhr, maximal 150 Kinder.')}</p><Link className="text-link" to={path(lang, kidsRuns.slug)}>{ui(lang, 'Zobacz szczegóły', 'Mehr erfahren')}<Icon /></Link></article>
+  </div>
+}
+function NewsSection({ lang }: Props) {
+  return <section className="section news-section"><div className="shell"><header className="section-heading"><p className="eyebrow">{ui(lang, 'Nowości 2027', 'Neu 2027')}</p><h2>{ui(lang, 'Dla debiutantów i najmłodszych', 'Für Einsteiger und die Jüngsten')}</h2></header><NewsCards lang={lang} /></div></section>
+}
 function dayName(date: string, lang: Locale) { return edition.days.find(day => day.date === date)?.name[lang] || new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'de-DE', { dateStyle: 'long' }).format(new Date(`${date}T12:00:00`)) }
 function Slot({ lang, id }: Props & { id: string }) {
   const row = variantStart(id)
@@ -112,7 +144,7 @@ function DayNotes({ lang, date }: Props & { date: string }) {
   const notes = edition.days.find(day => day.date === date)?.notes
   return notes?.length ? <aside className="schedule-notes" aria-label={ui(lang, 'Informacje dla zawodników', 'Hinweise für Teilnehmer')}><h3>{ui(lang, 'Informacje dla zawodników', 'Hinweise für Teilnehmer')}</h3><ul>{notes.map(note => <li key={note.pl}><Emphasis value={note[lang]} /></li>)}</ul></aside> : null
 }
-function Schedule({ lang, rows }: Props & { rows: ScheduleItem[] }) {
+export function Schedule({ lang, rows }: Props & { rows: ScheduleItem[] }) {
   const days = [...new Set(rows.map(row => row.day))]
   if (days.length > 1) return <div className="schedule-groups">{days.map(day => <section key={day || 'other'}><h3>{day ? dayName(day, lang) : ui(lang, 'Pozostałe punkty', 'Weitere Programmpunkte')}</h3><Schedule lang={lang} rows={rows.filter(row => row.day === day)} /></section>)}</div>
   const startMinutes = (row: ScheduleItem) => { const match = row.time?.match(/(\d{1,2}):(\d{2})/); return match ? Number(match[1]) * 60 + Number(match[2]) : Infinity }
@@ -137,7 +169,7 @@ function Resources({ lang, event, routeOnly = false, maps = true, route = true, 
   </div>
 }
 function EventHero({ lang, event }: Props & { event: Event2027 }) {
-  return <PageIntro lang={lang} title={event.name[lang]} lead={event.description[lang]} image={event.image} tone={event.id} meta={eventDistance(event, lang)}><div className="button-row"><SignupButton lang={lang} event={event.id} /><Link className="text-link" to={path(lang, event.programSlug)}>{ui(lang, 'Program zawodów', 'Wettkampfprogramm')}</Link></div></PageIntro>
+  return <PageIntro lang={lang} title={event.name[lang]} lead={event.description[lang]} image={event.image} tone={event.id} meta={eventDistance(event, lang)}><div className="button-row"><SignupButton lang={lang} event={event.id} /><Link className="text-link" to={path(lang, event.programSlug)}>{ui(lang, 'Program zawodów', 'Wettkampfprogramm')}</Link></div>{signupUrl(event.id) && <FoxterNote lang={lang} />}</PageIntro>
 }
 function Preparation({ lang, event, documents = true }: Props & { event: EventId; documents?: boolean }) {
   return <Section title={ui(lang, 'Przed startem', 'Vor dem Start')}><Resources lang={lang} event={event} maps={false} route={false} documents={documents} facts /><Link className="text-link" to={path(lang, 'dla-zawodnika')}>{ui(lang, 'Odbiór pakietów, dojazd i przygotowanie do startu', 'Startunterlagen, Anreise und Vorbereitung')}</Link></Section>
@@ -175,12 +207,12 @@ function TriathlonContent({ lang }: Props) {
     <Section title={ui(lang, 'Trasa i start', 'Strecke und Start')}><Facts rows={[
       { label: ui(lang, 'Termin', 'Termin'), value: `${dayName(startSlot('sprint')!.day!, lang)} ${edition.year}` },
       { label: ui(lang, 'Miejsce startu', 'Startort'), value: edition.resources.triathlon.startPlace?.[lang] || <TablePlaceholder lang={lang} /> },
-    ]} /><p className="edition-prose triathlon-course">{edition.resources.triathlon.routeDescription?.[lang] || <Missing lang={lang} what={ui(lang, 'opis trasy', 'Streckenbeschreibung')} />}</p></Section>
+    ]} /><p className="edition-prose triathlon-course">{edition.resources.triathlon.routeDescription?.[lang] || <Missing lang={lang} what={ui(lang, 'opis trasy', 'Streckenbeschreibung')} />}</p><p className="first-triathlon-note"><strong>{firstTriathlon.eyebrow[lang]}.</strong> {firstTriathlon.short[lang]} <a href="#sprint" onClick={() => setActive('sprint')}>{ui(lang, 'Szczegóły w części Sprint', 'Details im Abschnitt Sprint')}</a></p></Section>
     <Section title="" className="triathlon-options"><div className="variant-accordion">
       {triathlonVariants.map(variant => <VariantPanel lang={lang} id={variant.id} key={variant.id} title={variant.name[lang]} distance={variant.distances.map(distance => distance.value.replaceAll(' ', '\u00a0')).join(' / ')} open={active === variant.id} onToggle={toggle(variant.id)}>
         <p className="edition-prose">{variant.description[lang]}</p>
         <dl className="distance-grid">{variant.distances.map(distance => <div key={distance.name.pl}><dt>{distance.name[lang]}</dt><dd>{distance.value}</dd></div>)}</dl>
-        <div className="variant-info"><Slot lang={lang} id={variant.id} />{variant.id === 'sprint' && <FirstTriathlon lang={lang} />}</div>
+        <div className="variant-info"><Slot lang={lang} id={variant.id} /></div>{variant.id === 'sprint' && <FirstTriathlon lang={lang} />}
         <VariantMaps lang={lang} variant={variant.id} /><VariantPreparation lang={lang} variant={variant.id} />
       </VariantPanel>)}
       <VariantPanel lang={lang} id="sztafety" title={ui(lang, 'Sztafety', 'Staffeln')} distance={ui(lang, 'Sprint lub olimpijka', 'Sprint oder olympische Distanz')} open={active === 'sztafety'} onToggle={toggle('sztafety')}>
@@ -201,7 +233,7 @@ function OpenWaterContent({ lang }: Props) {
 }
 function RunningContent({ lang }: Props) {
   const data = edition.resources.bieg
-  return <><Section title={ui(lang, 'Trasa i start', 'Strecke und Start')}><div className="resource-grid"><div><p>{data.routeDescription?.[lang] || <Missing lang={lang} />}</p><p className="edition-prose">{edition.running.memorial || editionCopy.memorial[lang]}</p><PendingDetails lang={lang} fields={[text('Zweryfikowana mapa lub GPX', 'Geprüfte Streckenkarte oder GPX-Datei')]} /></div><div><Slot lang={lang} id="bieg" /><Facts rows={[{ label: ui(lang, 'Dystans', 'Distanz'), value: edition.running.distance || <TablePlaceholder lang={lang} /> }, { label: ui(lang, 'Start i meta', 'Start und Ziel'), value: data.startPlace?.[lang] || <TablePlaceholder lang={lang} /> }]} /></div></div></Section></>
+  return <><Section title={ui(lang, 'Trasa i start', 'Strecke und Start')}><div className="resource-grid"><div><p>{data.routeDescription?.[lang] || <Missing lang={lang} />}</p><p className="edition-prose">{edition.running.memorial || editionCopy.memorial[lang]}</p><PendingDetails lang={lang} fields={[text('Mapa trasy', 'Streckenkarte')]} /></div><div><Slot lang={lang} id="bieg" /><Facts rows={[{ label: ui(lang, 'Dystans', 'Distanz'), value: edition.running.distance || <TablePlaceholder lang={lang} /> }, { label: ui(lang, 'Start i meta', 'Start und Ziel'), value: data.startPlace?.[lang] || <TablePlaceholder lang={lang} /> }]} /></div></div></Section></>
 }
 function RunningArchive({ lang }: Props) {
   return <Section title={ui(lang, 'Film z zawodów', 'Wettkampffilm')} eyebrow={ui(lang, 'Archiwum', 'Archiv')}><figure className="archival-video"><video controls playsInline preload="none" poster={localUrl('/assets/img/home-bieg-clean.webp')} aria-label={ui(lang, 'Bieg nad Wądołem — film archiwalny', 'Lauf am Wądół — Archivfilm')}><source src={localUrl(archivalVideo)} type="video/mp4" /><a href={localUrl(archivalVideo)}>{ui(lang, 'Otwórz film', 'Film öffnen')}</a></video><figcaption>{ui(lang, 'Materiał z poprzedniej edycji.', 'Material einer früheren Ausgabe.')}</figcaption></figure></Section>
@@ -209,29 +241,36 @@ function RunningArchive({ lang }: Props) {
 export function Program2027({ lang, event }: Props & { event?: Event2027 }) {
   const title = event ? `${ui(lang, 'Program', 'Programm')} — ${event.name[lang]}` : ui(lang, 'Program weekendu', 'Wochenendprogramm')
   return <><PageMeta lang={lang} title={`${title} 2027`} /><PageIntro lang={lang} title={title} lead={event ? event.description[lang] : editionCopy.weekend[lang]} image={event?.image || '/assets/img/weekend-program.jpg'} />
-    {event ? <><Section title={ui(lang, 'Harmonogram', 'Zeitplan')} eyebrow={edition.weekend[lang]}><Schedule lang={lang} rows={eventSchedule(event.id)} />{[...new Set(eventSchedule(event.id).map(row => row.day))].map(date => date && <DayNotes key={date} lang={lang} date={date} />)}</Section><Section title={ui(lang, 'Trasa i dokumenty', 'Strecke und Dokumente')}><Resources lang={lang} event={event.id} routeOnly /><div className="section-actions"><Link className="text-link" to={eventPath(event, lang)}>{ui(lang, 'Informacje o zawodach', 'Wettkampfinformationen')}</Link><SignupButton compact lang={lang} event={event.id} /></div></Section></> : <><SectionNav lang={lang} items={edition.days.map(day => [day.date, day.name[lang]])} />{edition.days.map(day => <Section id={day.date} key={day.date} title={day.title?.[lang] || day.name[lang]} className="program-day"><Schedule lang={lang} rows={edition.schedule.filter(row => row.day === day.date)} /><DayNotes lang={lang} date={day.date} /></Section>)}{edition.schedule.some(row => !row.day) && <Section title={ui(lang, 'Pozostałe punkty', 'Weitere Programmpunkte')}><Schedule lang={lang} rows={edition.schedule.filter(row => !row.day)} /></Section>}<Section title={ui(lang, 'Po zawodach', 'Nach den Wettkämpfen')} eyebrow={ui(lang, 'Sport i spotkanie', 'Sport und Begegnung')}><div className="resource-grid"><section className="info-panel info-panel--blue"><h3>{ui(lang, 'Sobotni festyn', 'Samstagsfest')}</h3><p>{editionCopy.party[lang]}</p></section><section className="info-panel"><h3>{ui(lang, 'Spotkanie uczestników', 'Treffen für Teilnehmer')}</h3><PendingDetails lang={lang} fields={[text('Miejsce i godzina', 'Ort und Uhrzeit'), text('Uczestnicy i zasady wstępu', 'Teilnehmer und Eintritt'), text('Część festynu czy osobne wydarzenie', 'Teil des Festes oder eigene Veranstaltung')]} />{edition.party.audience && <p>{edition.party.audience}</p>}{edition.party.entryRules && <p>{edition.party.entryRules}</p>}</section></div></Section></>}
+    {event ? <><Section title={ui(lang, 'Harmonogram', 'Zeitplan')} eyebrow={edition.weekend[lang]}><Schedule lang={lang} rows={eventSchedule(event.id)} />{[...new Set(eventSchedule(event.id).map(row => row.day))].map(date => date && <DayNotes key={date} lang={lang} date={date} />)}</Section><Section title={ui(lang, 'Trasa i dokumenty', 'Strecke und Dokumente')}><Resources lang={lang} event={event.id} routeOnly /><div className="section-actions"><Link className="text-link" to={eventPath(event, lang)}>{ui(lang, 'Informacje o zawodach', 'Wettkampfinformationen')}</Link><SignupButton compact lang={lang} event={event.id} /></div></Section></> : <><SectionNav lang={lang} items={edition.days.map(day => [day.date, day.name[lang]])} />{edition.days.map(day => <Section id={day.date} key={day.date} title={day.title?.[lang] || day.name[lang]} className="program-day"><Schedule lang={lang} rows={edition.schedule.filter(row => row.day === day.date)} /><DayNotes lang={lang} date={day.date} /></Section>)}{edition.schedule.some(row => !row.day) && <Section title={ui(lang, 'Pozostałe punkty', 'Weitere Programmpunkte')}><Schedule lang={lang} rows={edition.schedule.filter(row => !row.day)} /></Section>}<Section title={ui(lang, 'Sobotni festyn', 'Samstagsfest')} eyebrow={ui(lang, 'Sport i spotkanie', 'Sport und Begegnung')}><div className="resource-grid"><section className="info-panel info-panel--blue"><h3>{ui(lang, 'Festyn rodzinny', 'Familienfest')}</h3><p>{editionCopy.party[lang]}</p><Link className="text-link" to={path(lang, kidsRuns.slug)}>{ui(lang, 'Bezpłatne biegi dzieci — zasady i zapisy', 'Kostenlose Kinderläufe — Regeln und Anmeldung')}</Link></section>{reviewContent && <section className="info-panel"><h3>{ui(lang, 'Spotkanie uczestników', 'Treffen für Teilnehmer')}</h3><PendingDetails lang={lang} fields={[text('Miejsce i godzina', 'Ort und Uhrzeit'), text('Uczestnicy i zasady wstępu', 'Teilnehmer und Eintritt'), text('Część festynu czy osobne wydarzenie', 'Teil des Festes oder eigene Veranstaltung')]} />{edition.party.audience && <p>{edition.party.audience}</p>}{edition.party.entryRules && <p>{edition.party.entryRules}</p>}</section>}</div></Section></>}
   </>
 }
+// Tekst informacyjny nad przyciskami zapisów (projekt RODO organizatora, grudzień 2026).
+export function FoxterNotice({ lang }: Props) {
+  return <aside className="foxter-notice" aria-label={ui(lang, 'Informacja o zapisach i danych', 'Hinweis zur Anmeldung und zum Datenschutz')}><p>{ui(lang, 'Zapisy obsługuje Foxter Group Sp. z o.o. na foxter-sport.pl. Foxter zbiera dane w formularzu i udostępnia organizatorowi zakres potrzebny do przeprowadzenia zawodów. Za organizację wydarzenia i związane z nią przetwarzanie danych odpowiada Stowarzyszenie Epidemia Sportu, ul. Barlinecka 3J, 74-240 Lipiany (info@triathlon-lipiany.pl).', 'Die Anmeldung wird von der Foxter Group Sp. z o.o. auf foxter-sport.pl abgewickelt. Foxter erhebt die Daten im Formular und stellt dem Veranstalter den für die Durchführung der Wettkämpfe nötigen Umfang bereit. Für die Organisation der Veranstaltung und die damit verbundene Datenverarbeitung ist der Verein Stowarzyszenie Epidemia Sportu, ul. Barlinecka 3J, 74-240 Lipiany (info@triathlon-lipiany.pl), verantwortlich.')} {ui(lang, 'Zobacz', 'Siehe')} <Link to={path(lang, 'polityka-prywatnosci')}>{ui(lang, 'Politykę prywatności organizatora', 'Datenschutzerklärung des Veranstalters')}</Link> {ui(lang, 'oraz', 'und')} <a href="https://foxter-sport.pl/polityka-prywatnosci" target="_blank" rel="noopener noreferrer">{ui(lang, 'Politykę prywatności Foxtera', 'Datenschutzerklärung von Foxter')}</a>.</p></aside>
+}
 export function Registration2027({ lang }: Props) {
-  return <><PageMeta lang={lang} title={ui(lang, 'Zapisy 2027', 'Anmeldung 2027')} /><PageIntro lang={lang} title={labels[lang].signup} lead={ui(lang, 'Wybierz swoje zawody.', 'Wähle deinen Wettkampf.')} /><Section title=""><div className="race-grid registration-grid">{events2027.map(event => <EventCard key={event.id} lang={lang} event={event} />)}</div></Section></>
+  return <><PageMeta lang={lang} title={ui(lang, 'Zapisy 2027', 'Anmeldung 2027')} /><PageIntro lang={lang} title={ui(lang, 'Wybierz swoje zawody', 'Wähle deinen Wettkampf')} crumb={labels[lang].signup} lead={ui(lang, 'Wybierz wydarzenie. Po kliknięciu „Zapisz się” przejdziesz do serwisu Foxter, gdzie dokończysz zgłoszenie.', 'Wähle eine Veranstaltung. Nach einem Klick auf „Anmelden“ wechselst du zu Foxter und schließt dort die Anmeldung ab.')} /><Section title=""><FoxterNotice lang={lang} /><div className="race-grid registration-grid">{events2027.map(event => <EventCard key={event.id} lang={lang} event={event} />)}</div>
+    <div className="registration-extras"><article className="news-card news-card--kids"><p className="eyebrow">{ui(lang, 'Sobota, 12 czerwca · 0 zł · osobny formularz', 'Samstag, 12. Juni · 0 zł · eigenes Formular')}</p><h2>{kidsRuns.title[lang]}</h2><p>{kidsRuns.description[lang]}</p><div className="button-row"><SignupLink lang={lang} url={kidsRuns.signupUrl} label={ui(lang, 'Zapisz dziecko', 'Kind anmelden')} /><Link className="text-link" to={path(lang, kidsRuns.slug)}>{ui(lang, 'Zasady i program', 'Regeln und Programm')}</Link></div></article>
+    <article className="news-card news-card--first"><p className="eyebrow">{ui(lang, 'Sprint 4:18:4 · bez dopłaty', 'Sprint 4:18:4 · ohne Aufpreis')}</p><h2>{firstTriathlon.eyebrow[lang]}</h2><p>{firstTriathlon.short[lang]}</p><div className="button-row"><SignupLink lang={lang} url={signupUrl('triathlon', 'sprint')} label={ui(lang, 'Zapisz się na Sprint', 'Zum Sprint anmelden')} /><Link className="text-link" to={`${path(lang, 'zawody/triathlon-lipiany')}#sprint`}>{ui(lang, 'Zasady klasyfikacji', 'Regeln der Wertung')}</Link></div></article></div></Section></>
 }
 function Directions({ lang }: Props) {
   return <div className="directions-grid"><div><p>{edition.logistics.arrival?.[lang] || 'Lipiany'}</p>{edition.logistics.parking.length ? <Paragraphs lang={lang} items={edition.logistics.parking} /> : <p>{arrivalLater[lang]}</p>}</div>{reviewContent && <ArchivalSitePlan lang={lang} />}</div>
 }
 export function Athlete2027({ lang }: Props) {
   return <><PageMeta lang={lang} title={ui(lang, 'Dla zawodnika — 2027', 'Für Teilnehmer — 2027')} /><PageIntro lang={lang} title={ui(lang, 'Dla zawodnika', 'Für Teilnehmer')} lead={ui(lang, 'Przygotuj swój start. Najważniejsze informacje w jednym miejscu.', 'Bereite deinen Start vor. Die wichtigsten Informationen an einem Ort.')} image="/assets/img/tresc/290691924_571654034329279_7826286303397459888_n.jpg" />
-    <SectionNav lang={lang} items={[["pakiety", ui(lang, 'Odbiór pakietów', 'Startunterlagen')], ['co-zabrac', ui(lang, 'Co zabrać', 'Ausrüstung')], ['starty', ui(lang, 'Starty', 'Starts')], ['dojazd', ui(lang, 'Dojazd', 'Anreise')], ['regulaminy', labels[lang].rules], ['kontakt', labels[lang].contact]]} />
+    <SectionNav lang={lang} items={[["pakiety", ui(lang, 'Odbiór pakietów', 'Startunterlagen')], ['co-zabrac', ui(lang, 'Co zabrać', 'Ausrüstung')], ['starty', ui(lang, 'Starty', 'Starts')], ['dojazd', ui(lang, 'Dojazd', 'Anreise')], ['regulaminy', labels[lang].rules], ['faq', ui(lang, 'Pytania', 'FAQ')], ['kontakt', labels[lang].contact]]} />
     <Section id="pakiety" title={ui(lang, 'Odbiór pakietów', 'Abholung der Startunterlagen')} eyebrow={ui(lang, 'Biuro zawodów', 'Wettkampfbüro')}><div className="resource-grid">{edition.logistics.office.map((paragraph, index) => <section className={`info-panel info-panel--${index ? 'yellow' : 'blue'}`} key={index}><h3>{edition.days[index].name[lang]}</h3>{paragraph ? <p>{paragraph[lang]}</p> : <Missing lang={lang} what={ui(lang, 'miejsce i godziny biura', 'Ort und Öffnungszeiten des Büros')} />}</section>)}</div></Section>
     <Section id="co-zabrac" title={ui(lang, 'Co zabrać na start', 'Was du mitbringen solltest')} eyebrow={ui(lang, 'Przygotowanie', 'Vorbereitung')}><div className="equipment-grid">{events2027.map(event => <section className={`info-panel equipment-card equipment-card--${event.id}`} key={event.id}><h3>{event.name[lang]}</h3><Paragraphs lang={lang} items={edition.resources[event.id].equipment} /></section>)}</div></Section>
     <Section id="starty" title={ui(lang, 'Starty zawodów', 'Wettkampfstarts')} eyebrow={edition.weekend[lang]}><Schedule lang={lang} rows={edition.schedule.filter(row => startIds.includes(row.id))} /></Section>
     <Section id="dojazd" title={ui(lang, 'Dojazd i parkingi', 'Anreise und Parken')} eyebrow="Lipiany"><Directions lang={lang} /></Section>
     <Section id="regulaminy" title={ui(lang, 'Zasady i regulaminy', 'Regeln und Reglement')}><RulesDirectory lang={lang} /></Section>
+    <Section id="faq" title={ui(lang, 'Najczęstsze pytania', 'Häufige Fragen')} eyebrow={ui(lang, 'Nowości 2027', 'Neu 2027')}><div className="faq-list">{faq.map(item => <details className="faq-item" key={item.question.pl}><summary>{item.question[lang]}</summary><p>{item.answer[lang]}</p></details>)}</div><div className="section-actions"><Link className="text-link" to={`${path(lang, 'zawody/triathlon-lipiany')}#sprint`}>{ui(lang, 'Mój pierwszy triathlon — Sprint 4:18:4', 'Mein erster Triathlon — Sprint 4:18:4')}</Link><Link className="text-link" to={path(lang, kidsRuns.slug)}>{ui(lang, 'Bezpłatne biegi dzieci', 'Kostenlose Kinderläufe')}</Link></div></Section>
     <Section id="kontakt" title={labels[lang].contact}><div className="contact-strip"><a href={`mailto:${contact.email}`}>{contact.email}</a><a href="tel:+48607602807">{contact.phone}</a><Link className="text-link" to={path(lang, 'kontakt')}>{ui(lang, 'Kontakt z organizatorem', 'Veranstalter kontaktieren')}</Link></div></Section>
   </>
 }
 export function Spectator2027({ lang }: Props) {
   return <><PageMeta lang={lang} title={ui(lang, 'Dla kibica — 2027', 'Für Zuschauer — 2027')} /><PageIntro lang={lang} title={ui(lang, 'Dla kibica', 'Für Zuschauer')} lead={ui(lang, 'Sportowy weekend z bliskimi. Bądź blisko emocji.', 'Ein Sportwochenende mit deinen Liebsten. Erlebe die Emotionen.')} image="/assets/img/weekend-spectators.jpg" />
-    <Section title={ui(lang, 'Kibicowanie', 'Zuschauen')}><div className="resource-grid"><section className="info-panel"><h3>{ui(lang, 'Punkty kibicowania', 'Zuschauerpunkte')}</h3><Paragraphs lang={lang} items={edition.logistics.spectatorPoints} /></section><section className="info-panel info-panel--green"><h3>{ui(lang, 'Aktywności i festyn', 'Aktivitäten und Fest')}</h3><Paragraphs lang={lang} items={edition.logistics.spectatorActivities} /></section></div></Section>
+    <Section title={ui(lang, 'Kibicowanie', 'Zuschauen')}><div className="resource-grid"><section className="info-panel"><h3>{ui(lang, 'Punkty kibicowania', 'Zuschauerpunkte')}</h3><Paragraphs lang={lang} items={edition.logistics.spectatorPoints} /></section><section className="info-panel info-panel--green"><h3>{ui(lang, 'Aktywności i festyn', 'Aktivitäten und Fest')}</h3><Paragraphs lang={lang} items={edition.logistics.spectatorActivities} /><Link className="text-link" to={path(lang, kidsRuns.slug)}>{ui(lang, 'Bezpłatne biegi dzieci', 'Kostenlose Kinderläufe')}</Link></section></div></Section>
     <Section title={ui(lang, 'Najważniejsze starty', 'Die wichtigsten Starts')} eyebrow={edition.weekend[lang]}><Schedule lang={lang} rows={edition.schedule.filter(row => startIds.includes(row.id) && row.id !== 'sztafety')} /><Link className="text-link" to={path(lang, 'program')}>{ui(lang, 'Pełny program weekendu', 'Das gesamte Wochenendprogramm')}</Link></Section>
     <Section title={ui(lang, 'Dojazd i parkingi', 'Anreise und Parken')} eyebrow="Lipiany"><Directions lang={lang} /></Section>
   </>
@@ -242,4 +281,4 @@ export function Rules2027({ lang }: Props) {
 export function Rule2027Page({ lang, document }: Props & { document: RuleDocument }) {
   return <><PageMeta lang={lang} title={`${document.name[lang]} — ${ui(lang, 'regulamin', 'Reglement')} 2027`} /><PageIntro lang={lang} title={document.name[lang]} eyebrow={ui(lang, 'Projekt regulaminu 2027', 'Reglemententwurf 2027')}><Link className="text-link" to={path(lang, 'regulaminy')}>{ui(lang, 'Wszystkie regulaminy', 'Alle Reglements')}</Link></PageIntro><section className="section"><div className="shell"><RuleDocumentArticle lang={lang} document={document} /></div></section></>
 }
-export function Partners2027({ lang }: Props) { return <><PageMeta lang={lang} title={labels[lang].partners} /><PageIntro lang={lang} title={labels[lang].partners} centered /><Section title="">{!edition.partnersConfirmed && <Unconfirmed lang={lang} what={ui(lang, 'lista partnerów na 2027 — poniżej partnerzy z poprzedniej edycji', 'Partnerliste für 2027 — unten die Partner der letzten Ausgabe')} />}<PartnerGroups lang={lang} /></Section></> }
+export function Partners2027({ lang }: Props) { return <><PageMeta lang={lang} title={labels[lang].partners} /><PageIntro lang={lang} title={labels[lang].partners} centered /><Section title="">{!edition.partnersConfirmed && (reviewContent ? <Unconfirmed lang={lang} what={ui(lang, 'lista partnerów na 2027 — poniżej partnerzy z poprzedniej edycji', 'Partnerliste für 2027 — unten die Partner der letzten Ausgabe')} /> : <p className="edition-prose">{ui(lang, 'Partnerzy poprzedniej edycji.', 'Partner der letzten Ausgabe.')}</p>)}<PartnerGroups lang={lang} /></Section></> }

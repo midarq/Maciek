@@ -8,6 +8,10 @@ import { events2027 } from './edition'
 import { Athlete2027, ContentReviewNotice, Event2027Page, Home2027, Partners2027, Program2027, Registration2027, Rule2027Page, Rules2027, Spectator2027 } from './edition-pages'
 import { ContactPage, ContentRoute, MissingPage } from './pages'
 import { ForPartners2027 } from './partner-page'
+import { KidsRuns2027 } from './kids-runs-page'
+import { kidsRuns } from './kids-runs'
+import { LegalPage } from './legal-page'
+import { legalDocuments } from './legal'
 import { SiteMotion } from './motion'
 import { reviewContent, ruleDocuments } from './details'
 
@@ -24,6 +28,7 @@ const redirects: Record<string, string> = {
   'opis-imprezy': 'zawody/triathlon-lipiany', 'pakiet-startowy': 'dla-zawodnika#pakiety', dojazd: 'dla-zawodnika#dojazd',
   'dane-konta': 'zapisy',
   'regulaminy-puchar': 'regulaminy', 'bieg-nad-wadolem': 'zawody/bieg-nad-wadolem', 'open-water-13-czerwca-2026': 'zawody/open-water',
+  'biegi-dzieci': kidsRuns.slug,
 }
 export default function App() {
   const location = useLocation()
@@ -34,6 +39,7 @@ export default function App() {
   const ruleDocument = ruleDocuments.find(document => slug === `regulaminy/${document.id}`)
   const legacyRule = slug === 'regulaminy' ? ruleDocuments.find(document => location.hash === `#${document.id}`) : undefined
   const programEvent = events2027.find(event => event.id !== 'dzieci' && event.programSlug === slug)
+  const legalDocument = legalDocuments.find(document => document.slug === slug)
   useEffect(() => {
     document.documentElement.lang = lang
     if (!location.hash) window.scrollTo({ top: 0, behavior: 'instant' })
@@ -58,7 +64,10 @@ export default function App() {
   else if (slug === 'dla-zawodnika') page = <Athlete2027 lang={lang} />
   else if (slug === 'dla-kibica') page = <Spectator2027 lang={lang} />
   else if (slug === 'dla-partnerow') page = <ForPartners2027 lang={lang} />
+  else if (slug === kidsRuns.slug) page = <KidsRuns2027 lang={lang} />
   else if (slug === 'zapisy') page = <Registration2027 lang={lang} />
+  // Przed wzorcem starych adresów (łapie on wszystko, co zaczyna się od „regulamin”).
+  else if (legalDocument) page = <LegalPage lang={lang} document={legalDocument} />
   else if (legacyRule && reviewContent && !legacyRule.url) page = <Navigate to={`${lang === 'de' ? '/de' : ''}/regulaminy/${legacyRule.id}/`} replace />
   // Gotowy regulamin (PDF) zastępuje roboczy szablon; stary adres prowadzi do wykazu.
   else if (ruleDocument?.url) page = <Navigate to={`${path(lang, 'regulaminy')}#rules-${ruleDocument.event}`} replace />

@@ -54,6 +54,10 @@ export const places = {
   bikeCourse: t('Trasa kolarska', 'Radstrecke'),
   runCourseFinish: t('Trasa biegowa i meta zawodów', 'Laufstrecke und Ziel'),
   ceremony: t('Miejsce dekoracji', 'Ort der Siegerehrung'),
+  // Festyn rodzinny i bezpłatne biegi dzieci (instrukcja A2, grudzień 2026).
+  festival: t('Teren festynu rodzinnego w rejonie MGOK, ul. Okrzei 1, Lipiany', 'Familienfest beim Kulturzentrum MGOK, ul. Okrzei 1, Lipiany'),
+  kidsRunsDesk: t('Punkt biegów dzieci na terenie festynu przy MGOK, ul. Okrzei 1, Lipiany', 'Stand der Kinderläufe auf dem Festgelände beim Kulturzentrum MGOK, ul. Okrzei 1, Lipiany'),
+  kidsRuns: t('Wydzielona strefa startu i mety biegów dzieci przy MGOK, ul. Okrzei 1, Lipiany', 'Abgetrennter Start- und Zielbereich der Kinderläufe beim Kulturzentrum MGOK, ul. Okrzei 1, Lipiany'),
 }
 
 // Propozycje miejsc (tylko podgląd): regulaminy nie podają miejsca przy
@@ -140,7 +144,7 @@ export const childrenCategories = [
 export const childrenWaves = t('Starty w wodzie odbywają się falami od najstarszej do najmłodszej kategorii. Pierwsza fala startuje o 9:45, kolejne — na sygnał sędziego po zwolnieniu odcinka startowego, bez sztywnych odstępów minutowych. Wiek liczy się według rocznika: 2027 minus rok urodzenia.', 'Die Starts im Wasser erfolgen in Wellen von der ältesten zur jüngsten Altersklasse. Die erste Welle startet um 9:45 Uhr, die weiteren auf Signal des Kampfrichters, sobald der Startbereich frei ist, ohne feste Abstände. Das Alter ergibt sich aus dem Jahrgang: 2027 minus Geburtsjahr.')
 
 export const officeInfo = [
-  t('W sobotę 12 czerwca pakiety Open Water i Biegu nad Wądołem odbierzesz w biurze zawodów w rejonie MGOK przy ul. Okrzei 1. Pakiety Open Water 1000 m wydajemy w godz. 8:30–9:30, 3000 m w godz. 8:30–10:30, a biegu w godz. 10:30–12:45.', 'Am Samstag, 12. Juni, werden die Startunterlagen für Wądół Open Water und den Lauf am Wądół im Wettkampfbüro beim Kulturzentrum MGOK an der ul. Okrzei 1 ausgegeben: Open Water 1000 m von 8:30 bis 9:30 Uhr, Open Water 3000 m von 8:30 bis 10:30 Uhr und der Lauf am Wądół von 10:30 bis 12:45 Uhr.'),
+  t('W sobotę 12 czerwca pakiety Open Water i Biegu nad Wądołem odbierzesz w biurze zawodów w rejonie MGOK przy ul. Okrzei 1. Pakiety Open Water 1000 m wydajemy w godz. 9:30–11:00, 3000 m w godz. 9:30–12:00, a biegu w godz. 12:00–14:15. Numery na bezpłatne biegi dzieci wydajemy w godz. 15:00–16:30 w punkcie na terenie festynu przy MGOK. Pakiety na niedzielne konkurencje triathlonu odbierzesz w sobotę w godz. 17:00–20:00 w Hali Sportowej przy ul. Kopernika 9.', 'Am Samstag, 12. Juni, werden die Startunterlagen für Wądół Open Water und den Lauf am Wądół im Wettkampfbüro beim Kulturzentrum MGOK an der ul. Okrzei 1 ausgegeben: Open Water 1000 m von 9:30 bis 11:00 Uhr, Open Water 3000 m von 9:30 bis 12:00 Uhr und der Lauf am Wądół von 12:00 bis 14:15 Uhr. Die Startnummern für die kostenlosen Kinderläufe gibt es von 15:00 bis 16:30 Uhr am Stand auf dem Festgelände beim MGOK. Die Startunterlagen für die Triathlonwettkämpfe am Sonntag kannst du am Samstag von 17:00 bis 20:00 Uhr in der Sporthalle an der ul. Kopernika 9 abholen.'),
   t('W niedzielę 13 czerwca biuro zawodów działa w Hali Sportowej przy ul. Kopernika 9. Pakiety dzieci i młodzieży będą wydawane w godz. 7:00–8:45, a pakiety dorosłych i sztafet w godz. 7:00–9:30. Pakiety na wszystkie niedzielne konkurencje można odebrać również w sobotę, 12 czerwca, w godz. 17:00–20:00 w Hali Sportowej przy ul. Kopernika 9. Rowery wstawisz do strefy zmian przy Stadionie Miejskim w godz. 8:00–9:45.', 'Am Sonntag, 13. Juni, ist das Wettkampfbüro in der Sporthalle an der ul. Kopernika 9. Startunterlagen für Kinder und Jugendliche werden von 7:00 bis 8:45 Uhr ausgegeben, für Erwachsene und Staffeln von 7:00 bis 9:30 Uhr. Die Startunterlagen für alle Wettkämpfe am Sonntag gibt es auch am Samstag, 12. Juni, von 17:00 bis 20:00 Uhr in der Sporthalle an der ul. Kopernika 9. Die Räder bringst du von 8:00 bis 9:45 Uhr in die Wechselzone am Stadtstadion.'),
 ]
 // Decyzja klienta z 11.12.2026: szczegóły dojazdu, parkingów i utrudnień w ruchu
@@ -148,11 +152,15 @@ export const officeInfo = [
 export const arrivalLater = t('Szczegółowe informacje o dojeździe, parkingach i utrudnieniach w ruchu opublikujemy 1–2 tygodnie przed zawodami.', 'Genaue Informationen zu Anreise, Parkplätzen und Verkehrsbehinderungen veröffentlichen wir 1–2 Wochen vor dem Wettkampf.')
 export const arrivalInfo = t('Sobotnie zawody Open Water i Bieg nad Wądołem odbywają się w rejonie MGOK przy ul. Okrzei 1 w Lipianach. W niedzielę kieruj się na plażę miejską przy ul. Lipowej, jeśli chcesz zobaczyć start triathlonu. Biuro niedzielnych zawodów mieści się w Hali Sportowej przy ul. Kopernika 9. Plan parkingów i zmiany w organizacji ruchu opublikujemy przed weekendem.', 'Am Samstag finden Wądół Open Water und der Lauf am Wądół beim Kulturzentrum MGOK an der ul. Okrzei 1 statt. Am Sonntag könnt ihr die Triathlonstarts am Stadtstrand an der ul. Lipowa verfolgen. Das Wettkampfbüro am Sonntag befindet sich in der Sporthalle an der ul. Kopernika 9. Informationen zu Parkplätzen und Verkehrsänderungen veröffentlichen wir vor dem Sportwochenende.')
 export const spectatorPoints = [t('W sobotę zawodnikom można kibicować w wyznaczonej strefie nad jeziorem przy MGOK oraz w rejonie startu i mety biegu. W niedzielę dobre miejsca do obserwowania triathlonu znajdziesz w strefie startu przy plaży miejskiej oraz przy wyznaczonych punktach na trasie biegowej i mecie. Dokładne lokalizacje i dojścia pokażemy na planie zawodów.', 'Am Samstag könnt ihr die Wettkämpfe von den ausgewiesenen Bereichen am See beim Kulturzentrum MGOK und am Start und Ziel des Laufs verfolgen. Am Sonntag gibt es Zuschauerbereiche am Start am Stadtstrand sowie an ausgewiesenen Punkten der Laufstrecke und im Zielbereich. Die genauen Standorte stehen im Veranstaltungsplan.')]
-export const festivalInfo = t('Po sobotnich startach planujemy festyn dla mieszkańców, rodzin i kibiców. Szczegółowy program, miejsce i zasady udziału w aktywnościach podamy w programie weekendu.', 'Nach den Wettkämpfen am Samstag ist ein Fest für Einwohner, Familien und Zuschauer geplant. Weitere Informationen zum Programm, zum Veranstaltungsort und zur Teilnahme findet ihr im Wochenendprogramm.')
+export const festivalInfo = t('W sobotę w rejonie MGOK przy ul. Okrzei 1 trwa festyn rodzinny. Gastronomia i strefa wystawców działają od 13:00, a festyn otwiera start Biegu nad Wądołem o 15:00. O 16:45 ruszają bezpłatne biegi dzieci, od 17:45 trwają konkursy rodzinne i atrakcje partnerów, a o 18:30 finał konkursów z nagrodami. Festyn kończy się o 19:00.', 'Am Samstag findet beim Kulturzentrum MGOK an der ul. Okrzei 1 ein Familienfest statt. Gastronomie und Ausstellerbereich sind ab 13:00 Uhr geöffnet, eröffnet wird das Fest mit dem Start des Laufs am Wądół um 15:00 Uhr. Um 16:45 Uhr beginnen die kostenlosen Kinderläufe, ab 17:45 Uhr gibt es Familienwettbewerbe und Attraktionen der Partner, um 18:30 Uhr das Finale der Wettbewerbe mit Preisen. Das Fest endet um 19:00 Uhr.')
 
+// Grupy dokumentów: zawody z events2027 oraz sobotnie biegi dzieci (osobna podstrona).
+export type RuleEvent = EventId | 'biegi-dzieci'
 export interface RuleDocument {
   id: string
-  event: EventId
+  event: RuleEvent
+  // form — formularz do druku (inny opis odnośnika), nie regulamin
+  kind?: 'form'
   name: Localized
   source: string
   url: string | null
@@ -166,6 +174,10 @@ export interface RuleDocument {
 // Korekty klienta z 11.12.2026 naniesione w PDF-ach: bieg olimpijki i sztafety
 // olimpijskiej — 4 pętle po 2,5 km (było 3); kontakt w części 11 regulaminu biegu —
 // info@triathlon-lipiany.pl (było eventy@epidemiasportu-team.pl).
+// Grudzień 2026 (instrukcje A1, A2 i program soboty): Sprint z klasyfikacją
+// „Mój pierwszy triathlon”, nowe godziny Open Water i biegu, nowy regulamin
+// biegów dzieci i formularz zgody opiekuna. Źródła TXT i generator PDF:
+// dokumenty/ (python dokumenty/generuj_pdf.py); plik zbiorczy: rulesBundleUrl.
 // Najważniejsze ustalenia z regulaminów (opłaty, limity, warunki udziału)
 // są w rule-facts.ts i pokazują się pod dokumentami na stronach zawodów.
 export const ruleDocuments: RuleDocument[] = [
@@ -176,7 +188,12 @@ export const ruleDocuments: RuleDocument[] = [
   { id: 'open-water', event: 'open-water', name: t('Wądół Open Water — 1000 m i 3000 m', 'Wądół Open Water — 1000 m und 3000 m'), source: 'https://triathlon-lipiany.pl/wp-content/uploads/2026/03/Wadol-Open-Water2.pdf', url: '/assets/pdf/regulaminy-2027/regulamin-2027-open-water.pdf', startId: '1000', distances: '1000 m / 3000 m', proposedLimit: '40 min / 90 min' },
   { id: 'bieg', event: 'bieg', name: t('Bieg nad Wądołem', 'Lauf am Wądół'), source: 'https://triathlon-lipiany.pl/wp-content/uploads/2026/06/Regulamin-Bieg-nad-Wadolem-2026.pdf', url: '/assets/pdf/regulaminy-2027/regulamin-2027-bieg-nad-wadolem.pdf', startId: 'bieg', distances: runningDistance, proposedLimit: '75 min' },
   { id: 'dzieci', event: 'dzieci', name: t('Triathlon dzieci i młodzieży', 'Kinder- und Jugendtriathlon'), source: 'https://triathlon-lipiany.pl/wp-content/uploads/2025/11/REGULAMIN-Tri-dzieci-i-Modziez-2026.pdf', url: '/assets/pdf/regulaminy-2027/regulamin-2027-triathlon-dzieci.pdf', startId: 'dzieci', distances: `${childrenCourse.swim} / ${childrenCourse.bike} / ${childrenCourse.run}`, proposedLimit: null },
+  // Bez dystansu i kategorii — trasę dostosowuje obsługa na miejscu (instrukcja A2).
+  { id: 'biegi-dzieci', event: 'biegi-dzieci', name: t('Biegi Dzieci Lipiany', 'Kinderläufe Lipiany'), source: '', url: '/assets/pdf/regulaminy-2027/regulamin-2027-biegi-dzieci.pdf', startId: 'biegi-dzieci', distances: '', proposedLimit: null },
+  { id: 'zgoda-biegi-dzieci', event: 'biegi-dzieci', kind: 'form', name: t('Zgoda rodzica lub opiekuna prawnego — formularz do druku', 'Einwilligung der Eltern — Formular zum Ausdrucken'), source: '', url: '/assets/pdf/regulaminy-2027/zgoda-opiekuna-biegi-dzieci-2027.pdf', startId: 'biegi-dzieci', distances: '', proposedLimit: null },
 ]
+// Wszystkie regulaminy w jednym pliku (01–08, z zakładkami) — tworzy go generuj_pdf.py.
+export const rulesBundleUrl = '/assets/pdf/regulaminy-2027/regulaminy-2027-komplet.pdf'
 
 export const archivalVideo = '/assets/bieg-nad-wadolem-archiwum.mp4'
 export const archivedSitePlan = '/assets/img/tresc/plan-sytuacyjny.jpg'

@@ -5,10 +5,11 @@ const t = (pl: string, de: string): Localized => ({ pl, de })
 export interface RuleFact { label: Localized; value: Localized }
 
 // Najważniejsze ustalenia przepisane z regulaminów 2027 w wersji uzgodnionej
-// 9.12.2026 (public/assets/pdf/regulaminy-2027/). Klucze to id z ruleDocuments.
+// 9.12.2026 (public/assets/pdf/regulaminy-2027/) z późniejszymi zmianami:
+// klasyfikacja „Mój pierwszy triathlon” w Sprincie, nowe godziny soboty
+// i regulamin biegów dzieci (grudzień 2026). Klucze to id z ruleDocuments.
 // Godziny startów, biura i dekoracji są w programie weekendu (edition.ts) —
-// regulaminy podają te same godziny. Regulaminy nie wymieniają kategorii
-// „Mój pierwszy triathlon” — ta sprawa czeka na organizatora.
+// regulaminy podają te same godziny.
 const label = {
   limits: t('Limity czasu', 'Zeitlimits'),
   entry: t('Warunki udziału', 'Teilnahme'),
@@ -43,6 +44,7 @@ export const ruleFacts: Record<string, RuleFact[]> = {
   sprint: [
     { label: label.limits, value: t(`${sprintLimits.pl} · całość 1 h 40 min (do 13:25)`, `${sprintLimits.de} · gesamt 1 Std. 40 Min. (bis 13:25 Uhr)`) },
     { label: label.entry, value: t(`ukończone 16 lat w dniu startu; ${minorConsent.pl}; najmłodsza kategoria K1/M1: 16–17 lat`, `vollendetes 16. Lebensjahr am Wettkampftag; ${minorConsent.de}; jüngste Altersklasse K1/M1: 16–17 Jahre`) },
+    { label: label.classification, value: t('OPEN, kategorie wiekowe, najlepsza zawodniczka i zawodnik powiatu pyrzyckiego oraz dodatkowa klasyfikacja „Mój pierwszy triathlon” (kobiety i mężczyźni, bez dopłaty; statuetki za miejsca I–III)', 'OPEN, Altersklassen, beste Teilnehmerin und bester Teilnehmer des Kreises Pyrzyce sowie die Zusatzwertung „Mein erster Triathlon“ (Frauen und Männer, ohne Aufpreis; Pokale für die Plätze 1–3)') },
     { label: label.capacity, value: t('220 zawodników', '220 Teilnehmende') },
     fee('219 zł (opłacone pakiety 1–40) · 249 zł (41–140) · 279 zł (141–220)', '219 zł (bezahlte Startplätze 1–40) · 249 zł (41–140) · 279 zł (141–220)'),
     { label: label.deadline, value: triathlonDeadline },
@@ -83,7 +85,7 @@ export const ruleFacts: Record<string, RuleFact[]> = {
     onSite,
   ],
   'open-water': [
-    { label: label.limits, value: t('1000 m — 40 min (do 10:40) · 3000 m — 90 min (do 12:30)', '1000 m — 40 Min. (bis 10:40 Uhr) · 3000 m — 90 Min. (bis 12:30 Uhr)') },
+    { label: label.limits, value: t('1000 m — 40 min (do 12:10) · 3000 m — 90 min (do 14:00)', '1000 m — 40 Min. (bis 12:10 Uhr) · 3000 m — 90 Min. (bis 14:00 Uhr)') },
     { label: label.entry, value: t('osoby pełnoletnie', 'nur Volljährige') },
     { label: label.classification, value: t('OW — wyłącznie w stroju tekstylnym, TRI — w piance; na 1000 m także kategorie wiekowe', 'OW — nur in textiler Schwimmbekleidung, TRI — im Neoprenanzug; über 1000 m zusätzlich Altersklassen') },
     { label: label.capacity, value: t('1000 m — 100 pakietów · 3000 m — 120 pakietów', '1000 m — 100 Startplätze · 3000 m — 120 Startplätze') },
@@ -93,7 +95,7 @@ export const ruleFacts: Record<string, RuleFact[]> = {
     { label: label.deadline, value: t('do 6 czerwca 2027, godz. 23:59, lub do wyczerpania limitu na danym dystansie', 'bis 6. Juni 2027, 23:59 Uhr, oder bis das Limit der jeweiligen Distanz erreicht ist') },
   ],
   bieg: [
-    { label: label.limits, value: t('75 min od startu (do 14:45)', '75 Min. ab dem Start (bis 14:45 Uhr)') },
+    { label: label.limits, value: t('75 min od startu (do 16:15)', '75 Min. ab dem Start (bis 16:15 Uhr)') },
     { label: label.entry, value: t('ukończone 16 lat w dniu startu; osoba niepełnoletnia startuje za pisemną zgodą rodzica lub opiekuna prawnego, który jest obecny z dokumentem tożsamości przy weryfikacji w biurze zawodów', 'vollendetes 16. Lebensjahr am Wettkampftag; Minderjährige starten mit schriftlicher Einwilligung eines Elternteils oder einer erziehungsberechtigten Person, die bei der Überprüfung im Wettkampfbüro mit Ausweis anwesend ist') },
     { label: label.classification, value: t('OPEN oraz kategorie wiekowe od K-16/M-16 (16–19 lat) do K70+/M70+; nagrody się nie dublują', 'OPEN und Altersklassen von K-16/M-16 (16–19 Jahre) bis K70+/M70+; keine doppelten Preise') },
     { label: label.capacity, value: t('220 opłaconych pakietów', '220 bezahlte Startplätze') },
@@ -107,5 +109,12 @@ export const ruleFacts: Record<string, RuleFact[]> = {
     { label: label.capacity, value: t('80 opłaconych pakietów', '80 bezahlte Startplätze') },
     fee('80 zł za zawodnika — jedna stała cena przez cały okres zapisów', '80 zł pro Kind — ein fester Preis während der gesamten Anmeldezeit'),
     { label: label.deadline, value: t('do 9 czerwca 2027, godz. 23:59, lub do wyczerpania limitu', 'bis 9. Juni 2027, 23:59 Uhr, oder bis das Limit erreicht ist') },
+  ],
+  'biegi-dzieci': [
+    { label: label.entry, value: t('dziecko zgłasza rodzic lub opiekun prawny; przez cały czas wydarzenia na terenie imprezy jest rodzic, opiekun prawny lub pisemnie upoważniona osoba pełnoletnia', 'die Anmeldung erfolgt durch ein Elternteil oder eine erziehungsberechtigte Person; während der gesamten Veranstaltung ist ein Elternteil, eine erziehungsberechtigte oder eine schriftlich bevollmächtigte volljährige Person auf dem Gelände') },
+    { label: label.capacity, value: t('150 dzieci łącznie', 'insgesamt 150 Kinder') },
+    fee('bezpłatnie', 'kostenlos'),
+    { label: label.deadline, value: t('formularz internetowy do 9 czerwca 2027 lub do wyczerpania miejsc; na miejscu 12 czerwca w godz. 15:00–16:30, w miarę wolnych miejsc', 'Online-Formular bis 9. Juni 2027 oder bis alle Plätze vergeben sind; vor Ort am 12. Juni von 15:00 bis 16:30 Uhr bei freien Plätzen') },
+    { label: label.classification, value: t('bez pomiaru czasu i klasyfikacji miejsc; medal dla każdego, kto ukończy bieg', 'ohne Zeitmessung und Platzierung; Medaille für alle im Ziel') },
   ],
 }

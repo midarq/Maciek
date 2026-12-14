@@ -60,6 +60,15 @@ endpoint `public/kontakt/wyslij.php`, wymagający działającego `mail()`.
 - `src/rules.tsx` — wspólny wykaz regulaminów i ich robocze szablony.
 - `src/rule-facts.ts` — najważniejsze ustalenia z regulaminów 2027 (opłaty,
   limity, warunki udziału) pokazywane pod dokumentami na stronach zawodów.
+- `src/kids-runs.ts` — bezpłatne biegi dzieci (sobota, A2), klasyfikacja „Mój
+  pierwszy triathlon” w Sprincie (A1) i pytania FAQ. Widok biegów dzieci:
+  `src/kids-runs-page.tsx` (`/zawody/biegi-dzieci/`). Link do formularza zapisów
+  dzieci wpisz w `kidsRuns.signupUrl`; do tego czasu przyciski pokazują
+  „Zapisy wkrótce”.
+- `src/legal.ts` — regulamin serwisu i polityka prywatności (PL i DE), widok
+  `src/legal-page.tsx` (`/regulamin-serwisu/`, `/polityka-prywatnosci/`).
+  Miejsca `{ pending }` widać tylko w podglądzie roboczym; datę obowiązywania
+  wpisz w `legalEffectiveDate`.
 - `src/partner-offer.ts` — teksty podstrony „Dla partnerów” (PL i DE), zdjęcia
   z podpisami autorów oraz temat wiadomości e-mail. Widok: `src/partner-page.tsx`.
 - `src/components.tsx` — nawigacja, stopka i wspólne elementy.
@@ -86,6 +95,27 @@ Korekty klienta z 11.12.2026 (4 pętle biegu olimpijki i sztafety olimpijskiej,
 kontakt w regulaminie biegu) są naniesione w PDF-ach olimpijki, sztafety
 olimpijskiej i biegu, w tym samym układzie co pozostałe dokumenty; organizator
 powinien nanieść je też w swoich plikach źródłowych.
+Zmiany z grudnia 2026 (A1 „Mój pierwszy triathlon”, A2 biegi dzieci, nowy
+program soboty) są naniesione w regulaminach Sprintu, Open Water i Biegu nad
+Wądołem; doszedł regulamin biegów dzieci, jednostronicowa zgoda opiekuna i
+zbiorczy PDF wszystkich regulaminów (`regulaminy-2027-komplet.pdf`).
+
+### Regulaminy w PDF
+
+Źródła tekstowe regulaminów leżą w `dokumenty/regulaminy-2027/` (pierwsza linia
+to tytuł, linie wielkimi literami to nagłówki). Generator `dokumenty/generuj_pdf.py`
+(Python 3, ReportLab, pypdf, font DejaVu Sans) zapisuje pliki do
+`public/assets/pdf/regulaminy-2027/`:
+
+```bash
+python dokumenty/generuj_pdf.py            # wszystkie regulaminy i zgoda opiekuna
+python dokumenty/generuj_pdf.py 02 08 zgoda # wybrane dokumenty
+```
+
+Plik zbiorczy powstaje przy każdym uruchomieniu, więc zawsze odpowiada bieżącym
+regulaminom. Jeśli DejaVu Sans nie jest w systemie, wskaż katalog fontu w
+zmiennej `DEJAVU_FONT_DIR`.
+
 Fonty są hostowane lokalnie; ich licencje znajdują się w `public/assets/fonts/`.
 
 Tło jezior pozostaje nieruchome podczas przewijania. Kliknięcie lub pojedyncze

@@ -25,3 +25,5 @@ archiwum/
 # Local AI briefs, instructions and development notes stay outside the repository.
 *.md
 !/README.md
+# Instrukcje i raporty w PDF w katalogu głównym (pliki publiczne są w public/).
+/*.pdf

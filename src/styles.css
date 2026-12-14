@@ -1156,3 +1156,119 @@ h4, h5, h6 { font-size: var(--title-sm); }
   .subpage .children-table td::before { content: attr(data-label); font-size: var(--text-caption); font-weight: 600; color: var(--muted); }
   .subpage .children-table td[colspan] { display: block; }
 }
+
+/* Nowości 2027: „Mój pierwszy triathlon” (A1), biegi dzieci (A2), FAQ,
+   informacja o Foxterze i strony prawne. */
+.check-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.check-list li { display: grid; grid-template-columns: 22px minmax(0,1fr); gap: 10px; align-items: start; }
+.check-list .icon { width: 22px; height: 22px; margin-top: 2px; color: var(--green); stroke-width: 2.2; }
+.check-list--light { max-width: 72ch; margin-bottom: 24px; }
+.subpage .check-list li { font-size: 17px; }
+
+.first-triathlon-panel { position: relative; margin: 32px 0; padding: 36px 40px 45px; overflow: hidden; border-radius: 6px; color: #fff; background: var(--navy); }
+.first-triathlon-panel > .discipline-stripe { position: absolute; left: 0; right: 0; bottom: 0; }
+.subpage .first-triathlon-panel .eyebrow { color: var(--green); }
+.subpage .first-triathlon-panel h3 { font-size: 32px; font-style: italic; margin-bottom: 16px; }
+.subpage .first-triathlon-panel h4 { margin: 28px 0 14px; font-size: 20px; }
+.subpage .first-triathlon-panel p { max-width: 68ch; color: #d7e1e7; font-size: 18px; }
+.subpage .first-triathlon-panel .check-list li { color: #fff; }
+.subpage .first-triathlon-panel .first-triathlon-panel__call { margin: 24px 0 16px; color: #fff; font-size: 22px; font-weight: 700; font-style: italic; }
+.first-triathlon-panel__rules { margin-top: 24px; border-top: 1px solid #ffffff26; }
+.first-triathlon-panel__rules summary { display: flex; align-items: center; min-height: 48px; padding-top: 4px; cursor: pointer; font-size: 18px; font-weight: 600; }
+.first-triathlon-panel__rules ul { display: grid; gap: 8px; max-width: 72ch; margin: 8px 0 16px; padding-left: 1.1em; }
+.subpage .first-triathlon-panel__rules li { color: #d7e1e7; font-size: 16px; }
+.subpage .first-triathlon-panel .text-link { min-height: 44px; color: #9fd0f5; }
+.subpage .first-triathlon-panel .missing { color: #c9d3da; }
+.first-triathlon-panel :focus-visible { outline-color: #fff; }
+.first-triathlon-note { max-width: 72ch; margin: 24px 0 0; padding: 14px 18px; border-left: 3px solid var(--yellow); background: rgba(253, 184, 19, .12); }
+.subpage .first-triathlon-note { font-size: 16px; }
+.first-triathlon-note a { color: var(--blue); font-weight: 600; }
+
+.news-section { padding-block: 48px; }
+.news-grid, .registration-extras { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+.registration-extras { max-width: 1150px; margin: 40px auto 0; }
+.news-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 28px 28px 30px; border-top: 5px solid var(--blue); border-radius: 6px; background: var(--white); box-shadow: 0 0 0 1px #112b3714; }
+.news-card--first { border-top-color: var(--yellow); }
+.news-card--kids { border-top-color: var(--green); }
+.news-card .eyebrow { margin-bottom: 10px; color: var(--muted); }
+.news-card h2, .news-card h3 { margin: 0 0 12px; font-size: var(--title-md); font-style: italic; line-height: 1.15; }
+.subpage .news-card h2 { font-size: 26px; }
+.news-card > p:not(.eyebrow) { margin-bottom: 18px; color: var(--muted); line-height: var(--line-body); }
+.news-card > .text-link, .news-card > .button-row { margin-top: auto; }
+.news-card .text-link { min-height: 44px; color: var(--blue); }
+.news-card .button-row { align-items: center; gap: 12px 24px; }
+
+.foxter-notice { max-width: 1150px; margin: 0 auto 28px; padding: 16px 20px; border-left: 3px solid var(--blue); background: rgba(17, 111, 182, .06); }
+.foxter-notice p { max-width: 96ch; font-size: 16px; line-height: 1.5; }
+.foxter-notice p + p { margin-top: 8px; }
+.foxter-notice a { color: var(--blue); }
+.signup-note { margin-top: 10px; color: var(--muted); font-size: 14px; line-height: 1.4; }
+.form-note { max-width: 72ch; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.form-note a { color: var(--blue); }
+
+.faq-list { max-width: 76ch; border-top: 1px solid var(--line); }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item summary { position: relative; display: flex; align-items: center; min-height: 56px; padding: 12px 40px 12px 0; cursor: pointer; font-size: 19px; font-weight: 600; line-height: 1.3; list-style: none; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::before, .faq-item summary::after { content: ''; position: absolute; top: 50%; right: 8px; width: 16px; height: 2px; background: currentColor; }
+.faq-item summary::after { transform: rotate(90deg); }
+.faq-item[open] summary::after { display: none; }
+.faq-item summary:hover { color: var(--blue); }
+.faq-item > p { padding: 0 0 18px; color: var(--muted); }
+
+.subpage .kids-highlight { padding-block: 0 40px; }
+.kids-highlight__box { position: relative; padding: 32px 40px 45px; overflow: hidden; border-radius: 6px; color: #fff; background: var(--navy); }
+.kids-highlight__box > .discipline-stripe { position: absolute; left: 0; right: 0; bottom: 0; }
+.subpage .kids-highlight__box > p { max-width: 60ch; color: #d7e1e7; font-size: 19px; }
+.subpage .kids-highlight__box > p:first-child { margin-bottom: 8px; color: #fff; font-size: 28px; font-weight: 700; font-style: italic; line-height: 1.25; }
+.kids-highlight__box .kids-actions { margin-top: 24px; }
+.kids-highlight__box .button--outline { color: #fff; border-color: #ffffff70; }
+.kids-highlight__box .button--outline:hover { color: var(--ink); background: #fff; }
+.subpage .kids-highlight__box .missing { color: #c9d3da; }
+.kids-highlight__box :focus-visible { outline-color: #fff; }
+.kids-actions { align-items: center; }
+.kids-actions .button .icon { width: 20px; height: 20px; }
+.subpage .section-body > .kids-actions { margin-top: 28px; }
+.subpage .kids-route { padding-left: 16px; border-left: 4px solid var(--green); color: var(--ink); font-size: 20px; font-weight: 600; }
+.kids-list { display: grid; gap: 10px; max-width: 72ch; margin: 0; padding-left: 1.1em; }
+.subpage .kids-list li { font-size: 17px; }
+.subpage .kids-contact { margin: 24px 0; }
+.subpage .kids-contact a { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); }
+.subpage .page-intro--biegi-dzieci .discipline-stripe span { background: var(--green); }
+
+.rules-bundle { margin: 0 0 24px; }
+.subpage .rules-bundle .text-link { min-height: 44px; font-size: 18px; }
+
+.subpage .legal-status { padding-block: 0 24px; }
+#main > .legal-status::before { display: none; }
+.legal-status p + p { margin-top: 8px; }
+.legal-body { max-width: 72ch; }
+.legal-body > * + * { margin-top: 16px; }
+.legal-list { display: grid; gap: 12px; margin: 0; padding-left: 1.4em; }
+.legal-list li::marker { color: var(--blue); font-weight: 600; }
+.subpage .legal-body p, .subpage .legal-body li { font-size: 17px; }
+.legal-body a { color: var(--blue); overflow-wrap: anywhere; }
+.subpage .legal-section .section-heading h2 { font-size: 24px; }
+
+@media (max-width: 767px) {
+  .news-section { padding-block: 32px; }
+  .news-grid, .registration-extras { grid-template-columns: 1fr; gap: 16px; }
+  .registration-extras { margin-top: 28px; }
+  .news-card { padding: 22px 20px 24px; }
+  .first-triathlon-panel { margin-inline: calc(var(--gutter) * -1); padding: 28px var(--gutter) 37px; border-radius: 0; }
+  .subpage .first-triathlon-panel h3 { font-size: 27px; }
+  .subpage .first-triathlon-panel p { font-size: 17px; }
+  .subpage .first-triathlon-panel .first-triathlon-panel__call { font-size: 20px; }
+  .kids-highlight__box { margin-inline: calc(var(--gutter) * -1); padding: 26px var(--gutter) 37px; border-radius: 0; }
+  .subpage .kids-highlight__box > p { font-size: 17px; }
+  .subpage .kids-highlight__box > p:first-child { font-size: 23px; }
+  .kids-actions { display: grid; justify-items: stretch; }
+  .kids-actions .button, .kids-actions .signup-state, .kids-actions .signup-state .button { width: 100%; }
+  .subpage .kids-route { font-size: 18px; }
+  .faq-item summary { font-size: 17px; }
+  .subpage .legal-section .section-heading h2 { font-size: 22px; }
+  .subpage .legal-body p, .subpage .legal-body li { font-size: 16px; }
+}
+@media print {
+  .faq-item:not([open]) > p, .first-triathlon-panel__rules:not([open]) > :not(summary) { display: block; }
+}

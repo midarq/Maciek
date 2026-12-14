@@ -105,12 +105,10 @@ $name    = oneline(field($in, 'name', 80));
 $email   = oneline(field($in, 'email', 120));
 $subject = oneline(field($in, 'subject', 120));
 $message = field($in, 'message', MAX_MESSAGE);
-$rodo    = field($in, 'rodo', 10);
 
 if ($name === '' || $email === '' || $subject === '' || $message === '') {
     finish(false, 'Uzupełnij wszystkie wymagane pola.', 422);
 }
-if ($rodo === '') finish(false, 'Wymagana jest zgoda na przetwarzanie danych.', 422);
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     finish(false, 'Podaj poprawny adres e-mail.', 422);
 }
@@ -123,8 +121,7 @@ $body = "Wiadomość z formularza na stronie " . SITE_NAME . "\n"
       . str_repeat('-', 48) . "\n\n"
       . $message . "\n\n"
       . str_repeat('-', 48) . "\n"
-      . 'Wysłano: ' . date('Y-m-d H:i:s') . "\n"
-      . 'Adres IP: ' . ($_SERVER['REMOTE_ADDR'] ?? '-') . "\n";
+      . 'Wysłano: ' . date('Y-m-d H:i:s') . "\n";
 
 $headers = [
     'From: ' . mime(SITE_NAME) . ' <' . SENDER . '>',
