@@ -491,6 +491,12 @@ h4, h5, h6 { font-size: var(--title-sm); }
 .signup-state .button:disabled { cursor: not-allowed; color: #111e27; background: #e2e6e8; border: 1px solid #ced7dc; opacity: 1; }
 .race-card .signup-state { width: 100%; max-width: none; margin-top: 0; }
 .race-card .event-signup { width: 100%; }
+/* Przycisk zapisu w kolorze ramki karty: triathlon żółty, Open Water niebieski, bieg zielony. */
+.race-card { --race-ink: var(--ink); --race-hover: #ffc73e; }
+.race-card--open-water { --race-ink: var(--white); --race-hover: #0d5d99; }
+.race-card--bieg { --race-hover: #93d44f; }
+.race-card a.event-signup { color: var(--race-ink); background: var(--race-color); }
+.race-card a.event-signup:hover, .race-card a.event-signup:focus-visible { color: var(--race-ink); background: var(--race-hover); }
 .registration-grid { grid-template-columns: repeat(2,minmax(0,1fr)); max-width: 1150px; margin-inline: auto; gap: 28px; }
 .registration-grid .race-card__image { aspect-ratio: 16/10; }
 .registration-grid .race-card__image img { object-position: 50% 30%; }
