@@ -1,13 +1,13 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import type { MouseEvent, ReactNode } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router'
+import type { ReactNode } from 'react'
+import { Link, useLocation } from 'react-router'
 import { contact, labels, partnerGroups, partners, path } from './data'
 import type { Locale } from './data'
 import { edition, events2027, eventPath, menu2027, say } from './edition'
 import { kidsRuns } from './kids-runs'
 import { legalDocuments } from './legal'
 import { partnerOffer } from './partner-offer'
-import { absoluteUrl, appPath, localHtml, localUrl } from './urls'
+import { absoluteUrl, localUrl } from './urls'
 
 const icons = {
   arrow: 'M4 12h16m-6-6 6 6-6 6', chevron: 'm6 9 6 6 6-6', menu: 'M4 6h16M4 12h16M4 18h16',
@@ -165,11 +165,6 @@ export function PartnerGroups({ lang }: { lang: Locale }) {
   </div>
 }
 
-export function RegistrationBand({ lang }: { lang: Locale }) {
-  const t = labels[lang]
-  return <section className="registration-band"><div className="shell registration-band__inner"><div><p className="eyebrow">{edition.weekend[lang]}</p><h2>{say(lang, 'Dołącz do sportowego weekendu', 'Sei beim Sportwochenende dabei')}</h2></div><Link className="button" to={path(lang, 'zapisy')}>{t.signup}</Link></div></section>
-}
-
 export function PageMeta({ title, description, lang, documentTitle }: { title: string; description?: string; lang: Locale; documentTitle?: string }) {
   const location = useLocation()
   useEffect(() => {
@@ -197,44 +192,3 @@ export function PageIntro({ lang, title, lead, children, centered = false, image
 }
 
 export function Loading({ lang }: { lang: Locale }) { return <div className="loading shell" role="status"><span className="loading__dot" />{labels[lang].loading}</div> }
-
-export function RichContent({ html, lang }: { html: string; lang: Locale }) {
-  const navigate = useNavigate()
-  const dialog = useRef<HTMLDialogElement>(null)
-  const [preview, setPreview] = useState({ src: '', alt: '' })
-  function handleClick(event: MouseEvent<HTMLDivElement>) {
-    const target = event.target as HTMLElement
-    const load = target.closest<HTMLButtonElement>('[data-embed-load]')
-    if (load) {
-      const gate = load.closest<HTMLElement>('[data-embed]')
-      if (gate?.dataset.embed) {
-        const decoded = new TextDecoder().decode(Uint8Array.from(atob(gate.dataset.embed), char => char.charCodeAt(0)))
-        const container = document.createElement('div')
-        container.className = 'external-content'
-        container.innerHTML = decoded
-        gate.replaceWith(container)
-        container.querySelectorAll('script').forEach(old => {
-          const script = document.createElement('script')
-          Array.from(old.attributes).forEach(attribute => script.setAttribute(attribute.name, attribute.value))
-          script.textContent = old.textContent
-          old.replaceWith(script)
-        })
-      }
-      return
-    }
-    const anchor = target.closest<HTMLAnchorElement>('a[href]')
-    if (!anchor || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
-    if (/\.(jpe?g|png|webp)$/i.test(anchor.pathname)) {
-      event.preventDefault()
-      setPreview({ src: anchor.href, alt: anchor.querySelector('img')?.alt || '' })
-      dialog.current?.showModal()
-    } else if (anchor.origin === location.origin && !appPath(anchor.pathname).startsWith('/assets/') && !anchor.download && !anchor.target) {
-      event.preventDefault()
-      navigate(appPath(anchor.pathname) + anchor.search + anchor.hash)
-    }
-  }
-  return <>
-    <div className="rich-content" onClick={handleClick} dangerouslySetInnerHTML={{ __html: localHtml(html) }} />
-    <dialog className="image-preview" ref={dialog} aria-label={labels[lang].imagePreview} onClick={event => { if (event.target === event.currentTarget) dialog.current?.close() }}><button className="icon-button" onClick={() => dialog.current?.close()} aria-label={labels[lang].close}><Icon name="close" /></button>{preview.src && <img src={preview.src} alt={preview.alt} />}</dialog>
-  </>
-}

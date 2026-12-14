@@ -1,30 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, Navigate, useLocation } from 'react-router'
-import { contact, labels, loadContent, path } from './data'
-import type { Locale, SiteContent } from './data'
-import { Icon, Loading, PageIntro, PageMeta, PartnerGroups, RegistrationBand, RichContent } from './components'
+import { contact, labels, loadLegacyRedirects, path } from './data'
+import type { Locale } from './data'
+import { Icon, Loading, PageIntro, PageMeta } from './components'
 import { localUrl } from './urls'
 
-let cachedContent: SiteContent | null = null
-function useContent() {
-  const [content, setContent] = useState(cachedContent)
+let cachedRedirects: Record<string, string> | null = null
+function useLegacyRedirects() {
+  const [redirects, setRedirects] = useState(cachedRedirects)
   const [error, setError] = useState<Error | null>(null)
   useEffect(() => {
     let active = true
-    loadContent().then(data => { cachedContent = data; if (active) setContent(data) }).catch(error => { if (active) setError(error as Error) })
+    loadLegacyRedirects().then(data => { cachedRedirects = data; if (active) setRedirects(data) }).catch(error => { if (active) setError(error as Error) })
     return () => { active = false }
   }, [])
   if (error) throw error
-  return content
-}
-
-export function ArticlePage({ lang, slug }: { lang: Locale; slug: string }) {
-  const content = useContent()
-  if (!content) return <Loading lang={lang} />
-  const page = content.pages[slug]?.[lang]
-  if (!page) return <MissingPage lang={lang} />
-  return <><PageMeta lang={lang} title={page.title} /><PageIntro lang={lang} title={page.title} centered={slug === 'partnerzy'} /><section className="section article-section"><div className="shell">{slug === 'partnerzy' ? <PartnerGroups lang={lang} /> : <RichContent html={page.html} lang={lang} />}</div></section><RegistrationBand lang={lang} /></>
+  return redirects
 }
 
 export function ContactPage({ lang }: { lang: Locale }) {
@@ -61,11 +53,12 @@ export function MissingPage({ lang }: { lang: Locale }) {
   return <><PageMeta lang={lang} title={t.notFound} /><PageIntro lang={lang} title={t.notFound} lead={t.notFoundText}><Link className="button" to={path(lang)}>{t.backHome}<Icon /></Link></PageIntro></>
 }
 
-export function ContentRoute({ lang, slug }: { lang: Locale; slug: string }) {
-  const content = useContent()
+// Stare adresy: przekierowanie na aktualną podstronę albo strona „Nie znaleziono”.
+export function ContentRoute({ lang }: { lang: Locale }) {
+  const redirects = useLegacyRedirects()
   const location = useLocation()
-  if (!content) return <Loading lang={lang} />
-  const redirect = content.redirects[location.pathname.endsWith('/') ? location.pathname : `${location.pathname}/`]
+  if (!redirects) return <Loading lang={lang} />
+  const redirect = redirects[location.pathname.endsWith('/') ? location.pathname : `${location.pathname}/`]
   if (redirect) return <Navigate to={redirect} replace />
-  return <ArticlePage lang={lang} slug={slug} />
+  return <MissingPage lang={lang} />
 }

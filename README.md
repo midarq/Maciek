@@ -51,6 +51,21 @@ GitHub Pages obsługuje pliki statyczne: formularz kontaktowy pozwala otworzyć
 przygotowaną wiadomość w programie pocztowym. Na hostingu z PHP dostępny jest
 endpoint `public/kontakt/wyslij.php`, wymagający działającego `mail()`.
 
+## Zasady treści
+
+- Nie wymyślaj cen, limitów, sponsorów, frekwencji, atrakcji, składu pakietów,
+  zasad regulaminowych ani linków. Bez prawdziwego adresu przycisk pokazuje
+  „Zapisy wkrótce”; nie ma fikcyjnych linków ani pozornych przycisków pobierania.
+- Dystanse: Sprint 400 m / 18 km / 4 km, olimpijka 1500 m / 40 km / 10 km,
+  Open Water 1000 m i 3000 m, Bieg nad Wądołem ok. 8 km („Bieg ku czci Alexa”,
+  bez dopisywania nazwiska ani biografii bez materiałów organizatora).
+- Wersja publiczna nie pokazuje znaczników technicznych (brak danych to
+  „Szczegóły wkrótce”); podgląd roboczy oznacza je „Do uzupełnienia”.
+- `/zapisy` ma dokładnie cztery kafle; linki Foxter otwierają się w tej samej karcie.
+- Jeden H1 na podstronę, pola dotykowe co najmniej 44 × 44 px, bez poziomego
+  przewijania na telefonie (375, 768 i 1440 px).
+- Bez śledzenia, chatbotów, newslettera i wyskakujących okien.
+
 ## Edycja
 
 - `src/edition.ts` — termin, konkurencje, dystanse, harmonogram i linki zapisów.
@@ -75,6 +90,9 @@ endpoint `public/kontakt/wyslij.php`, wymagający działającego `mail()`.
 - `src/styles.css` — typografia, układ i kolory.
 - `src/data.ts` — dane kontaktowe, partnerzy i tłumaczenia interfejsu.
 - `src/urls.ts` — adresy plików i obsługa ścieżki hostingu.
+- `src/legacy-redirects.json` — stare adresy (WordPress, edycje 2024–2026) →
+  aktualne podstrony, używane przez aplikację. Na serwerze przekierowania 301 są
+  w `public/.htaccess` (Apache) i `public/_redirects` (Netlify).
 - `src/motion.tsx` — łagodny fade-in oraz interaktywne tło jezior.
 - `src/lakes.ts` — uproszczone obrysy regionalnych jezior.
 - `src/water.ts` — tłumione fale powierzchni i odkształcanie linii tła.

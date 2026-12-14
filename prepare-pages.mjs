@@ -12,11 +12,13 @@ let html = await readFile('dist/index.html', 'utf8')
 if (!html.includes(`src="${base}assets/`)) throw new Error('Build base differs from VITE_BASE_PATH; rebuild first')
 html = html.replaceAll('https://triathlon-lipiany.pl', site)
 const sitemap = await readFile('public/sitemap.xml', 'utf8')
-const content = JSON.parse(await readFile('src/content.json', 'utf8'))
+const legacyRedirects = JSON.parse(await readFile('src/legacy-redirects.json', 'utf8'))
+// Dawne podstrony WordPressa; aplikacja przekierowuje je na aktualne strony.
+const legacyPages = ['dane-konta', 'dojazd', 'kontakt', 'partnerzy', 'regulaminy', 'regulaminy-puchar', 'triathlon-dzieci']
 const routes = new Set([
   ...Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), match => new URL(match[1]).pathname),
-  ...Object.keys(content.redirects),
-  ...Object.keys(content.pages).flatMap(slug => [`/${slug}/`, `/de/${slug}/`]),
+  ...Object.keys(legacyRedirects),
+  ...legacyPages.flatMap(slug => [`/${slug}/`, `/de/${slug}/`]),
 ])
 // Real index files let Pages serve refreshed/deep links without an SPA redirect.
 for (const route of routes) {

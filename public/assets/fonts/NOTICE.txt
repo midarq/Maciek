@@ -9,5 +9,3 @@ na użycie komercyjne. Pełne teksty licencji znajdują się w plikach OFL-*.txt
 
 Aktywny krój całej witryny: Barlow Condensed 500, 600 i 700.
 Pliki .woff2 zawierają podzbiory latin i latin-ext.
-Pliki Inter i ich licencja są zachowane jako wcześniejsze zasoby; nie są używane
-w aktualnym CSS.

@@ -1,6 +1,5 @@
 export type Locale = 'pl' | 'de'
 export type Localized = Record<Locale, string>
-export type EventKey = 'triathlon' | 'open-water' | 'bieg'
 
 export const labels = {
   pl: {
@@ -15,7 +14,7 @@ export const labels = {
     partners: 'Partnerzy', organizer: 'Stowarzyszenie Epidemia Sportu',
     footer: 'Triathlon, pływanie i bieg. Jeden sportowy weekend nad jeziorem Wądół.',
     copyright: 'Wszelkie prawa zastrzeżone.', language: 'Wybór języka',
-    loading: 'Wczytywanie…', imagePreview: 'Podgląd zdjęcia', notFound: 'Nie znaleziono strony',
+    loading: 'Wczytywanie…', notFound: 'Nie znaleziono strony',
     notFoundText: 'Sprawdź adres lub wróć do strony głównej.', backHome: 'Wróć na stronę główną',
     name: 'Imię', email: 'Adres e-mail', subject: 'Temat', message: 'Wiadomość', send: 'Wyślij wiadomość',
     sending: 'Wysyłanie…', sent: 'Dziękujemy. Wiadomość została wysłana.',
@@ -35,7 +34,7 @@ export const labels = {
     partners: 'Partner', organizer: 'Verein Epidemia Sportu',
     footer: 'Triathlon, Schwimmen und Laufen. Ein Sportwochenende am Wądół-See.',
     copyright: 'Alle Rechte vorbehalten.', language: 'Sprachauswahl',
-    loading: 'Wird geladen…', imagePreview: 'Bildvorschau', notFound: 'Seite nicht gefunden',
+    loading: 'Wird geladen…', notFound: 'Seite nicht gefunden',
     notFoundText: 'Prüfe die Adresse oder gehe zur Startseite.', backHome: 'Zur Startseite',
     name: 'Name', email: 'E-Mail-Adresse', subject: 'Betreff', message: 'Nachricht', send: 'Nachricht senden',
     sending: 'Wird gesendet…', sent: 'Vielen Dank. Die Nachricht wurde gesendet.',
@@ -77,15 +76,9 @@ export const partners: Partner[] = [
 
 export function path(lang: Locale, slug = '') { return `/${lang === 'de' ? 'de/' : ''}${slug ? `${slug.replace(/^\/+|\/+$/g, '')}/` : ''}` }
 
-export interface ContentSection { id: string; title: string; html: string }
-export interface ContentPage { title: string; html: string }
-export interface SiteContent {
-  pages: Record<string, Record<Locale, ContentPage>>
-  events: Record<EventKey, Record<Locale, { sections: ContentSection[]; social: string }>>
-  redirects: Record<string, string>
-}
-let contentPromise: Promise<SiteContent> | undefined
-export function loadContent() {
-  contentPromise ??= import('./content.json').then(module => module.default as SiteContent)
-  return contentPromise
+// Stare adresy WordPressa i poprzednich edycji → aktualne podstrony.
+let redirectsPromise: Promise<Record<string, string>> | undefined
+export function loadLegacyRedirects() {
+  redirectsPromise ??= import('./legacy-redirects.json').then(module => module.default as Record<string, string>)
+  return redirectsPromise
 }
