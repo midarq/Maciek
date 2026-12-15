@@ -105,6 +105,7 @@ export function Header({ lang, slug }: { lang: Locale; slug: string }) {
         <div className="header__actions">
           <div className="header__languages">{language}</div>
           <button className="icon-button burger" type="button" onClick={() => setMobile(true)} aria-label={t.menu} aria-expanded={mobile} aria-controls="mobile-menu"><Icon name="menu" /></button>
+          <Link className="button header__signup" to={path(lang, 'zapisy')} aria-current={slug === 'zapisy' ? 'page' : undefined}>{t.signup}</Link>
           <FacebookLink lang={lang} className="header__social" />
         </div>
       </div>
@@ -120,15 +121,6 @@ export function Header({ lang, slug }: { lang: Locale; slug: string }) {
       <div className="mobile-menu__bottom">{language}<div className="mobile-menu__end"><Link className="button" to={path(lang, 'zapisy')}>{t.signup}</Link><FacebookLink lang={lang} /></div></div>
     </dialog>
   </>
-}
-
-// Przycisk „Zapisz się” przypięty na stałe w prawym dolnym rogu. Zastępuje
-// przycisk z nagłówka (decyzja z 16.12.2026). Nie ma go na samej stronie
-// zapisów. W kodzie stoi zaraz po nagłówku, żeby z klawiatury był pod ręką
-// przed treścią strony.
-export function FloatingSignup({ lang, slug }: { lang: Locale; slug: string }) {
-  if (slug === 'zapisy') return null
-  return <Link className="button floating-signup" to={path(lang, 'zapisy')}>{labels[lang].signup}</Link>
 }
 
 export function Footer({ lang }: { lang: Locale }) {
