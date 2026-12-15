@@ -105,7 +105,6 @@ export function Header({ lang, slug }: { lang: Locale; slug: string }) {
         <div className="header__actions">
           <div className="header__languages">{language}</div>
           <button className="icon-button burger" type="button" onClick={() => setMobile(true)} aria-label={t.menu} aria-expanded={mobile} aria-controls="mobile-menu"><Icon name="menu" /></button>
-          <Link className="button header__signup" to={path(lang, 'zapisy')} aria-current={slug === 'zapisy' ? 'page' : undefined}>{t.signup}</Link>
           <FacebookLink lang={lang} className="header__social" />
         </div>
       </div>
@@ -123,28 +122,11 @@ export function Header({ lang, slug }: { lang: Locale; slug: string }) {
   </>
 }
 
-// Pływający przycisk „Zapisz się” w prawym dolnym rogu (prośba organizatora,
-// 16.12.2026). Pojawia się po przewinięciu, chowa się przy stopce i nie ma go
-// na samej stronie zapisów.
+// Przycisk „Zapisz się” przypięty na stałe w prawym dolnym rogu. Zastępuje
+// przycisk z nagłówka (decyzja z 16.12.2026). W kodzie stoi zaraz po nagłówku,
+// żeby z klawiatury był pod ręką przed treścią strony.
 export function FloatingSignup({ lang, slug }: { lang: Locale; slug: string }) {
-  const [scrolled, setScrolled] = useState(false)
-  const [footerVisible, setFooterVisible] = useState(false)
-  useEffect(() => {
-    const update = () => setScrolled(window.scrollY > window.innerHeight * 0.5)
-    update()
-    window.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
-    return () => { window.removeEventListener('scroll', update); window.removeEventListener('resize', update) }
-  }, [])
-  useEffect(() => {
-    const footer = document.querySelector('.footer')
-    if (!footer || !('IntersectionObserver' in window)) return
-    const observer = new IntersectionObserver(([entry]) => setFooterVisible(entry.isIntersecting))
-    observer.observe(footer)
-    return () => observer.disconnect()
-  }, [])
-  if (slug === 'zapisy') return null
-  return <Link className="button floating-signup" to={path(lang, 'zapisy')} data-visible={(scrolled && !footerVisible) || undefined}>{labels[lang].signup}</Link>
+  return <Link className="button floating-signup" to={path(lang, 'zapisy')} aria-current={slug === 'zapisy' ? 'page' : undefined}>{labels[lang].signup}</Link>
 }
 
 export function Footer({ lang }: { lang: Locale }) {
