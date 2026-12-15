@@ -105,8 +105,8 @@ export const edition = {
   // Sobota: program z dokumentu „Lipiany 2027 — Sobota: harmonogram i zmiany”
   // (grudzień 2026) i instrukcji A2 (bezpłatne biegi dzieci w ramach festynu,
   // własny regulamin 08). Te same godziny są w regulaminach Open Water i biegu.
-  // Dokument soboty jest opisany jako propozycja do uzgodnienia z organizatorem
-  // i obsługą zawodów — zmiana godziny wymaga też zmiany w regulaminach (PDF).
+  // Regulaminy 2027 z 14.12.2026 (z tymi godzinami) organizator zatwierdził
+  // 16.12.2026 — zmiana godziny wymaga też zmiany w regulaminach (PDF).
   // Niedziela: 19 pozycji z miejscami według dokumentu organizatora z 10.12.2026
   // („Triathlon Lipiany 2027 — harmonogram”), zgodne z regulaminami; sztafety
   // startują razem z olimpijką (11:00) i dystansem 4:18:4 (11:45), bez osobnego wiersza.
