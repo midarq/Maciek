@@ -11,6 +11,9 @@ if (!site || !/^https:\/\//.test(site) || new URL(site).pathname.replace(/\/?$/,
 let html = await readFile('dist/index.html', 'utf8')
 if (!html.includes(`src="${base}assets/`)) throw new Error('Build base differs from VITE_BASE_PATH; rebuild first')
 html = html.replaceAll('https://triathlon-lipiany.pl', site)
+// Podgląd roboczy nie powinien trafiać do wyszukiwarek (oficjalna strona to triathlon-lipiany.pl).
+if (!html.includes('<meta name="viewport"')) throw new Error('index.html: missing viewport meta')
+html = html.replace('<meta name="viewport"', '<meta name="robots" content="noindex, nofollow" />\n    <meta name="viewport"')
 const sitemap = await readFile('public/sitemap.xml', 'utf8')
 const legacyRedirects = JSON.parse(await readFile('src/legacy-redirects.json', 'utf8'))
 // Dawne podstrony WordPressa; aplikacja przekierowuje je na aktualne strony.
@@ -33,9 +36,7 @@ for (const route of routes) {
 }
 await writeFile('dist/404.html', html)
 await writeFile('dist/.nojekyll', '')
-await writeFile('dist/sitemap.xml', sitemap.replaceAll('https://triathlon-lipiany.pl', site))
-const robots = await readFile('public/robots.txt', 'utf8')
-await writeFile('dist/robots.txt', robots.replaceAll('https://triathlon-lipiany.pl', site))
-// Pages is static; the app retains its existing email-client fallback.
-for (const filename of ['kontakt/wyslij.php', '.htaccess', '_redirects']) await rm(join('dist', filename), { force: true })
+await writeFile('dist/robots.txt', '# Podglad roboczy (noindex). Oficjalna strona: https://triathlon-lipiany.pl/\nUser-agent: *\nAllow: /\n')
+// Pages is static; the app retains its existing email-client fallback. Bez mapy strony: podgląd nie jest do indeksowania.
+for (const filename of ['kontakt/wyslij.php', '.htaccess', '_redirects', 'sitemap.xml']) await rm(join('dist', filename), { force: true })
 console.log(`GitHub Pages: prepared ${routes.size} routes for ${site}/`)

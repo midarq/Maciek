@@ -48,8 +48,21 @@ export function ContactPage({ lang }: { lang: Locale }) {
   </div></section></>
 }
 
+// Serwer zwraca dla nieistniejących adresów kod 200 (aplikacja jednostronicowa),
+// więc strona „Nie znaleziono” prosi wyszukiwarki, by jej nie indeksowały.
+function useNoIndex() {
+  useEffect(() => {
+    let meta = document.querySelector<HTMLMetaElement>('meta[name="robots"]')
+    const previous = meta?.content ?? null
+    if (!meta) { meta = document.createElement('meta'); meta.name = 'robots'; document.head.append(meta) }
+    meta.content = 'noindex'
+    return () => { if (previous === null) meta?.remove(); else if (meta) meta.content = previous }
+  }, [])
+}
+
 export function MissingPage({ lang }: { lang: Locale }) {
   const t = labels[lang]
+  useNoIndex()
   return <><PageMeta lang={lang} title={t.notFound} /><PageIntro lang={lang} title={t.notFound} lead={t.notFoundText}><Link className="button" to={path(lang)}>{t.backHome}<Icon /></Link></PageIntro></>
 }
 
