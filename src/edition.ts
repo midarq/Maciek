@@ -86,6 +86,10 @@ export const edition = {
     // Formularz sobotnich biegów dzieci: kidsRuns.signupUrl w kids-runs.ts.
     events: { triathlon: 'https://foxter-sport.pl/triathlon-lipiany-2027', 'open-water': 'https://foxter-sport.pl/wado-open-water-2027', bieg: 'https://foxter-sport.pl/bieg-nad-wadolem-2027', dzieci: 'https://foxter-sport.pl/triathlon-lipiany-2027' } as Record<EventId, string | null>,
     variants: { sprint: null, olimpijka: null, sztafety: null, dzieci: null, '1000': null, '3000': null } as Record<string, string | null>,
+    // Czy zapisy w Foxterze są już otwarte. Dopóki nie (stan 15.12.2026: wszędzie
+    // „Zapisy wkrótce”), przyciski pokazują „Zapisy wkrótce”, ale dalej prowadzą
+    // na stronę zawodów w Foxterze. Po otwarciu zapisów ustaw true i wgraj stronę.
+    open: { triathlon: false, 'open-water': false, bieg: false, dzieci: false } as Record<EventId, boolean>,
   },
   resources: { triathlon: eventResources('triathlon'), 'open-water': eventResources('open-water'), bieg: eventResources('bieg'), dzieci: eventResources('dzieci') } as Record<EventId, EventResources>,
   // Program od organizatorów podaje 1000 m i 3000 m, a edycja 2026 miała
@@ -180,6 +184,7 @@ export const startIds = ['1000', '3000', 'bieg', 'biegi-dzieci', 'dzieci', 'olim
 // Starty wyróżnione w niedzielnym harmonogramie.
 export const highlightedStarts = ['dzieci', 'olimpijka', 'sprint']
 export function eventById(id: EventId) { return events2027.find(event => event.id === id)! }
+export function registrationOpen(id: EventId) { return edition.registration.open[id] }
 export function signupUrl(id: EventId, variant?: string) { return (variant ? edition.registration.variants[variant] : null) || edition.registration.events[id] }
 export function eventSchedule(id: EventId) { return edition.schedule.filter(row => row.event === id || (id === 'triathlon' && row.event === 'dzieci')) }
 export function startSlot(id: string) { return edition.schedule.find(row => row.id === id) }

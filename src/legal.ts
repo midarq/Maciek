@@ -12,8 +12,8 @@ export type LegalBlock = Localized | { list: Localized[] } | { pending: Localize
 export interface LegalSection { title: Localized; blocks: LegalBlock[] }
 export interface LegalDocument { slug: string; title: Localized; description: Localized; sections: LegalSection[]; numbered?: boolean }
 
-// Data obowiązywania (np. '2027-01-15') — wpisz przy publikacji.
-export const legalEffectiveDate: string | null = null
+// Data obowiązywania: dzień publikacji na triathlon-lipiany.pl.
+export const legalEffectiveDate: string | null = '2026-12-15'
 
 const terms: LegalDocument = {
   slug: 'regulamin-serwisu',
