@@ -1,4 +1,7 @@
 # Przekierowania i routing React — edycja 2027
+# Najpierw nowa strona (index.html); index.php zostaje tylko dla panelu WordPressa,
+# dopóki jego pliki leżą na serwerze.
+DirectoryIndex index.html index.php
 <IfModule mod_rewrite.c>
 RewriteEngine On
 # Jeden adres strony: https://triathlon-lipiany.pl (bez www). Dotyczy tylko tej domeny.
@@ -118,6 +121,9 @@ RewriteRule ^de/noclegi/?$ /de/dla-kibica/ [R=301,L,NE]
 RewriteRule ^de/utrudnienia\-w\-ruchu/?$ /de/dla-zawodnika/ [R=301,L,NE]
 RewriteRule ^de/dane\-konta/?$ /de/zapisy/ [R=301,L,NE]
 RewriteRule ^de/regulaminy\-puchar/?$ /de/regulaminy/ [R=301,L,NE]
+# /kontakt/ to podstrona aplikacji, a katalog kontakt/ zawiera tylko skrypt formularza
+# (wyslij.php). Bez tej reguły serwer zwróciłby dla /kontakt/ błąd 403.
+RewriteRule ^kontakt/?$ index.html [L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^ index.html [L]
