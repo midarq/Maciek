@@ -123,10 +123,12 @@ export function Header({ lang, slug }: { lang: Locale; slug: string }) {
 }
 
 // Przycisk „Zapisz się” przypięty na stałe w prawym dolnym rogu. Zastępuje
-// przycisk z nagłówka (decyzja z 16.12.2026). W kodzie stoi zaraz po nagłówku,
-// żeby z klawiatury był pod ręką przed treścią strony.
+// przycisk z nagłówka (decyzja z 16.12.2026). Nie ma go na samej stronie
+// zapisów. W kodzie stoi zaraz po nagłówku, żeby z klawiatury był pod ręką
+// przed treścią strony.
 export function FloatingSignup({ lang, slug }: { lang: Locale; slug: string }) {
-  return <Link className="button floating-signup" to={path(lang, 'zapisy')} aria-current={slug === 'zapisy' ? 'page' : undefined}>{labels[lang].signup}</Link>
+  if (slug === 'zapisy') return null
+  return <Link className="button floating-signup" to={path(lang, 'zapisy')}>{labels[lang].signup}</Link>
 }
 
 export function Footer({ lang }: { lang: Locale }) {
