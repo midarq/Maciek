@@ -1059,7 +1059,7 @@ h4, h5, h6 { font-size: var(--title-sm); }
 .news-card .text-link { min-height: 44px; color: var(--blue); }
 .news-card .button-row { align-items: center; gap: 12px 24px; }
 
-.foxter-notice { max-width: 1150px; margin: 40px auto 0; padding: 16px 20px; border-left: 3px solid var(--blue); background: rgba(17, 111, 182, .06); }
+.foxter-notice { max-width: 1150px; margin: 0 auto 28px; padding: 16px 20px; border-left: 3px solid var(--blue); background: rgba(17, 111, 182, .06); }
 .foxter-notice p { max-width: 96ch; font-size: 16px; line-height: 1.5; }
 .foxter-notice p + p { margin-top: 8px; }
 .foxter-notice a { color: var(--blue); }
@@ -1114,7 +1114,7 @@ h4, h5, h6 { font-size: var(--title-sm); }
 @media (max-width: 767px) {
   .news-section { padding-block: 32px; }
   .news-grid, .registration-extras { grid-template-columns: 1fr; gap: 16px; }
-  .registration-extras, .foxter-notice { margin-top: 28px; }
+  .registration-extras { margin-top: 28px; }
   .news-card { padding: 22px 20px 24px; }
   .first-triathlon-panel { margin-inline: calc(var(--gutter) * -1); padding: 28px var(--gutter) 37px; border-radius: 0; }
   .subpage .first-triathlon-panel h3 { font-size: 27px; }
@@ -1132,4 +1132,14 @@ h4, h5, h6 { font-size: var(--title-sm); }
 }
 @media print {
   .faq-item:not([open]) > p, .first-triathlon-panel__rules:not([open]) > :not(summary) { display: block; }
+}
+
+/* Pływający przycisk „Zapisz się” (prawy dolny róg, widoczny po przewinięciu). */
+.floating-signup { position: fixed; right: max(24px, env(safe-area-inset-right)); bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 90; min-height: 52px; padding-inline: 26px; box-shadow: 0 10px 28px #0b0d1247; visibility: hidden; opacity: 0; transform: translateY(16px); transition: opacity .2s, transform .2s, visibility .2s, background .2s; }
+.floating-signup[data-visible] { visibility: visible; opacity: 1; transform: none; }
+@media (max-width:767px) {
+  .floating-signup { right: max(16px, env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); min-height: 48px; padding-inline: 22px; }
+}
+@media print {
+  .floating-signup { display: none; }
 }
