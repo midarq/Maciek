@@ -29,7 +29,14 @@ npm run build
 npm run preview
 ```
 
-Wynik znajduje się w `dist/`.
+Wynik znajduje się w `dist/`. Po buildzie aplikacji `prerender.mjs` tworzy dla
+każdej podstrony (PL i DE) osobny plik `<adres>/index.html` z pełnymi metadanymi
+z `src/seo.ts`, a także `404.html` i `sitemap.xml`. Build zatrzymuje się, jeśli
+tytuł lub opis ma złą długość, powtarza się albo brakuje obrazka podglądu.
+
+Po wgraniu zmian w metadanych odśwież podgląd linku w Messengerze/Facebooku:
+https://developers.facebook.com/tools/debug/ (wklej adres → „Scrape Again”).
+Dane strukturalne można sprawdzić w https://search.google.com/test/rich-results.
 
 ## GitHub Pages
 
@@ -46,7 +53,8 @@ VITE_BASE_PATH=/Maciek/ VITE_SITE_URL=https://midarq.github.io/Maciek VITE_STATI
 VITE_BASE_PATH=/Maciek/ npm run preview
 ```
 
-`prepare-pages.mjs` tworzy pliki wejściowe dla podstron, mapę strony i stronę 404.
+`prepare-pages.mjs` oznacza pliki podstron jako `noindex`, podmienia w nich adres
+strony i dodaje pliki wejściowe dla starych adresów (Pages nie ma przekierowań serwera).
 GitHub Pages obsługuje pliki statyczne: formularz kontaktowy pozwala otworzyć
 przygotowaną wiadomość w programie pocztowym. Na hostingu z PHP dostępny jest
 endpoint `public/kontakt/wyslij.php`, wymagający działającego `mail()`.
@@ -93,9 +101,11 @@ endpoint `public/kontakt/wyslij.php`, wymagający działającego `mail()`.
 - `src/legacy-redirects.json` — stare adresy (WordPress, edycje 2024–2026) →
   aktualne podstrony, używane przez aplikację. Na serwerze przekierowania 301 są
   w `public/.htaccess` (Apache) i `public/_redirects` (Netlify).
-- `public/.htaccess` — na serwerze index.html z kodem 200 dostają tylko znane
-  podstrony (PL i DE); każdy inny adres dostaje stronę „Nie znaleziono” z kodem 404.
-  Nową podstronę dopisz więc także do tej listy (obok `public/sitemap.xml`).
+- `src/seo.ts` — tytuły i opisy dla Google, podglądy linków (Messenger,
+  Facebook: zdjęcia 1200×630 w `public/assets/img/og/`) i dane strukturalne
+  schema.org (zawody, organizator, ścieżka nawigacji). Nową podstronę dopisz
+  tutaj: z tej listy powstają pliki HTML podstron i mapa strony, a adres bez
+  wpisu dostaje na serwerze kod 404 (`public/.htaccess`, `ErrorDocument`).
 - `src/motion.tsx` — łagodny fade-in oraz interaktywne tło jezior.
 - `src/lakes.ts` — uproszczone obrysy regionalnych jezior.
 - `src/water.ts` — tłumione fale powierzchni i odkształcanie linii tła.

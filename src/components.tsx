@@ -7,6 +7,7 @@ import { edition, events2027, eventPath, menu2027, say } from './edition'
 import { kidsRuns } from './kids-runs'
 import { legalDocuments } from './legal'
 import { partnerOffer } from './partner-offer'
+import { seoFor, siteName } from './seo'
 import { absoluteUrl, localUrl } from './urls'
 
 const icons = {
@@ -168,21 +169,34 @@ export function PartnerGroups({ lang }: { lang: Locale }) {
 export function PageMeta({ title, description, lang, documentTitle }: { title: string; description?: string; lang: Locale; documentTitle?: string }) {
   const location = useLocation()
   useEffect(() => {
-    document.title = documentTitle || `${title} — Triathlon Lipiany`
+    // Ten sam opis podstrony co w plikach HTML z buildu (src/seo.ts); props zostają
+    // dla stron spoza listy, np. „Nie znaleziono strony”.
+    const seo = seoFor(location.pathname)
+    const pageTitle = seo?.title || documentTitle || `${title} — ${siteName}`
+    const summary = seo?.description || description || labels[lang].lead
+    const set = (selector: string, attribute: string, value: string) => document.querySelector(selector)?.setAttribute(attribute, value)
+    document.title = pageTitle
     document.documentElement.lang = lang
-    const summary = description || labels[lang].lead
-    document.querySelector('meta[name="description"]')?.setAttribute('content', summary)
-    document.querySelector('meta[property="og:title"]')?.setAttribute('content', document.title)
-    document.querySelector('meta[property="og:description"]')?.setAttribute('content', summary)
-    document.querySelector('meta[property="og:locale"]')?.setAttribute('content', lang === 'de' ? 'de_DE' : 'pl_PL')
+    set('meta[name="description"]', 'content', summary)
+    for (const key of ['og:title', 'twitter:title']) set(`meta[property="${key}"], meta[name="${key}"]`, 'content', pageTitle)
+    for (const key of ['og:description', 'twitter:description']) set(`meta[property="${key}"], meta[name="${key}"]`, 'content', summary)
+    set('meta[property="og:locale"]', 'content', lang === 'de' ? 'de_DE' : 'pl_PL')
+    set('meta[property="og:locale:alternate"]', 'content', lang === 'de' ? 'pl_PL' : 'de_DE')
     const clean = location.pathname.replace(/\/index\.html$/, '/')
-    const canonical = clean.endsWith('/') ? clean : `${clean}/`
-    const pl = canonical.replace(/^\/de\//, '/').replace(/^\/suche\/$/, '/szukaj/')
-    const de = `/de${pl.replace(/^\/szukaj\/$/, '/suche/')}`
-    document.querySelector('link[rel="canonical"]')?.setAttribute('href', absoluteUrl(canonical))
-    document.querySelector('link[hreflang="pl"]')?.setAttribute('href', absoluteUrl(pl))
-    document.querySelector('link[hreflang="de"]')?.setAttribute('href', absoluteUrl(de))
-    document.querySelector('meta[property="og:url"]')?.setAttribute('content', absoluteUrl(canonical))
+    const canonical = seo?.path || (clean.endsWith('/') ? clean : `${clean}/`)
+    const pl = seo?.alternates.pl || canonical.replace(/^\/de\//, '/')
+    const de = seo?.alternates.de || `/de${pl}`
+    set('link[rel="canonical"]', 'href', absoluteUrl(canonical))
+    set('link[hreflang="pl"]', 'href', absoluteUrl(pl))
+    set('link[hreflang="de"]', 'href', absoluteUrl(de))
+    set('link[hreflang="x-default"]', 'href', absoluteUrl(pl))
+    set('meta[property="og:url"]', 'content', absoluteUrl(canonical))
+    if (seo) {
+      for (const key of ['og:image', 'og:image:secure_url', 'twitter:image']) set(`meta[property="${key}"], meta[name="${key}"]`, 'content', absoluteUrl(seo.image.path))
+      for (const key of ['og:image:alt', 'twitter:image:alt']) set(`meta[property="${key}"], meta[name="${key}"]`, 'content', seo.image.alt[lang])
+      const data = document.getElementById('structured-data')
+      if (data) data.textContent = JSON.stringify(seo.jsonLd(absoluteUrl('').replace(/\/$/, '')))
+    }
   }, [title, description, lang, documentTitle, location.pathname])
   return null
 }
