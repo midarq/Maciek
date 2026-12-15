@@ -93,6 +93,9 @@ endpoint `public/kontakt/wyslij.php`, wymagający działającego `mail()`.
 - `src/legacy-redirects.json` — stare adresy (WordPress, edycje 2024–2026) →
   aktualne podstrony, używane przez aplikację. Na serwerze przekierowania 301 są
   w `public/.htaccess` (Apache) i `public/_redirects` (Netlify).
+- `public/.htaccess` — na serwerze index.html z kodem 200 dostają tylko znane
+  podstrony (PL i DE); każdy inny adres dostaje stronę „Nie znaleziono” z kodem 404.
+  Nową podstronę dopisz więc także do tej listy (obok `public/sitemap.xml`).
 - `src/motion.tsx` — łagodny fade-in oraz interaktywne tło jezior.
 - `src/lakes.ts` — uproszczone obrysy regionalnych jezior.
 - `src/water.ts` — tłumione fale powierzchni i odkształcanie linii tła.

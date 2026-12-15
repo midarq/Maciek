@@ -121,13 +121,24 @@ RewriteRule ^de/noclegi/?$ /de/dla-kibica/ [R=301,L,NE]
 RewriteRule ^de/utrudnienia\-w\-ruchu/?$ /de/dla-zawodnika/ [R=301,L,NE]
 RewriteRule ^de/dane\-konta/?$ /de/zapisy/ [R=301,L,NE]
 RewriteRule ^de/regulaminy\-puchar/?$ /de/regulaminy/ [R=301,L,NE]
-# /kontakt/ to podstrona aplikacji, a katalog kontakt/ zawiera tylko skrypt formularza
-# (wyslij.php). Bez tej reguły serwer zwróciłby dla /kontakt/ błąd 403.
-RewriteRule ^kontakt/?$ index.html [L]
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ index.html [L]
+RewriteRule ^biegi\-dzieci/?$ /zawody/biegi-dzieci/ [R=301,L,NE]
+RewriteRule ^de/biegi\-dzieci/?$ /de/zawody/biegi-dzieci/ [R=301,L,NE]
+# Podstrony aplikacji (PL i DE) dostają index.html z kodem 200. Lista odpowiada
+# public/sitemap.xml i stronom w src/App.tsx: nową podstronę trzeba dopisać także tutaj,
+# inaczej serwer zwróci dla niej kod 404.
+# /kontakt/ jest na liście, choć istnieje katalog kontakt/ (tylko skrypt wyslij.php);
+# bez tej reguły serwer zwróciłby dla /kontakt/ błąd 403.
+# Adresy regulaminy/<nazwa> to dawne podstrony regulaminów; aplikacja przenosi je do wykazu.
+RewriteRule ^(?:de/?)?$ index.html [L]
+RewriteRule ^(?:de/)?zawody/(?:triathlon-lipiany|open-water|bieg-nad-wadolem|biegi-dzieci)/?$ index.html [L]
+RewriteRule ^(?:de/)?program(?:/(?:triathlon-lipiany|open-water|bieg-nad-wadolem))?/?$ index.html [L]
+RewriteRule ^(?:de/)?(?:dla-zawodnika|dla-kibica|dla-partnerow|zapisy|kontakt|partnerzy|regulamin-serwisu|polityka-prywatnosci)/?$ index.html [L]
+RewriteRule ^(?:de/)?regulaminy(?:/(?:sprint|olimpijka|sztafeta-sprint|sztafeta-olimpijska|open-water|bieg|dzieci|biegi-dzieci|zgoda-biegi-dzieci))?/?$ index.html [L]
 </IfModule>
+
+# Pozostałe adresy, których nie ma na serwerze, dostają tę samą aplikację, ale z kodem 404:
+# odwiedzający widzi stronę „Nie znaleziono strony”, a wyszukiwarki prawdziwy błąd 404.
+ErrorDocument 404 /index.html
 
 # Pamięć podręczna przeglądarki. Strony HTML i regulaminy PDF są zawsze sprawdzane
 # na serwerze, więc nowa wersja jest widoczna od razu po wgraniu. Pliki JS i CSS
