@@ -81,8 +81,9 @@ const privacy: LegalDocument = {
       t('Pliki cookies i podobne technologie mogą być potrzebne do dostarczenia funkcji, o którą prosisz. Jeżeli serwis stosuje niezbędne technicznie mechanizmy, używamy ich tylko w takim zakresie.', 'Cookies und ähnliche Technologien können nötig sein, um eine von dir gewünschte Funktion bereitzustellen. Technisch notwendige Mechanismen setzen wir nur in diesem Umfang ein.'),
       // Stan kodu strony (grudzień 2026): brak cookies, localStorage, statystyk,
       // pikseli i osadzeń; czcionki, zdjęcia i filmy z własnego serwera.
+      // Hosting (Smarthost) sprawdzony 15.12.2026: brak nagłówków Set-Cookie dla stron
+      // i plików statycznych. Po wgraniu nowej strony sprawdzić ponownie (lista kontrolna).
       t('Strona nie zapisuje na Twoim urządzeniu plików cookies ani danych w podobnych mechanizmach przeglądarki. Nie korzystamy z narzędzi statystycznych, reklamowych ani osadzonych treści zewnętrznych. Czcionki, zdjęcia i filmy wczytujemy z serwera serwisu.', 'Die Website speichert keine Cookies und keine Daten in ähnlichen Browser-Speichern auf deinem Gerät. Wir verwenden keine Statistik- oder Werbewerkzeuge und keine eingebetteten externen Inhalte. Schriften, Bilder und Videos laden wir vom Server der Website.'),
-      { pending: t('potwierdzić u wykonawcy, czy hosting nie ustawia własnych plików cookies (nazwa, dostawca, cel i czas działania)', 'beim Dienstleister bestätigen, dass das Hosting keine eigenen Cookies setzt (Name, Anbieter, Zweck, Laufzeit)') },
       t('Jeżeli wdrożymy opcjonalne statystyki, marketing lub osadzone treści zapisujące lub odczytujące dane na Twoim urządzeniu, uruchomimy je po uzyskaniu odpowiedniej zgody. Gdy przechodzisz zwykłym linkiem do Foxtera lub innego zewnętrznego serwisu, stosuje on własne zasady prywatności i cookies.', 'Sollten wir optionale Statistiken, Marketing oder eingebettete Inhalte einführen, die Daten auf deinem Gerät speichern oder auslesen, aktivieren wir sie erst nach deiner Einwilligung. Folgst du einem Link zu Foxter oder einem anderen externen Dienst, gelten dort dessen eigene Datenschutz- und Cookie-Regeln.'),
     ] },
   ],
