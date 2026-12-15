@@ -27,3 +27,5 @@ archiwum/
 !/README.md
 # Instrukcje i raporty w PDF w katalogu głównym (pliki publiczne są w public/).
 /*.pdf
+# Raporty z aktualnym stanem problemów (PDF i źródła tekstowe).
+/raporty/
