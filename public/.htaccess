@@ -153,6 +153,11 @@ Header set Cache-Control "public, max-age=31536000, immutable"
 </FilesMatch>
 </IfModule>
 
+# Właściwy typ pliku manifestu (nazwa i ikona strony po dodaniu jej do ekranu telefonu).
+<IfModule mod_mime.c>
+AddType application/manifest+json .webmanifest
+</IfModule>
+
 # Poniższe bloki pochodzą ze starego .htaccess na serwerze Smarthost (stan 15.12.2026).
 # Znaczniki BEGIN/END zostają bez zmian, bo Wordfence i cPanel edytują swoje bloki po nich.
 
