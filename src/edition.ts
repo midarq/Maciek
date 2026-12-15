@@ -86,10 +86,10 @@ export const edition = {
     // Formularz sobotnich biegów dzieci: kidsRuns.signupUrl w kids-runs.ts.
     events: { triathlon: 'https://foxter-sport.pl/triathlon-lipiany-2027', 'open-water': 'https://foxter-sport.pl/wado-open-water-2027', bieg: 'https://foxter-sport.pl/bieg-nad-wadolem-2027', dzieci: 'https://foxter-sport.pl/triathlon-lipiany-2027' } as Record<EventId, string | null>,
     variants: { sprint: null, olimpijka: null, sztafety: null, dzieci: null, '1000': null, '3000': null } as Record<string, string | null>,
-    // Czy zapisy w Foxterze są już otwarte. Dopóki nie (stan 15.12.2026: wszędzie
-    // „Zapisy wkrótce”), przyciski pokazują „Zapisy wkrótce”, ale dalej prowadzą
-    // na stronę zawodów w Foxterze. Po otwarciu zapisów ustaw true i wgraj stronę.
-    open: { triathlon: false, 'open-water': false, bieg: false, dzieci: false } as Record<EventId, boolean>,
+    // Czy zapisy w Foxterze są otwarte (od 16.12.2026, 00:00, na wszystkich trzech
+    // stronach). Przy false przyciski pokazują „Zapisy wkrótce”, ale dalej prowadzą
+    // na stronę zawodów w Foxterze.
+    open: { triathlon: true, 'open-water': true, bieg: true, dzieci: true } as Record<EventId, boolean>,
   },
   resources: { triathlon: eventResources('triathlon'), 'open-water': eventResources('open-water'), bieg: eventResources('bieg'), dzieci: eventResources('dzieci') } as Record<EventId, EventResources>,
   // Program od organizatorów podaje 1000 m i 3000 m, a edycja 2026 miała
