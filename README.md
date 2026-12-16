@@ -99,8 +99,8 @@ endpoint `public/kontakt/wyslij.php`, wymagający działającego `mail()`.
 - `src/data.ts` — dane kontaktowe, partnerzy i tłumaczenia interfejsu.
 - `src/urls.ts` — adresy plików i obsługa ścieżki hostingu.
 - `src/legacy-redirects.json` — stare adresy (WordPress, edycje 2024–2026) →
-  aktualne podstrony, używane przez aplikację. Na serwerze przekierowania 301 są
-  w `public/.htaccess` (Apache) i `public/_redirects` (Netlify).
+  aktualne podstrony, używane przez aplikację (podgląd GitHub Pages) i przez kontrolę
+  po wgraniu. Na serwerze przekierowania 301 są w `public/.htaccess`.
 - `src/seo.ts` — tytuły i opisy dla Google, podglądy linków (Messenger,
   Facebook: zdjęcia 1200×630 w `public/assets/img/og/`) i dane strukturalne
   schema.org (zawody, organizator, ścieżka nawigacji). Nową podstronę dopisz
