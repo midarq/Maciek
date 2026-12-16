@@ -119,6 +119,12 @@ endpoint `public/kontakt/wyslij.php`, wymagający działającego `mail()`.
 Serwer każe przeglądarkom trzymać zdjęcia, logo i fonty rok (`public/.htaccess`).
 Nowe zdjęcie zapisuj więc pod nową nazwą pliku zamiast podmieniać stare pod tą samą.
 
+Pliki starego WordPressa (`/wp-content/`) zostają na serwerze, ale dostają nagłówek
+`X-Robots-Tag: noindex` (`public/wp-content/.htaccess`), więc wyszukiwarki usuwają
+je z wyników. Nie blokuj ich w `robots.txt`, bo wtedy wyszukiwarka nie zobaczy tego
+nagłówka. Plik `public/<32 znaki hex>.txt` to klucz IndexNow: przez niego Bing
+i inne wyszukiwarki przyjmują zgłoszenia nowych i zmienionych adresów.
+
 Brakujące informacje edycji 2027 mają wartość `null` lub pustą listę.
 Przed uruchomieniem zapisów należy uzupełnić prawdziwe linki w `src/edition.ts`.
 Potwierdzenia tras, lokalizacji, sprzętu i świadczeń są oddzielne w

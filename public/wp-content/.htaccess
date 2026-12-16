@@ -1,0 +1,6 @@
+# Pliki starego WordPressa (zdjęcia i PDF-y w /wp-content/uploads/) zostają na serwerze,
+# ale wyszukiwarki mają je usunąć z wyników i nie pokazywać ich ponownie.
+# Plik pochodzi z nowej strony (public/wp-content/.htaccess) i jest wgrywany razem z nią.
+<IfModule mod_headers.c>
+Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
