@@ -9,6 +9,7 @@ import { contact, labels } from './data'
 import type { Locale, Localized } from './data'
 import { places } from './details'
 import { edition } from './edition'
+import { srcSet } from './images'
 import { kidsRuns } from './kids-runs'
 
 const t = (pl: string, de: string): Localized => ({ pl, de })
@@ -223,6 +224,15 @@ function structuredData(page: PageSeo, lang: Locale, site: string) {
 
 const escapeHtml = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
+// Zdjęcie w nagłówku strony głównej to największy element pierwszego ekranu.
+// Bez tego przeglądarka zaczyna je pobierać dopiero po wczytaniu i uruchomieniu
+// skryptu strony. srcset i sizes muszą być takie same jak w Home2027
+// (edition-pages.tsx), inaczej przeglądarka pobierze zdjęcie drugi raz.
+const heroPreload = (seo: SeoEntry) => seo.path !== pathFor(seo.lang, '') ? [] : [
+  [edition.heroMobileImage, '(max-width: 767px)'],
+  [edition.heroImage, '(min-width: 768px)'],
+].map(([image, media]) => `<link rel="preload" as="image" imagesrcset="${srcSet(image)}" imagesizes="100vw" media="${media}" fetchpriority="high" />`)
+
 /** Znaczniki <head> jednej podstrony (między <!-- seo:start --> a <!-- seo:end --> w index.html). */
 export function headHtml(seo: SeoEntry, site: string) {
   const url = (path: string) => `${site}${path}`
@@ -233,6 +243,7 @@ export function headHtml(seo: SeoEntry, site: string) {
     `<title>${escapeHtml(seo.title)}</title>`,
     meta('name', 'description', seo.description),
     meta('name', 'robots', 'index, follow, max-image-preview:large'),
+    ...heroPreload(seo),
     `<link rel="canonical" href="${url(seo.path)}" />`,
     `<link rel="alternate" hreflang="pl" href="${url(seo.alternates.pl)}" />`,
     `<link rel="alternate" hreflang="de" href="${url(seo.alternates.de)}" />`,

@@ -17,7 +17,7 @@ if (!marker.test(template)) throw new Error('dist/index.html: brak znaczników <
 // src/seo.ts korzysta z danych w TypeScripcie, więc najpierw budujemy go jako moduł dla Node.
 const outDir = await mkdtemp(join(tmpdir(), 'triathlon-seo-'))
 try {
-  await build({ configFile: false, logLevel: 'warn', publicDir: false, build: { ssr: 'src/seo.ts', outDir, emptyOutDir: true, target: 'node20' } })
+  await build({ configFile: false, base: process.env.VITE_BASE_PATH || '/', logLevel: 'warn', publicDir: false, build: { ssr: 'src/seo.ts', outDir, emptyOutDir: true, target: 'node20' } })
   const seo = await import(pathToFileURL(join(outDir, 'seo.js')).href)
   const site = seo.productionUrl
   const problems = []

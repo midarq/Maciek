@@ -107,9 +107,17 @@ endpoint `public/kontakt/wyslij.php`, wymagający działającego `mail()`.
   tutaj: z tej listy powstają pliki HTML podstron i mapa strony, a adres bez
   wpisu dostaje na serwerze kod 404 (`public/.htaccess`, `ErrorDocument`).
 - `src/motion.tsx` — łagodny fade-in oraz interaktywne tło jezior.
-- `src/lakes.ts` — uproszczone obrysy regionalnych jezior.
+- `src/lakes.ts` — uproszczone obrysy regionalnych jezior; kontury liczy osobny
+  wątek przeglądarki (`src/lakes-worker.ts`), żeby nie blokować strony.
 - `src/water.ts` — tłumione fale powierzchni i odkształcanie linii tła.
 - `public/assets/` — zdjęcia, logotypy, fonty i dokumenty.
+- `optimize-images.py` — mniejsze kopie WebP zdjęć i logo (`public/assets/img/opt/`,
+  lista w `src/image-variants.json`, atrybut `srcset` przez `src/images.ts`).
+  Oryginały zostają bez zmian. Po dodaniu lub podmianie zdjęcia z listy w skrypcie
+  uruchom `python optimize-images.py` (wymaga Pillow) i zrób build.
+
+Serwer każe przeglądarkom trzymać zdjęcia, logo i fonty rok (`public/.htaccess`).
+Nowe zdjęcie zapisuj więc pod nową nazwą pliku zamiast podmieniać stare pod tą samą.
 
 Brakujące informacje edycji 2027 mają wartość `null` lub pustą listę.
 Przed uruchomieniem zapisów należy uzupełnić prawdziwe linki w `src/edition.ts`.

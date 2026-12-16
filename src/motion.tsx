@@ -1,6 +1,20 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { WaterSurface } from './water'
-import { lakeContours, type ShorePoint } from './lakes'
+import type { ShorePoint } from './lakes'
+
+type LakeContours = ShorePoint[][][]
+let lakeContours: Promise<LakeContours> | undefined
+
+// Kontury liczy osobny wątek (lakes-worker.ts), a wynik zostaje na czas wizyty.
+// Gdyby wątek nie zadziałał, liczymy je na stronie, tak jak wcześniej.
+function loadLakeContours() {
+  lakeContours ??= new Promise<LakeContours>((resolve, reject) => {
+    const worker = new Worker(new URL('./lakes-worker.ts', import.meta.url), { type: 'module' })
+    worker.onmessage = event => { resolve(event.data); worker.terminate() }
+    worker.onerror = event => { event.preventDefault(); worker.terminate(); reject(event) }
+  }).catch(() => import('./lakes').then(module => module.lakeContours))
+  return lakeContours
+}
 
 function useReducedMotion() {
   const [reduced, setReduced] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -36,24 +50,26 @@ function usePageReveal(pageKey: string, reduced: boolean) {
         if (entry.isIntersecting) { reveal(entry.target); observer.unobserve(entry.target) }
       })
     }, { threshold: .08, rootMargin: '0px 0px -20px 0px' })
-    function register(element: Element) {
-      if (seen.has(element)) return
-      seen.add(element)
-      const box = element.getBoundingClientRect()
-      if (box.bottom > 0 && box.top < innerHeight - 20) reveal(element)
-      else observer.observe(element)
-    }
     function scan(root: Element) {
-      if (root.matches(revealSelector)) register(root)
-      root.querySelectorAll(revealSelector).forEach(register)
+      const fresh = [root, ...Array.from(root.querySelectorAll(revealSelector))].filter(element => element.matches(revealSelector) && !seen.has(element))
+      fresh.forEach(element => seen.add(element))
+      // All position reads first (one layout pass), then the animations.
+      const bottom = innerHeight - 20
+      const visible = fresh.map(element => { const box = element.getBoundingClientRect(); return box.bottom > 0 && box.top < bottom })
+      fresh.forEach((element, index) => { if (visible[index]) reveal(element); else observer.observe(element) })
     }
-    scan(main)
     // Historical content can arrive after the route has rendered.
     const mutations = new MutationObserver(records => records.forEach(record => {
       record.addedNodes.forEach(node => { if (node instanceof Element) scan(node) })
     }))
-    mutations.observe(main, { childList: true, subtree: true })
+    // Runs just before the new page is first painted, when the browser lays it out
+    // anyway, instead of forcing that layout in the middle of rendering.
+    const start = requestAnimationFrame(() => {
+      scan(main)
+      mutations.observe(main, { childList: true, subtree: true })
+    })
     return () => {
+      cancelAnimationFrame(start)
       observer.disconnect()
       mutations.disconnect()
       animations.forEach(animation => animation.cancel())
@@ -73,7 +89,9 @@ function LakeBackground({ reduced }: { reduced: boolean }) {
     const washContext = wash.getContext('2d')
     let width = 0, height = 0, frame = 0, lastPaint = 0, accumulator = 0
     let water = new WaterSurface(1, 1)
+    let lakes: LakeContours = []
     let contours: { points: ShorePoint[]; color: string }[] = []
+    let contoursShown = 1, fadeStart = 0, fadeFrame = 0, stopped = false
     let tap: { x: number; y: number; scroll: number } | null = null
 
     function resize() {
@@ -101,13 +119,18 @@ function LakeBackground({ reduced }: { reduced: boolean }) {
           washContext.fillRect(0, 0, width, height)
         }
       }
+      layoutContours()
+      paint()
+    }
+
+    function layoutContours() {
       contours = []
       const layout = [
         { x: .13, y: .57, size: Math.min(690, Math.max(370, width * .48)), rotation: -.24, color: '17,111,182' },
         { x: .88, y: .23, size: Math.min(570, Math.max(320, width * .4)) * 1.12, rotation: .46, color: '103,156,54' },
         { x: .73, y: .96, size: Math.min(540, Math.max(270, width * .36)) * 1.12, rotation: -.12, color: '17,111,182' },
       ]
-      lakeContours.forEach((rings, index) => {
+      lakes.forEach((rings, index) => {
         const { x, y, size, rotation, color } = layout[index]
         const cosine = Math.cos(rotation), sine = Math.sin(rotation)
         for (const [ring, outline] of rings.entries()) {
@@ -121,7 +144,13 @@ function LakeBackground({ reduced }: { reduced: boolean }) {
           })
         }
       })
+    }
+
+    function fadeIn(now: number) {
+      if (!fadeStart) fadeStart = now
+      contoursShown = Math.min(1, (now - fadeStart) / 700)
       paint()
+      fadeFrame = contoursShown < 1 ? requestAnimationFrame(fadeIn) : 0
     }
 
     function paint() {
@@ -132,6 +161,7 @@ function LakeBackground({ reduced }: { reduced: boolean }) {
       else { ctx.fillStyle = '#f5f8f7'; ctx.fillRect(0, 0, width, height) }
       ctx.lineWidth = 1
       ctx.lineJoin = 'round'
+      ctx.globalAlpha = contoursShown
       for (const { points, color } of contours) {
         ctx.beginPath()
         points.forEach(([x, y], index) => {
@@ -143,6 +173,7 @@ function LakeBackground({ reduced }: { reduced: boolean }) {
         ctx.strokeStyle = color
         ctx.stroke()
       }
+      ctx.globalAlpha = 1
     }
 
     function tick(now: number) {
@@ -192,6 +223,14 @@ function LakeBackground({ reduced }: { reduced: boolean }) {
     }
 
     resize()
+    // Do czasu policzenia konturów widać samo tło; potem kontury łagodnie się pojawiają.
+    loadLakeContours().then(result => {
+      if (stopped) return
+      lakes = result
+      layoutContours()
+      if (reduced || document.hidden) paint()
+      else { contoursShown = 0; fadeFrame = requestAnimationFrame(fadeIn) }
+    }, () => {})
     window.addEventListener('resize', resize)
     if (!reduced) {
       window.addEventListener('pointerdown', down, { passive: true })
@@ -202,7 +241,9 @@ function LakeBackground({ reduced }: { reduced: boolean }) {
       document.addEventListener('visibilitychange', visibility)
     }
     return () => {
+      stopped = true
       cancelAnimationFrame(frame)
+      cancelAnimationFrame(fadeFrame)
       window.removeEventListener('resize', resize)
       window.removeEventListener('pointerdown', down)
       window.removeEventListener('pointermove', move)

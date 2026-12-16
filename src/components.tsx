@@ -8,6 +8,7 @@ import { kidsRuns } from './kids-runs'
 import { legalDocuments } from './legal'
 import { partnerOffer } from './partner-offer'
 import { seoFor, siteName } from './seo'
+import { srcSet } from './images'
 import { absoluteUrl, localUrl } from './urls'
 
 const icons = {
@@ -32,8 +33,8 @@ function FacebookLink({ lang, className = '' }: { lang: Locale; className?: stri
 }
 
 export function Brand({ lang }: { lang: Locale }) {
-  return <Link className="brand" to={path(lang)} aria-label="Triathlon Lipiany">
-    <span className="brand__mark" aria-hidden="true"><img src={localUrl('/assets/img/logo.webp')} alt="" width="320" height="132" /></span>
+  return <Link className="brand" to={path(lang)} aria-label={lang === 'pl' ? 'Triathlon Lipiany — strona główna' : 'Triathlon Lipiany — Startseite'}>
+    <span className="brand__mark" aria-hidden="true"><img src={localUrl('/assets/img/logo.webp')} srcSet={srcSet('/assets/img/logo.webp')} alt="" width="320" height="132" /></span>
     <span className="brand__name" aria-hidden="true">Triathlon <span>Lipiany</span></span>
   </Link>
 }
@@ -158,7 +159,7 @@ export function PartnerGroups({ lang }: { lang: Locale }) {
       <ul className="partner-grid" aria-label={group.title[lang]}>
         {partners.filter(partner => partner.group === group.key).map(partner => <li className="partner-card" key={partner.name}>
           <a className="partner-link" href={partner.website} target="_blank" rel="noopener noreferrer" aria-label={`${partner.name} — ${lang === 'pl' ? 'strona internetowa (nowa karta)' : 'Website (neuer Tab)'}`}>
-            <span className="partner-mark"><img src={localUrl(partner.image)} alt={partner.name} loading="lazy" decoding="async" /></span>
+            <span className="partner-mark"><img src={localUrl(partner.image)} srcSet={srcSet(partner.image)} alt={partner.name} loading="lazy" decoding="async" /></span>
           </a>
         </li>)}
       </ul>
@@ -202,7 +203,7 @@ export function PageMeta({ title, description, lang, documentTitle }: { title: s
 }
 
 export function PageIntro({ lang, title, lead, children, centered = false, image, imageSmall, imageAlt = '', credit, crumb, eyebrow, tone, meta }: { lang: Locale; title: string; lead?: string; children?: ReactNode; centered?: boolean; image?: string; imageSmall?: string; imageAlt?: string; credit?: string; crumb?: string; eyebrow?: string; tone?: string; meta?: string }) {
-  return <section className={`page-intro${centered ? ' page-intro--centered' : ''}${image ? ' page-intro--photo' : ''}${tone ? ` page-intro--${tone}` : ''}`}><div className="shell page-intro__inner"><div className="page-intro__copy"><nav className="breadcrumb" aria-label={lang === 'pl' ? 'Nawigacja okruszkowa' : 'Brotkrümelnavigation'}><Link to={path(lang)}>{labels[lang].home}</Link><span>/</span><span>{crumb || title}</span></nav><p className="eyebrow">{eyebrow || edition.weekend[lang]}</p><h1>{title}</h1>{meta && <p className="page-intro__meta">{meta}</p>}</div>{image && <figure className="page-intro__photo"><img src={localUrl(image)} srcSet={imageSmall ? `${localUrl(imageSmall)} 800w, ${localUrl(image)} 1400w` : undefined} sizes={imageSmall ? '(max-width: 767px) 100vw, 680px' : undefined} alt={imageAlt} width="1400" height="934" fetchPriority="high" />{credit && <figcaption className="page-intro__credit">{credit}</figcaption>}<span className="discipline-stripe" aria-hidden="true"><span /><span /><span /></span></figure>}</div>{(lead || children) && <div className="shell page-intro__after">{lead && <p className="page-intro__lead">{lead}</p>}{children && <div className="page-intro__actions">{children}</div>}</div>}</section>
+  return <section className={`page-intro${centered ? ' page-intro--centered' : ''}${image ? ' page-intro--photo' : ''}${tone ? ` page-intro--${tone}` : ''}`}><div className="shell page-intro__inner"><div className="page-intro__copy"><nav className="breadcrumb" aria-label={lang === 'pl' ? 'Nawigacja okruszkowa' : 'Brotkrümelnavigation'}><Link to={path(lang)}>{labels[lang].home}</Link><span>/</span><span>{crumb || title}</span></nav><p className="eyebrow">{eyebrow || edition.weekend[lang]}</p><h1>{title}</h1>{meta && <p className="page-intro__meta">{meta}</p>}</div>{image && <figure className="page-intro__photo"><img src={localUrl(image)} srcSet={srcSet(image) ?? (imageSmall ? `${localUrl(imageSmall)} 800w, ${localUrl(image)} 1400w` : undefined)} sizes={srcSet(image) || imageSmall ? '(max-width: 767px) 90vw, 560px' : undefined} alt={imageAlt} width="1400" height="934" fetchPriority="high" />{credit && <figcaption className="page-intro__credit">{credit}</figcaption>}<span className="discipline-stripe" aria-hidden="true"><span /><span /><span /></span></figure>}</div>{(lead || children) && <div className="shell page-intro__after">{lead && <p className="page-intro__lead">{lead}</p>}{children && <div className="page-intro__actions">{children}</div>}</div>}</section>
 }
 
 export function Loading({ lang }: { lang: Locale }) { return <div className="loading shell" role="status"><span className="loading__dot" />{labels[lang].loading}</div> }
