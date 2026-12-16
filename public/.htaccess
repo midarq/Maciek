@@ -1,7 +1,5 @@
 # Przekierowania i routing React — edycja 2027
-# Najpierw nowa strona (index.html); index.php zostaje tylko dla panelu WordPressa,
-# dopóki jego pliki leżą na serwerze.
-DirectoryIndex index.html index.php
+DirectoryIndex index.html
 <IfModule mod_rewrite.c>
 RewriteEngine On
 # Jeden adres strony: https://triathlon-lipiany.pl (bez www). Dotyczy tylko tej domeny.
@@ -115,12 +113,18 @@ RewriteRule ^strona\-glowna_new_2024/?$ / [R=301,L,NE]
 RewriteRule ^de/strona\-glowna_new_2024/?$ /de/ [R=301,L,NE]
 RewriteRule ^open\-water\-opis/?$ /zawody/open-water/ [R=301,L,NE]
 RewriteRule ^de/open\-water\-opis/?$ /de/zawody/open-water/ [R=301,L,NE]
+
+# PDF-y starego WordPressa (pliki usunięte z serwera 16.12.2026, kopia u właściciela).
+# Linki do nich wiszą jeszcze w wyszukiwarkach, więc prowadzą na odpowiednią stronę.
+RewriteRule ^wp\-content/uploads/.*harmonogram[^/]*\.pdf$ /program/ [NC,R=301,L,NE]
+RewriteRule ^wp\-content/uploads/.*regulamin[^/]*\.pdf$ /regulaminy/ [NC,R=301,L,NE]
+RewriteRule ^wp\-content/uploads/.*open\-water[^/]*\.pdf$ /zawody/open-water/ [NC,R=301,L,NE]
+RewriteRule ^wp\-content/uploads/.*\.pdf$ / [NC,R=301,L,NE]
 # Każda podstrona (PL i DE) ma własny plik <adres>/index.html z metadanymi (build:
 # prerender.mjs, lista w src/seo.ts), więc serwer podaje go bez przepisywania adresów.
 # Katalog bez strony (np. /zawody/ albo /assets/) dostaje 404 zamiast błędu 403.
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteCond %{REQUEST_FILENAME}/index.html !-f
-RewriteCond %{REQUEST_FILENAME}/index.php !-f
 RewriteRule ^ - [R=404,L]
 </IfModule>
 
@@ -153,29 +157,7 @@ AddType application/manifest+json .webmanifest
 </IfModule>
 
 # Poniższe bloki pochodzą ze starego .htaccess na serwerze Smarthost (stan 15.12.2026).
-# Znaczniki BEGIN/END zostają bez zmian, bo Wordfence i cPanel edytują swoje bloki po nich.
-
-# Zapora Wordfence chroni panel WordPressa, dopóki jego pliki są na serwerze.
-# Blok usunąć razem z plikami WordPressa: bez pliku wordfence-waf.php PHP zgłosi błąd,
-# a formularz kontaktowy przestanie działać.
-# Wordfence WAF
-<IfModule LiteSpeed>
-php_value auto_prepend_file '/home/foxmind/public_html/triathlon/wordfence-waf.php'
-</IfModule>
-<IfModule lsapi_module>
-php_value auto_prepend_file '/home/foxmind/public_html/triathlon/wordfence-waf.php'
-</IfModule>
-<Files ".user.ini">
-<IfModule mod_authz_core.c>
-	Require all denied
-</IfModule>
-<IfModule !mod_authz_core.c>
-	Order deny,allow
-	Deny from all
-</IfModule>
-</Files>
-
-# END Wordfence WAF
+# Znaczniki BEGIN/END zostają bez zmian, bo cPanel edytuje swój blok po nich.
 
 <Files 403.shtml>
 order allow,deny
@@ -185,7 +167,7 @@ allow from all
 deny from 193.19.109.0/24
 
 # Wersja PHP dla katalogu strony (ustawiana w cPanelu, MultiPHP). Wymagana przez
-# formularz kontaktowy (kontakt/wyslij.php) i panel WordPressa.
+# formularz kontaktowy (kontakt/wyslij.php).
 # php -- BEGIN cPanel-generated handler, do not edit
 # Set the “ea-php82” package as the default “PHP” programming language.
 <IfModule mime_module>

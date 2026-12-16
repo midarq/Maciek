@@ -119,11 +119,11 @@ endpoint `public/kontakt/wyslij.php`, wymagający działającego `mail()`.
 Serwer każe przeglądarkom trzymać zdjęcia, logo i fonty rok (`public/.htaccess`).
 Nowe zdjęcie zapisuj więc pod nową nazwą pliku zamiast podmieniać stare pod tą samą.
 
-Pliki starego WordPressa (`/wp-content/`) zostają na serwerze, ale dostają nagłówek
-`X-Robots-Tag: noindex` (`public/wp-content/.htaccess`), więc wyszukiwarki usuwają
-je z wyników. Nie blokuj ich w `robots.txt`, bo wtedy wyszukiwarka nie zobaczy tego
-nagłówka. Plik `public/<32 znaki hex>.txt` to klucz IndexNow: przez niego Bing
-i inne wyszukiwarki przyjmują zgłoszenia nowych i zmienionych adresów.
+Stary WordPress został usunięty z serwera 16.12.2026 (kopia plików i bazy jest
+u właściciela; sama baza danych zostaje na koncie hostingu). Jego adresy stron i PDF-y
+przekierowują na nowe podstrony (`public/.htaccess`, `src/legacy-redirects.json`).
+Plik `public/<32 znaki hex>.txt` to klucz IndexNow: przez niego Bing i inne
+wyszukiwarki przyjmują zgłoszenia nowych i zmienionych adresów.
 
 Brakujące informacje edycji 2027 mają wartość `null` lub pustą listę.
 Przed uruchomieniem zapisów należy uzupełnić prawdziwe linki w `src/edition.ts`.
