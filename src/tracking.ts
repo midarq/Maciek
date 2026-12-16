@@ -157,9 +157,10 @@ export function installSignupTracking() {
     if (!/(^|\.)foxter-sport\.pl$/.test(url.hostname) || url.pathname.startsWith('/polityka')) return
     const zawody = link.dataset.zawody || foxterEvents[url.pathname.split('/')[1]] || 'inne'
     const dystans = link.dataset.dystans || ''
-    if (loaded.ga && window.gtag) window.gtag('event', 'zapisz_sie', { zawody, dystans, strona: window.location.pathname, link_url: url.href, transport_type: 'beacon' })
+    // GA4 zbiera zdarzenia przez ok. 5 s i wysyła zaległe przy opuszczaniu strony (fetch keepalive
+    // na „pagehide”), więc wystarczy chwila na przetworzenie zdarzenia przed przejściem do Foxtera.
+    if (loaded.ga && window.gtag) window.gtag('event', 'zapisz_sie', { zawody, dystans, strona: window.location.pathname, link_url: url.href })
     if (loaded.meta && window.fbq) window.fbq('track', 'Lead', { content_name: zawody, content_category: dystans || zawody })
-    // Przejście w tej samej karcie: chwila na wysłanie zdarzeń, zanim przeglądarka opuści stronę.
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || (link.target && link.target !== '_self')) return
     event.preventDefault()
     window.setTimeout(() => { window.location.href = link.href }, 300)
