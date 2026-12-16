@@ -1,7 +1,6 @@
 User-agent: *
 Allow: /
-# Panel starego WordPressa i skrypt formularza kontaktowego nie są stronami do wyszukiwarki.
-Disallow: /wp-admin/
+# Skrypt formularza kontaktowego nie jest stroną do wyszukiwarki.
 Disallow: /kontakt/wyslij.php
 
 Sitemap: https://triathlon-lipiany.pl/sitemap.xml
