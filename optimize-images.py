@@ -32,7 +32,7 @@ PHOTOS = [
     '/assets/img/weekend-program.jpg',
     '/assets/img/weekend-spectators.jpg',
 ]
-PHOTO_WIDTHS = [480, 800, 1200]
+PHOTO_WIDTHS = [480, 800, 1200, 1600]
 
 # Logo: warianty mieszczące się w polu, w którym logo jest wyświetlane, dla
 # gęstości ekranu 1x, 2x i 3x (deskryptor „x”). Logo partnerów ma pole najwyżej
