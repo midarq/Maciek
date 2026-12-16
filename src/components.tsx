@@ -6,6 +6,7 @@ import type { Locale } from './data'
 import { edition, events2027, eventPath, menu2027, say } from './edition'
 import { kidsRuns } from './kids-runs'
 import { legalDocuments } from './legal'
+import { CookieSettingsButton } from './cookie-consent'
 import { partnerOffer } from './partner-offer'
 import { seoFor, siteName } from './seo'
 import { srcSet } from './images'
@@ -138,7 +139,7 @@ export function Footer({ lang }: { lang: Locale }) {
       </nav>
       <nav className="footer__group footer__information" aria-label={t.information}>
         <h2>{t.information}</h2>
-        <div className="footer__links footer__links--columns">{[{ slug: 'program', name: say(lang, 'Program weekendu', 'Wochenendprogramm') }, { slug: 'dla-zawodnika', name: say(lang, 'Dla zawodnika', 'Für Teilnehmer') }, { slug: 'dla-kibica', name: say(lang, 'Dla kibica', 'Für Zuschauer') }, { slug: 'dla-partnerow', name: partnerOffer.menu[lang] }, { slug: 'regulaminy', name: t.rules }, { slug: 'partnerzy', name: t.partners }, { slug: 'kontakt', name: t.contact }, ...legalDocuments.map(document => ({ slug: document.slug, name: document.title[lang] }))].map(item => <Link key={item.slug} to={path(lang, item.slug)}>{item.name}</Link>)}</div>
+        <div className="footer__links footer__links--columns">{[{ slug: 'program', name: say(lang, 'Program weekendu', 'Wochenendprogramm') }, { slug: 'dla-zawodnika', name: say(lang, 'Dla zawodnika', 'Für Teilnehmer') }, { slug: 'dla-kibica', name: say(lang, 'Dla kibica', 'Für Zuschauer') }, { slug: 'dla-partnerow', name: partnerOffer.menu[lang] }, { slug: 'regulaminy', name: t.rules }, { slug: 'partnerzy', name: t.partners }, { slug: 'kontakt', name: t.contact }, ...legalDocuments.map(document => ({ slug: document.slug, name: document.title[lang] }))].map(item => <Link key={item.slug} to={path(lang, item.slug)}>{item.name}</Link>)}<CookieSettingsButton lang={lang} /></div>
       </nav>
       <div className="footer__group footer__contact-group">
         <h2>{t.contact}</h2>

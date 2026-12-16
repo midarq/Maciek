@@ -127,6 +127,17 @@ wyszukiwarki przyjmują zgłoszenia nowych i zmienionych adresów. Plik
 `public/google<kod>.html` potwierdza własność strony w Google Search Console:
 Google co jakiś czas go sprawdza, więc nie wolno go usuwać.
 
+Statystyki (Google Analytics 4) i piksel Meta: identyfikatory wpisuje się
+w `src/tracking.ts` (`ga4`, `metaPixel` oraz `since`, czyli dzień uruchomienia).
+Bez nich strona nie pokazuje banera zgód i nie używa cookies. Z nimi działają:
+baner zgód po polsku i niemiecku (`src/cookie-consent.tsx`, przycisk „Ustawienia
+cookies” w stopce), skrypty ładowane dopiero po zgodzie i tylko na
+triathlon-lipiany.pl, opis cookies w polityce prywatności (punkt 6, obowiązuje
+od `since`). Kliknięcie linku do Foxtera wysyła do GA4 zdarzenie `zapisz_sie`
+(parametry `zawody`, `dystans`, `strona`), a do Meta zdarzenie `Lead`; wejście na
+stronę zawodów wysyła do Meta `ViewContent`. Test na własnym komputerze: w konsoli
+przeglądarki `localStorage.setItem('tl-test-zgody', '1')`.
+
 Brakujące informacje edycji 2027 mają wartość `null` lub pustą listę.
 Przed uruchomieniem zapisów należy uzupełnić prawdziwe linki w `src/edition.ts`.
 Potwierdzenia tras, lokalizacji, sprzętu i świadczeń są oddzielne w

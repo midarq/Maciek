@@ -13,6 +13,8 @@ import { kidsRuns } from './kids-runs'
 import { LegalPage } from './legal-page'
 import { legalDocuments } from './legal'
 import { SiteMotion } from './motion'
+import { CookieConsent } from './cookie-consent'
+import { trackView } from './tracking'
 import { reviewContent, ruleDocuments } from './details'
 
 class PageBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
@@ -53,6 +55,7 @@ export default function App() {
       return () => clearInterval(timer)
     }
   }, [location.pathname, location.hash, lang])
+  useEffect(() => trackView(location.pathname), [location.pathname])
   let page: ReactNode
   if (redirects[slug]) {
     const [target, hash] = redirects[slug].split('#')
@@ -77,5 +80,5 @@ export default function App() {
   else if (slug === 'kontakt') page = <ContactPage lang={lang} />
   else if (/^(?:2026\/|category\/|portfolio\/|pl\/|opis-imprezy|regulamin|formularz|rejestracja|blog-home-page|search-results-page|triathlon-lipiany-2024)/.test(slug)) page = <ContentRoute lang={lang} />
   else page = <MissingPage lang={lang} />
-  return <><a className="skip-link" href="#main">{labels[lang].skip}</a><Header lang={lang} slug={slug} /><main id="main" className={slug ? `subpage${ruleDocument ? ' subpage--document' : ''}` : undefined} tabIndex={-1}><ContentReviewNotice lang={lang} /><PageBoundary key={`${lang}/${slug}`}>{page}</PageBoundary></main><Footer lang={lang} /><SiteMotion pageKey={location.pathname} /></>
+  return <><a className="skip-link" href="#main">{labels[lang].skip}</a><CookieConsent lang={lang} /><Header lang={lang} slug={slug} /><main id="main" className={slug ? `subpage${ruleDocument ? ' subpage--document' : ''}` : undefined} tabIndex={-1}><ContentReviewNotice lang={lang} /><PageBoundary key={`${lang}/${slug}`}>{page}</PageBoundary></main><Footer lang={lang} /><SiteMotion pageKey={location.pathname} /></>
 }

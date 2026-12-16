@@ -14,7 +14,7 @@ type Props = { lang: Locale }
 // Podstrona „Biegi dzieci” (instrukcja A2). Treść w kids-runs.ts, godziny w edition.schedule.
 function Downloads({ lang }: Props) {
   return <div className="button-row kids-actions">
-    <SignupLink lang={lang} url={kidsRuns.signupUrl} label={say(lang, 'Zapisz dziecko', 'Kind anmelden')} />
+    <SignupLink lang={lang} url={kidsRuns.signupUrl} label={say(lang, 'Zapisz dziecko', 'Kind anmelden')} event="biegi-dzieci" />
     <a className="button button--outline" href={localUrl(kidsRuns.rulesUrl)}><Icon name="file" />{say(lang, 'Pobierz regulamin', 'Reglement herunterladen')}</a>
     <a className="button button--outline" href={localUrl(kidsRuns.consentUrl)} download><Icon name="file" />{say(lang, 'Pobierz zgodę opiekuna', 'Einwilligung herunterladen')}</a>
   </div>

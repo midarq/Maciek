@@ -1,4 +1,5 @@
 import type { Localized } from './data'
+import { tracking, trackingEnabled } from './tracking'
 
 const t = (pl: string, de: string): Localized => ({ pl, de })
 
@@ -9,8 +10,39 @@ const t = (pl: string, de: string): Localized => ({ pl, de })
 // { pending } — miejsce, które organizator lub wykonawca musi uzupełnić
 // (nawiasy z projektu). Widać je tylko w podglądzie roboczym; zwykły build je pomija.
 export type LegalBlock = Localized | { list: Localized[] } | { pending: Localized }
-export interface LegalSection { title: Localized; blocks: LegalBlock[] }
-export interface LegalDocument { slug: string; title: Localized; description: Localized; sections: LegalSection[]; numbered?: boolean }
+export interface LegalSection { id?: string; title: Localized; blocks: LegalBlock[] }
+export interface LegalDocument { slug: string; title: Localized; description: Localized; sections: LegalSection[]; numbered?: boolean; effective?: string }
+
+// Punkt 6 polityki prywatności.
+// Stan bez identyfikatorów w src/tracking.ts: brak cookies, statystyk, pikseli i osadzeń;
+// czcionki, zdjęcia i filmy z własnego serwera. Hosting (Smarthost) sprawdzony 15.12.2026:
+// brak nagłówków Set-Cookie dla stron i plików statycznych.
+const cookiesWithoutTracking: LegalBlock[] = [
+  t('Pliki cookies i podobne technologie mogą być potrzebne do dostarczenia funkcji, o którą prosisz. Jeżeli serwis stosuje niezbędne technicznie mechanizmy, używamy ich tylko w takim zakresie.', 'Cookies und ähnliche Technologien können nötig sein, um eine von dir gewünschte Funktion bereitzustellen. Technisch notwendige Mechanismen setzen wir nur in diesem Umfang ein.'),
+  t('Strona nie zapisuje na Twoim urządzeniu plików cookies ani danych w podobnych mechanizmach przeglądarki. Nie korzystamy z narzędzi statystycznych, reklamowych ani osadzonych treści zewnętrznych. Czcionki, zdjęcia i filmy wczytujemy z serwera serwisu.', 'Die Website speichert keine Cookies und keine Daten in ähnlichen Browser-Speichern auf deinem Gerät. Wir verwenden keine Statistik- oder Werbewerkzeuge und keine eingebetteten externen Inhalte. Schriften, Bilder und Videos laden wir vom Server der Website.'),
+  t('Jeżeli wdrożymy opcjonalne statystyki, marketing lub osadzone treści zapisujące lub odczytujące dane na Twoim urządzeniu, uruchomimy je po uzyskaniu odpowiedniej zgody. Gdy przechodzisz zwykłym linkiem do Foxtera lub innego zewnętrznego serwisu, stosuje on własne zasady prywatności i cookies.', 'Sollten wir optionale Statistiken, Marketing oder eingebettete Inhalte einführen, die Daten auf deinem Gerät speichern oder auslesen, aktivieren wir sie erst nach deiner Einwilligung. Folgst du einem Link zu Foxter oder einem anderen externen Dienst, gelten dort dessen eigene Datenschutz- und Cookie-Regeln.'),
+]
+
+// Nazwy dostawców do punktów 4 i 6, zależnie od tego, które narzędzia są włączone.
+const trackingProviders = {
+  pl: [tracking.ga4 && 'Google', tracking.metaPixel && 'Meta'].filter(Boolean).join(' i '),
+  de: [tracking.ga4 && 'Google', tracking.metaPixel && 'Meta'].filter(Boolean).join(' und '),
+}
+
+// Stan z identyfikatorami: GA4 tylko do statystyk (bez sygnałów Google i reklam Google),
+// piksel Meta bez automatycznego wykrywania zdarzeń; oba dopiero po zgodzie z banera.
+function cookiesWithTracking(): LegalBlock[] {
+  const both = Boolean(tracking.ga4 && tracking.metaPixel)
+  return [
+    t('Za Twoją zgodą korzystamy z narzędzi, które zapisują pliki cookies na Twoim urządzeniu i je odczytują. Bez zgody ich nie uruchamiamy. Wybór podejmujesz w okienku przy pierwszej wizycie, a zmienić go lub wycofać zgodę możesz w każdej chwili przyciskiem „Ustawienia cookies” w stopce strony. Wycofanie zgody nie wpływa na zgodność z prawem przetwarzania przed jej wycofaniem. Podstawą jest Twoja zgoda (art. 6 ust. 1 lit. a RODO oraz art. 399 ustawy – Prawo komunikacji elektronicznej).', 'Mit deiner Einwilligung verwenden wir Werkzeuge, die Cookies auf deinem Gerät speichern und auslesen. Ohne Einwilligung aktivieren wir sie nicht. Du entscheidest im Hinweisfenster beim ersten Besuch und kannst deine Wahl jederzeit über „Cookie-Einstellungen“ in der Fußzeile ändern oder die Einwilligung widerrufen. Der Widerruf berührt nicht die Rechtmäßigkeit der Verarbeitung bis zum Widerruf. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und Art. 399 des polnischen Gesetzes über elektronische Kommunikation – Prawo komunikacji elektronicznej).'),
+    { list: [
+      ...(tracking.ga4 ? [t('Statystyka — Google Analytics 4, dostawca: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlandia. Pokazuje, ile osób odwiedza stronę, które podstrony czytają, skąd przychodzą (np. z posta na Facebooku) i ile osób klika „Zapisz się” przy poszczególnych zawodach. Google otrzymuje m.in. adres odwiedzanej podstrony, informacje o urządzeniu i przeglądarce oraz adres IP, którego Google Analytics nie zapisuje. Pliki cookies: _ga i _ga_… (do 2 lat). Dane w Google Analytics przechowujemy 14 miesięcy. Nie łączymy ich z kontami Google (sygnały Google są wyłączone) i nie używamy do reklam. Zasady Google: https://policies.google.com/privacy.', 'Statistik — Google Analytics 4, Anbieter: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Zeigt uns, wie viele Personen die Website besuchen, welche Seiten sie lesen, woher sie kommen (z. B. von einem Facebook-Beitrag) und wie viele bei den einzelnen Wettkämpfen auf „Anmelden“ klicken. Google erhält u. a. die Adresse der besuchten Seite, Angaben zu Gerät und Browser sowie die IP-Adresse, die Google Analytics nicht speichert. Cookies: _ga und _ga_… (bis zu 2 Jahre). Die Daten in Google Analytics bewahren wir 14 Monate auf. Wir verknüpfen sie nicht mit Google-Konten (Google-Signale sind deaktiviert) und nutzen sie nicht für Werbung. Datenschutzerklärung von Google: https://policies.google.com/privacy.')] : []),
+      ...(tracking.metaPixel ? [t('Marketing — piksel Meta, dostawca: Meta Platforms Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, Irlandia. Pozwala mierzyć skuteczność reklam wydarzenia na Facebooku i Instagramie oraz pokazywać je osobom, które odwiedziły stronę lub kliknęły „Zapisz się”. Meta otrzymuje m.in. adres odwiedzanej podstrony, informacje o urządzeniu i przeglądarce, adres IP i identyfikator z pliku cookie _fbp (do 90 dni). Jeśli jesteś zalogowany do Facebooka lub Instagrama, Meta może powiązać te dane z Twoim kontem i używać ich także do własnych celów, za które odpowiada sama. Za zebranie danych na stronie i ich przekazanie do Meta odpowiadamy wspólnie z Meta (art. 26 RODO). Zasady współadministrowania: https://www.facebook.com/legal/controller_addendum, polityka prywatności Meta: https://www.facebook.com/privacy/policy.', 'Marketing — Meta-Pixel, Anbieter: Meta Platforms Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, Irland. Damit messen wir die Wirksamkeit von Anzeigen für die Veranstaltung auf Facebook und Instagram und zeigen sie Personen, die die Website besucht oder auf „Anmelden“ geklickt haben. Meta erhält u. a. die Adresse der besuchten Seite, Angaben zu Gerät und Browser, die IP-Adresse und die Kennung aus dem Cookie _fbp (bis zu 90 Tage). Bist du bei Facebook oder Instagram angemeldet, kann Meta diese Daten deinem Konto zuordnen und auch für eigene Zwecke nutzen, für die Meta allein verantwortlich ist. Für die Erhebung der Daten auf der Website und ihre Übermittlung an Meta sind wir gemeinsam mit Meta verantwortlich (Art. 26 DSGVO). Vereinbarung über die gemeinsame Verantwortlichkeit: https://www.facebook.com/legal/controller_addendum, Datenschutzrichtlinie von Meta: https://www.facebook.com/privacy/policy.')] : []),
+    ] },
+    t(`${trackingProviders.pl} ${both ? 'mogą' : 'może'} przekazywać dane do swoich spółek w USA. ${both ? 'Obie firmy uczestniczą' : 'Firma uczestniczy'} w programie EU-US Data Privacy Framework, dla którego Komisja Europejska stwierdziła odpowiedni stopień ochrony danych (art. 45 RODO).`, `${trackingProviders.de} ${both ? 'können' : 'kann'} Daten an ${both ? 'ihre Gesellschaften' : 'Gesellschaften des Konzerns'} in den USA übermitteln. ${both ? 'Beide Unternehmen nehmen' : 'Das Unternehmen nimmt'} am EU-US Data Privacy Framework teil, für das die Europäische Kommission ein angemessenes Schutzniveau festgestellt hat (Art. 45 DSGVO).`),
+    t('Twój wybór zapisujemy w pamięci przeglądarki (localStorage, wpis „tl-zgody”) na 12 miesięcy, żeby nie pytać przy każdej wizycie. Ten zapis jest niezbędny do zapamiętania decyzji i nie wymaga zgody. Czcionki, zdjęcia i filmy wczytujemy z serwera serwisu. Gdy przechodzisz zwykłym linkiem do Foxtera lub innego zewnętrznego serwisu, stosuje on własne zasady prywatności i cookies.', 'Deine Auswahl speichern wir 12 Monate im Browser (localStorage, Eintrag „tl-zgody“), damit wir nicht bei jedem Besuch fragen. Dieser Eintrag ist zum Speichern deiner Entscheidung notwendig und erfordert keine Einwilligung. Schriften, Bilder und Videos laden wir vom Server der Website. Folgst du einem Link zu Foxter oder einem anderen externen Dienst, gelten dort dessen eigene Datenschutz- und Cookie-Regeln.'),
+  ]
+}
 
 // Data obowiązywania: dzień publikacji na triathlon-lipiany.pl.
 export const legalEffectiveDate: string | null = '2026-12-15'
@@ -48,6 +80,8 @@ const terms: LegalDocument = {
 
 const privacy: LegalDocument = {
   slug: 'polityka-prywatnosci',
+  // Opis cookies obowiązuje od dnia uruchomienia statystyk i piksela.
+  effective: trackingEnabled && tracking.since ? tracking.since : undefined,
   title: t('Polityka prywatności', 'Datenschutzerklärung'),
   description: t('Jak Stowarzyszenie Epidemia Sportu przetwarza dane w serwisie i przy organizacji zawodów.', 'Wie der Verein Stowarzyszenie Epidemia Sportu Daten auf der Website und bei der Organisation der Wettkämpfe verarbeitet.'),
   sections: [
@@ -71,21 +105,14 @@ const privacy: LegalDocument = {
     ] },
     { title: t('4. Kto może otrzymać dane', '4. Empfänger'), blocks: [
       t('Dostęp do danych mają upoważnione osoby, dostawcy niezbędnych usług technicznych (np. hostingu i poczty), a w zakresie zawodów także obsługa zapisów, płatności i pomiaru czasu oraz podmioty uprawnione na podstawie przepisów. Dane widoczne na opublikowanych listach i wynikach są dostępne dla osób odwiedzających te strony.', 'Zugriff auf die Daten haben befugte Personen, Anbieter notwendiger technischer Dienste (z. B. Hosting und E-Mail) und bei den Wettkämpfen auch die Dienstleister für Anmeldung, Zahlung und Zeitmessung sowie gesetzlich berechtigte Stellen. Daten auf veröffentlichten Listen und Ergebnissen sind für Besucher dieser Seiten sichtbar.'),
+      ...(trackingEnabled ? [t(`Jeżeli zgodzisz się na pliki cookies, dane z Twojej wizyty ${tracking.ga4 && tracking.metaPixel ? 'otrzymują' : 'otrzymuje'} także ${trackingProviders.pl} (punkt 6).`, `Wenn du Cookies zustimmst, ${tracking.ga4 && tracking.metaPixel ? 'erhalten' : 'erhält'} Daten über deinen Besuch auch ${trackingProviders.de} (Punkt 6).`)] : []),
       { pending: t('transfery poza Europejski Obszar Gospodarczy — potwierdzić z dostawcami; jeśli występują, podać cele, podstawę i sposób uzyskania kopii zabezpieczeń', 'Übermittlungen außerhalb des EWR — mit den Dienstleistern klären; falls vorhanden, Zweck, Rechtsgrundlage und Zugang zu Garantien angeben') },
       { pending: t('zautomatyzowane decyzje i profilowanie (art. 22 RODO) — zweryfikować u organizatora i wykonawcy; opisać, jeżeli występują', 'Automatisierte Entscheidungen und Profiling (Art. 22 DSGVO) — beim Veranstalter und Dienstleister prüfen; beschreiben, falls vorhanden') },
     ] },
     { title: t('5. Twoje prawa', '5. Deine Rechte'), blocks: [
       t('Na zasadach RODO możesz uzyskać dostęp do danych i ich kopię, żądać sprostowania, usunięcia lub ograniczenia przetwarzania oraz skorzystać z prawa do przenoszenia danych. Gdy podstawą jest nasz prawnie uzasadniony interes, masz prawo wnieść sprzeciw. Wobec marketingu bezpośredniego sprzeciw możesz wnieść w dowolnym momencie. Zgodę możesz wycofać w każdej chwili; nie wpływa to na legalność wcześniejszego przetwarzania. Możesz również złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych: https://uodo.gov.pl/.', 'Nach der DSGVO hast du das Recht auf Auskunft und eine Kopie deiner Daten, auf Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit. Beruht die Verarbeitung auf unserem berechtigten Interesse, kannst du widersprechen. Gegen Direktwerbung kannst du jederzeit widersprechen. Eine Einwilligung kannst du jederzeit widerrufen; die Rechtmäßigkeit der bisherigen Verarbeitung bleibt davon unberührt. Du kannst dich auch bei der polnischen Datenschutzbehörde (Prezes Urzędu Ochrony Danych Osobowych) beschweren: https://uodo.gov.pl/.'),
     ] },
-    { title: t('6. Cookies i usługi zewnętrzne', '6. Cookies und externe Dienste'), blocks: [
-      t('Pliki cookies i podobne technologie mogą być potrzebne do dostarczenia funkcji, o którą prosisz. Jeżeli serwis stosuje niezbędne technicznie mechanizmy, używamy ich tylko w takim zakresie.', 'Cookies und ähnliche Technologien können nötig sein, um eine von dir gewünschte Funktion bereitzustellen. Technisch notwendige Mechanismen setzen wir nur in diesem Umfang ein.'),
-      // Stan kodu strony (grudzień 2026): brak cookies, localStorage, statystyk,
-      // pikseli i osadzeń; czcionki, zdjęcia i filmy z własnego serwera.
-      // Hosting (Smarthost) sprawdzony 15.12.2026: brak nagłówków Set-Cookie dla stron
-      // i plików statycznych. Po wgraniu nowej strony sprawdzić ponownie (lista kontrolna).
-      t('Strona nie zapisuje na Twoim urządzeniu plików cookies ani danych w podobnych mechanizmach przeglądarki. Nie korzystamy z narzędzi statystycznych, reklamowych ani osadzonych treści zewnętrznych. Czcionki, zdjęcia i filmy wczytujemy z serwera serwisu.', 'Die Website speichert keine Cookies und keine Daten in ähnlichen Browser-Speichern auf deinem Gerät. Wir verwenden keine Statistik- oder Werbewerkzeuge und keine eingebetteten externen Inhalte. Schriften, Bilder und Videos laden wir vom Server der Website.'),
-      t('Jeżeli wdrożymy opcjonalne statystyki, marketing lub osadzone treści zapisujące lub odczytujące dane na Twoim urządzeniu, uruchomimy je po uzyskaniu odpowiedniej zgody. Gdy przechodzisz zwykłym linkiem do Foxtera lub innego zewnętrznego serwisu, stosuje on własne zasady prywatności i cookies.', 'Sollten wir optionale Statistiken, Marketing oder eingebettete Inhalte einführen, die Daten auf deinem Gerät speichern oder auslesen, aktivieren wir sie erst nach deiner Einwilligung. Folgst du einem Link zu Foxter oder einem anderen externen Dienst, gelten dort dessen eigene Datenschutz- und Cookie-Regeln.'),
-    ] },
+    { id: 'cookies', title: t('6. Cookies i usługi zewnętrzne', '6. Cookies und externe Dienste'), blocks: trackingEnabled ? cookiesWithTracking() : cookiesWithoutTracking },
   ],
 }
 

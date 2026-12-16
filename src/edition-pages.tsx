@@ -49,7 +49,7 @@ function FirstTriathlon({ lang }: Props) {
     <h4>{copy.offerTitle[lang]}</h4>
     <ul className="check-list">{copy.offer.map(item => <li key={item.pl}><Icon name="check" />{item[lang]}</li>)}</ul>
     <p className="first-triathlon-panel__call">{copy.call[lang]}</p>
-    <SignupLink lang={lang} url={signupUrl('triathlon', 'sprint')} label={copy.button[lang]} open={registrationOpen('triathlon')} />
+    <SignupLink lang={lang} url={signupUrl('triathlon', 'sprint')} label={copy.button[lang]} open={registrationOpen('triathlon')} event="triathlon" variant="sprint" />
     <details className="first-triathlon-panel__rules"><summary>{copy.rulesTitle[lang]}</summary><ul>{copy.rules.map(rule => <li key={rule.pl}>{rule[lang]}</li>)}</ul>{sprintRules?.url && <a className="text-link" href={localUrl(sprintRules.url)}>{ui(lang, 'Regulamin Sprintu 4:18:4 (PDF) — części III–VI', 'Reglement Sprint 4:18:4 (PDF auf Polnisch) — Teile III–VI')}</a>}</details>
     <span className="discipline-stripe" aria-hidden="true"><span /><span /><span /></span>
   </aside>
@@ -64,16 +64,17 @@ export function Unconfirmed({ lang, what }: Props & { what: string }) {
 // Przycisk zapisu do zewnętrznego formularza. Bez adresu: nieaktywny „Zapisy wkrótce”
 // (bez pozornych linków); w podglądzie roboczym dodatkowo znacznik braku. Z adresem,
 // ale przed otwarciem zapisów (open = false): „Zapisy wkrótce” z linkiem do Foxtera.
-export function SignupLink({ lang, url, label, compact = false, open = true }: Props & { url: string | null; label?: string; compact?: boolean; open?: boolean }) {
+// event i variant trafiają do data-zawody / data-dystans: z nich statystyki liczą kliknięcia (src/tracking.ts).
+export function SignupLink({ lang, url, label, compact = false, open = true, event, variant }: Props & { url: string | null; label?: string; compact?: boolean; open?: boolean; event?: string; variant?: string }) {
   const title = label || labels[lang].signup
   const soon = ui(lang, 'Zapisy wkrótce', 'Anmeldung in Kürze')
-  if (url && !open) return <a className="button event-signup event-signup--soon" href={url} title={ui(lang, 'Strona zawodów w Foxterze', 'Wettkampfseite bei Foxter')}>{soon}<Icon name="external" /></a>
-  if (url) return <a className="button event-signup" href={url}>{title}<Icon name="external" /></a>
+  if (url && !open) return <a className="button event-signup event-signup--soon" href={url} data-zawody={event} data-dystans={variant} title={ui(lang, 'Strona zawodów w Foxterze', 'Wettkampfseite bei Foxter')}>{soon}<Icon name="external" /></a>
+  if (url) return <a className="button event-signup" href={url} data-zawody={event} data-dystans={variant}>{title}<Icon name="external" /></a>
   if (compact) return <p className="signup-placeholder">{title}: {soon}</p>
   return <div className="signup-state"><button className="button event-signup" type="button" disabled>{soon}</button>{reviewContent && <Missing lang={lang} what={ui(lang, `link do zapisów (${title})`, `Anmeldelink (${title})`)} />}</div>
 }
 export function SignupButton({ lang, event, variant, label, compact = false }: Props & { event: EventId; variant?: string; label?: string; compact?: boolean }) {
-  return <SignupLink lang={lang} url={signupUrl(event, variant)} label={label} compact={compact} open={registrationOpen(event)} />
+  return <SignupLink lang={lang} url={signupUrl(event, variant)} label={label} compact={compact} open={registrationOpen(event)} event={event} variant={variant} />
 }
 function FoxterNote({ lang }: Props) {
   return <p className="signup-note">{ui(lang, 'Zapisy prowadzi Foxter Sport — przejdziesz do serwisu foxter-sport.pl.', 'Die Anmeldung läuft über Foxter Sport — du wechselst zu foxter-sport.pl.')}</p>
@@ -254,8 +255,8 @@ export function FoxterNotice({ lang }: Props) {
 }
 export function Registration2027({ lang }: Props) {
   return <><PageMeta lang={lang} title={ui(lang, 'Zapisy 2027', 'Anmeldung 2027')} /><PageIntro lang={lang} title={ui(lang, 'Wybierz swoje zawody', 'Wähle deinen Wettkampf')} crumb={labels[lang].signup} lead={ui(lang, 'Wybierz wydarzenie. Po kliknięciu „Zapisz się” przejdziesz do serwisu Foxter, gdzie dokończysz zgłoszenie.', 'Wähle eine Veranstaltung. Nach einem Klick auf „Anmelden“ wechselst du zu Foxter und schließt dort die Anmeldung ab.')} /><Section title=""><div className="race-grid registration-grid">{events2027.map(event => <EventCard key={event.id} lang={lang} event={event} sizes="(max-width: 1199px) 50vw, 560px" />)}</div>
-    <div className="registration-extras"><article className="news-card news-card--kids"><p className="eyebrow">{ui(lang, 'Sobota, 12 czerwca · 0 zł · osobny formularz', 'Samstag, 12. Juni · 0 zł · eigenes Formular')}</p><h2>{kidsRuns.title[lang]}</h2><p>{kidsRuns.description[lang]}</p><div className="button-row"><SignupLink lang={lang} url={kidsRuns.signupUrl} label={ui(lang, 'Zapisz dziecko', 'Kind anmelden')} /><Link className="text-link" to={path(lang, kidsRuns.slug)}>{ui(lang, 'Zasady i program', 'Regeln und Programm')}</Link></div></article>
-    <article className="news-card news-card--first"><p className="eyebrow">{ui(lang, 'Sprint 4:18:4 · bez dopłaty', 'Sprint 4:18:4 · ohne Aufpreis')}</p><h2>{firstTriathlon.eyebrow[lang]}</h2><p>{firstTriathlon.short[lang]}</p><div className="button-row"><SignupLink lang={lang} url={signupUrl('triathlon', 'sprint')} label={ui(lang, 'Zapisz się na Sprint', 'Zum Sprint anmelden')} open={registrationOpen('triathlon')} /><Link className="text-link" to={`${path(lang, 'zawody/triathlon-lipiany')}#sprint`}>{ui(lang, 'Zasady klasyfikacji', 'Regeln der Wertung')}</Link></div></article></div><FoxterNotice lang={lang} /></Section></>
+    <div className="registration-extras"><article className="news-card news-card--kids"><p className="eyebrow">{ui(lang, 'Sobota, 12 czerwca · 0 zł · osobny formularz', 'Samstag, 12. Juni · 0 zł · eigenes Formular')}</p><h2>{kidsRuns.title[lang]}</h2><p>{kidsRuns.description[lang]}</p><div className="button-row"><SignupLink lang={lang} url={kidsRuns.signupUrl} label={ui(lang, 'Zapisz dziecko', 'Kind anmelden')} event="biegi-dzieci" /><Link className="text-link" to={path(lang, kidsRuns.slug)}>{ui(lang, 'Zasady i program', 'Regeln und Programm')}</Link></div></article>
+    <article className="news-card news-card--first"><p className="eyebrow">{ui(lang, 'Sprint 4:18:4 · bez dopłaty', 'Sprint 4:18:4 · ohne Aufpreis')}</p><h2>{firstTriathlon.eyebrow[lang]}</h2><p>{firstTriathlon.short[lang]}</p><div className="button-row"><SignupLink lang={lang} url={signupUrl('triathlon', 'sprint')} label={ui(lang, 'Zapisz się na Sprint', 'Zum Sprint anmelden')} open={registrationOpen('triathlon')} event="triathlon" variant="sprint" /><Link className="text-link" to={`${path(lang, 'zawody/triathlon-lipiany')}#sprint`}>{ui(lang, 'Zasady klasyfikacji', 'Regeln der Wertung')}</Link></div></article></div><FoxterNotice lang={lang} /></Section></>
 }
 function Directions({ lang }: Props) {
   return <div className="directions-grid"><div><p>{edition.logistics.arrival?.[lang] || 'Lipiany'}</p>{edition.logistics.parking.length ? <Paragraphs lang={lang} items={edition.logistics.parking} /> : <p>{arrivalLater[lang]}</p>}</div>{reviewContent && <ArchivalSitePlan lang={lang} />}</div>

@@ -43,7 +43,8 @@ function Block({ lang, block, numbered }: Props & { block: LegalBlock; numbered?
 
 export function LegalPage({ lang, document }: Props & { document: LegalDocument }) {
   const other = legalDocuments.find(item => item !== document)!
-  const effective = legalEffectiveDate ? new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'de-DE', { dateStyle: 'long' }).format(new Date(`${legalEffectiveDate}T12:00:00`)) : null
+  const date = document.effective || legalEffectiveDate
+  const effective = date ? new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'de-DE', { dateStyle: 'long' }).format(new Date(`${date}T12:00:00`)) : null
   return <>
     <PageMeta lang={lang} title={document.title[lang]} description={document.description[lang]} />
     <PageIntro lang={lang} title={document.title[lang]} eyebrow="Triathlon Lipiany" lead={document.description[lang]} />
@@ -53,7 +54,7 @@ export function LegalPage({ lang, document }: Props & { document: LegalDocument 
       {effective && <p className="edition-prose">{say(lang, 'Obowiązuje od', 'Gültig ab')} {effective}.</p>}
       {reviewContent && !effective && <p className="unconfirmed">{say(lang, 'Do uzupełnienia przed publikacją', 'Vor der Veröffentlichung zu ergänzen')}: {say(lang, 'data obowiązywania (legalEffectiveDate w src/legal.ts)', 'Gültigkeitsdatum (legalEffectiveDate in src/legal.ts)')}</p>}
     </div></section>}
-    {document.sections.map(section => <Section key={section.title.pl} title={section.title[lang]} className="legal-section">
+    {document.sections.map(section => <Section key={section.title.pl} id={section.id} title={section.title[lang]} className="legal-section">
       <div className="legal-body">{section.blocks.map((block, index) => <Block key={index} lang={lang} block={block} numbered={document.numbered} />)}</div>
     </Section>)}
     <Section title="" className="legal-section"><Link className="text-link" to={path(lang, other.slug)}>{other.title[lang]}</Link></Section>
