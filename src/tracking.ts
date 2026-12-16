@@ -8,7 +8,7 @@ export const tracking = {
   // Identyfikator piksela Meta (same cyfry): Menedżer zdarzeń → źródło danych → Ustawienia.
   metaPixel: null as string | null,
   // Dzień uruchomienia (RRRR-MM-DD): od niego obowiązuje polityka prywatności z opisem cookies.
-  since: null as string | null,
+  since: '2026-12-17' as string | null,
 }
 export const trackingEnabled = Boolean(tracking.ga4 || tracking.metaPixel)
 
