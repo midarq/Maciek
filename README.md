@@ -123,7 +123,9 @@ Stary WordPress został usunięty z serwera 16.12.2026 (kopia plików i bazy jes
 u właściciela; sama baza danych zostaje na koncie hostingu). Jego adresy stron i PDF-y
 przekierowują na nowe podstrony (`public/.htaccess`, `src/legacy-redirects.json`).
 Plik `public/<32 znaki hex>.txt` to klucz IndexNow: przez niego Bing i inne
-wyszukiwarki przyjmują zgłoszenia nowych i zmienionych adresów.
+wyszukiwarki przyjmują zgłoszenia nowych i zmienionych adresów. Plik
+`public/google<kod>.html` potwierdza własność strony w Google Search Console:
+Google co jakiś czas go sprawdza, więc nie wolno go usuwać.
 
 Brakujące informacje edycji 2027 mają wartość `null` lub pustą listę.
 Przed uruchomieniem zapisów należy uzupełnić prawdziwe linki w `src/edition.ts`.
