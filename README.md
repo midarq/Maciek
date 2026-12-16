@@ -136,7 +136,9 @@ triathlon-lipiany.pl, opis cookies w polityce prywatności (punkt 6, obowiązuje
 od `since`). Kliknięcie linku do Foxtera wysyła do GA4 zdarzenie `zapisz_sie`
 (parametry `zawody`, `dystans`, `strona`), a do Meta zdarzenie `Lead`; wejście na
 stronę zawodów wysyła do Meta `ViewContent`. Test na własnym komputerze: w konsoli
-przeglądarki `localStorage.setItem('tl-test-zgody', '1')`.
+przeglądarki `localStorage.setItem('tl-test-zgody', '1')`. GA4 działa od 17.12.2026
+(`G-RVR1M1DE6W`), piksela Meta jeszcze nie ma. Dodanie usługi zmienia wersję zgody,
+więc baner zapyta wszystkich odwiedzających jeszcze raz.
 
 Brakujące informacje edycji 2027 mają wartość `null` lub pustą listę.
 Przed uruchomieniem zapisów należy uzupełnić prawdziwe linki w `src/edition.ts`.
