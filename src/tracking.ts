@@ -4,7 +4,7 @@
 // banera, nie zapisuje cookies, a polityka prywatności mówi, że ich nie używa.
 export const tracking = {
   // Identyfikator pomiaru GA4 („G-…”): Administracja → Strumienie danych → strona.
-  ga4: null as string | null,
+  ga4: 'G-RVR1M1DE6W' as string | null,
   // Identyfikator piksela Meta (same cyfry): Menedżer zdarzeń → źródło danych → Ustawienia.
   metaPixel: null as string | null,
   // Dzień uruchomienia (RRRR-MM-DD): od niego obowiązuje polityka prywatności z opisem cookies.
