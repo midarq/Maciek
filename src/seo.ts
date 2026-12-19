@@ -66,7 +66,7 @@ const pages: PageSeo[] = [
   { slug: kidsRuns.slug, name: kidsRuns.name, image: images.start, events: ['biegi-dzieci'],
     title: t('Biegi Dzieci Lipiany 2027 — bezpłatne biegi dla dzieci', 'Kinderläufe Lipiany 2027 — kostenlose Läufe für Kinder'),
     description: t(
-      'Sobota 12 czerwca 2027: bezpłatne biegi dla dzieci i młodzieży podczas festynu rodzinnego w Lipianach. Medal dla każdego, kto ukończy bieg.',
+      'Sobota 12 czerwca 2027: bezpłatne biegi dla dzieci i młodzieży podczas festynu rodzinnego w Lipianach. Każdy, kto dobiegnie do mety, wraca do domu z medalem.',
       'Samstag, 12. Juni 2027: kostenlose Läufe für Kinder und Jugendliche beim Familienfest in Lipiany. Eine Medaille für alle, die das Ziel erreichen.') },
   { slug: 'zawody/regulaminy', name: t(labels.pl.rules, labels.de.rules), image: images.start,
     title: t('Regulaminy 2027 — Triathlon Lipiany', 'Reglements 2027 — Triathlon Lipiany'),

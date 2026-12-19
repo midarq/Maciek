@@ -19,7 +19,7 @@ export const kidsRuns = {
   eyebrow: t('Małe kroki. Wielkie emocje.', 'Kleine Schritte. Große Gefühle.'),
   title: t('Bezpłatne biegi dzieci w Lipianach', 'Kostenlose Kinderläufe in Lipiany'),
   lead: t('12 czerwca 2027 roku najmłodsi również będą mieli swoje sportowe święto!', 'Am 12. Juni 2027 feiern auch die Jüngsten ihr eigenes Sportfest!'),
-  description: t('Bezpłatne biegi dla dzieci i młodzieży w ramach sobotniego festynu rodzinnego. Medal dla każdego, kto ukończy bieg.', 'Kostenlose Läufe für Kinder und Jugendliche beim Familienfest am Samstag. Eine Medaille für alle, die das Ziel erreichen.'),
+  description: t('Bezpłatne biegi dla dzieci i młodzieży w ramach sobotniego festynu rodzinnego. Każdy, kto dobiegnie do mety, wraca do domu z medalem.', 'Kostenlose Läufe für Kinder und Jugendliche beim Familienfest am Samstag. Wer das Ziel erreicht, geht mit einer Medaille nach Hause.'),
   highlight: [
     t('12 czerwca 2027 • start od 16:45 • udział bezpłatny', '12. Juni 2027 • Start ab 16:45 Uhr • Teilnahme kostenlos'),
     t('Limit 150 uczestników • medal dla każdego finiszera', 'Maximal 150 Kinder • Medaille für alle im Ziel'),

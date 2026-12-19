@@ -399,7 +399,6 @@ h4, h5, h6 { font-size: var(--title-sm); }
 .audience-card .race-card__title { overflow-wrap: anywhere; }
 .audience-card .race-card__title-accent { color: var(--info-color); }
 .audience-card .race-card__stripe { background: var(--info-color); }
-.audience-card .race-card__description { margin-top: 0; }
 .audience-card:hover { box-shadow: 0 0 0 1px var(--blue), 0 16px 45px #0f293616; }
 .distance-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; margin-block: 24px; max-width: 760px; }
 .distance-grid > div { padding: 18px; background: var(--paper); border-top: 3px solid var(--accent); }
@@ -609,12 +608,9 @@ h4, h5, h6 { font-size: var(--title-sm); }
   .race-card__distance { margin-top: 8px; }
   .race-card__actions { padding-top: 10px; }
   .race-card .event-signup { padding-inline: 8px; font-size: 1rem; }
-  .audience-card { display: grid; grid-template-columns: minmax(0,.9fr) 4px minmax(0,1.1fr); }
-  .audience-card__image { aspect-ratio: auto; min-height: 120px; }
-  .audience-card__image img { position: absolute; inset: 0; object-position: 50% 10%; }
-  .audience-card .race-card__stripe { width: 4px; height: auto; }
+  .audience-card__image { aspect-ratio: 5/2; }
+  .audience-card__image img { object-position: 50% 25%; }
   .audience-card .race-card__title { hyphens: auto; }
-  .audience-card .race-card__body { justify-content: center; padding: 14px; }
   .page-intro { padding-block: 24px; }
   .breadcrumb { margin-bottom: 16px; }
   .page-intro > .shell > p { margin-top: 12px; }
@@ -1058,6 +1054,7 @@ h4, h5, h6 { font-size: var(--title-sm); }
 .news-card h2, .news-card h3 { margin: 0 0 12px; font-size: var(--title-md); font-style: italic; line-height: 1.15; }
 .subpage .news-card h2 { font-size: 26px; }
 .news-card > p:not(.eyebrow) { margin-bottom: 18px; color: var(--muted); line-height: var(--line-body); }
+.news-card > p:not(.eyebrow) a { color: var(--blue); font-weight: 600; text-underline-offset: 3px; }
 .news-card > .text-link, .news-card > .button-row { margin-top: auto; }
 .news-card .text-link { min-height: 44px; color: var(--blue); }
 .news-card .button-row { align-items: center; gap: 12px 24px; }
