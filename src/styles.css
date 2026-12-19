@@ -1041,23 +1041,13 @@ h4, h5, h6 { font-size: var(--title-sm); }
 
 .news-section { padding-block: 48px; }
 .news-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
-.news-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 28px 28px 30px; border-top: 5px solid var(--blue); border-radius: 6px; background: var(--white); box-shadow: 0 0 0 1px #112b3714; }
-.news-card--first { border-top-color: var(--yellow); }
-.news-card--kids { border-top-color: var(--green); }
+.news-card--first { --info-color: var(--yellow); }
+.news-card--kids { --info-color: var(--green); }
+.news-card__image { aspect-ratio: 12/5; }
+.news-card--first .race-card__image img { object-position: 50% 30%; }
+.news-card--kids .race-card__image img { object-position: 50% 45%; }
+.news-card__credit { position: absolute; z-index: 2; top: 8px; right: 12px; color: #fff; font-size: 13px; font-weight: 600; text-shadow: 0 1px 4px #000c; }
 /* Karty debiutanta i dzieci (chłopcy na finiszu): zdjęcie z lewej obok tekstu (na telefonie nad tekstem, niskie), kolorowy pasek karty u góry. */
-.news-card:has(.news-card__photo) { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto auto auto 1fr; column-gap: 28px; padding: 26px 28px 28px 0; overflow: hidden; }
-.news-card:has(.news-card__photo) > :not(.news-card__photo) { grid-column: 2; justify-self: start; }
-.news-card__photo { position: relative; grid-column: 1; grid-row: 1 / span 4; align-self: stretch; margin: -26px 0 -28px; }
-.news-card__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.news-card__photo figcaption { position: absolute; top: 8px; right: 12px; color: #fff; font-size: 13px; font-weight: 600; text-shadow: 0 1px 4px #000c; }
-.news-card .eyebrow { margin-bottom: 10px; color: var(--muted); }
-.news-card h2, .news-card h3 { margin: 0 0 12px; font-size: var(--title-md); font-style: italic; line-height: 1.15; }
-.subpage .news-card h2 { font-size: 26px; }
-.news-card > p:not(.eyebrow) { margin-bottom: 18px; color: var(--muted); line-height: var(--line-body); }
-.news-card > p:not(.eyebrow) a { color: var(--blue); font-weight: 600; text-underline-offset: 3px; }
-.news-card > .text-link, .news-card > .button-row { margin-top: auto; }
-.news-card .text-link { min-height: 44px; color: var(--blue); }
-.news-card .button-row { align-items: center; gap: 12px 24px; }
 
 .foxter-notice { padding-block: 28px 36px; border-top: 1px solid var(--line); }
 .foxter-notice p { max-width: 110ch; color: var(--muted); font-size: 14px; line-height: 1.5; }
@@ -1114,11 +1104,6 @@ h4, h5, h6 { font-size: var(--title-sm); }
 @media (max-width: 767px) {
   .news-section { padding-block: 32px; }
   .news-grid { grid-template-columns: 1fr; gap: 16px; }
-  .news-card { padding: 22px 20px 24px; }
-  .news-card:has(.news-card__photo) { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding: 0 20px 24px; }
-  .news-card:has(.news-card__photo) > :not(.news-card__photo) { grid-column: 1; }
-  .news-card__photo { grid-row: auto; margin: 0 -20px 20px; }
-  .news-card__photo img { height: auto; aspect-ratio: 2 / 1; }
   .first-triathlon-panel { margin-inline: calc(var(--gutter) * -1); padding: 28px var(--gutter) 37px; border-radius: 0; }
   .subpage .first-triathlon-panel h3 { font-size: 27px; }
   .subpage .first-triathlon-panel p { font-size: 17px; }

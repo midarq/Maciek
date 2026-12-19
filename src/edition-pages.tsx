@@ -117,27 +117,32 @@ export function Home2027({ lang }: Props) {
         { slug: 'harmonogram', to: path(lang, 'harmonogram'), image: '/assets/img/weekend-program.jpg', imageSmall: '/assets/img/weekend-program-800.jpg', height: 933, title: ui(lang, 'Harmonogram weekendu', 'Zeitplan des Wochenendes'), accent: ui(lang, 'Harmonogram', 'Zeitplan') },
         { slug: 'dla-zawodnika', to: `${path(lang, 'informacje')}#pakiety`, image: '/assets/img/tresc/290691924_571654034329279_7826286303397459888_n.jpg', imageSmall: '/assets/img/tresc/290691924_571654034329279_7826286303397459888_n-w800.jpg', height: 934, title: ui(lang, 'Dla zawodnika', 'Für Teilnehmer'), accent: ui(lang, 'zawodnika', 'Teilnehmer') },
         { slug: 'dla-kibica', to: `${path(lang, 'informacje')}#kibice`, image: '/assets/img/weekend-spectators.jpg', imageSmall: '/assets/img/weekend-spectators-800.jpg', height: 933, title: ui(lang, 'Dla kibica', 'Für Zuschauer'), accent: ui(lang, 'kibica', 'Zuschauer') },
-      ].map(item => {
-        const accentStart = item.title.indexOf(item.accent)
-        return <Link className={`race-card audience-card audience-card--${item.slug}`} to={item.to} key={item.slug}>
-          <div className="race-card__image audience-card__image"><img src={localUrl(item.image)} srcSet={srcSet(item.image) ?? `${localUrl(item.imageSmall)} 800w, ${localUrl(item.image)} 1400w`} sizes="(max-width: 767px) 45vw, (max-width: 1536px) 30vw, 464px" width="1400" height={item.height} alt="" loading="lazy" decoding="async" /><h3 className="race-card__title">{item.title.slice(0, accentStart)}<span className="race-card__title-accent">{item.accent}</span>{item.title.slice(accentStart + item.accent.length)}</h3></div>
+      ].map(item => <Link className={`race-card audience-card audience-card--${item.slug}`} to={item.to} key={item.slug}>
+          <div className="race-card__image audience-card__image"><img src={localUrl(item.image)} srcSet={srcSet(item.image) ?? `${localUrl(item.imageSmall)} 800w, ${localUrl(item.image)} 1400w`} sizes="(max-width: 767px) 45vw, (max-width: 1536px) 30vw, 464px" width="1400" height={item.height} alt="" loading="lazy" decoding="async" /><AccentTitle title={item.title} accent={item.accent} /></div>
           <span className="race-card__stripe" aria-hidden="true" />
-        </Link>
-      })}</div>
+        </Link>)}</div>
     </div></section>
     <section className="partners-section"><div className="shell"><PartnerGroups lang={lang} /></div></section>
     <div className="shell"><FoxterNotice lang={lang} /></div>
   </>
 }
-// Nowości 2027 (instrukcje A1 i A2): klasyfikacja debiutantów i bezpłatne biegi dzieci; w kartach zdjęcie debiutanta i chłopców na wspólnym finiszu.
-function NewsPhoto({ lang, photo }: Props & { photo: { src: string; width: number; height: number; credit: string; alt: Localized } }) {
-  return <figure className="news-card__photo"><img src={localUrl(photo.src)} srcSet={srcSet(photo.src)} sizes="(max-width: 767px) 100vw, 600px" width={photo.width} height={photo.height} alt={photo.alt[lang]} loading="lazy" decoding="async" /><figcaption>{photoCredit(lang, photo.credit)}</figcaption></figure>
+// Tytuł na zdjęciu karty z wyróżnionym fragmentem, wspólny dla kart ze zdjęciem na głównej.
+function AccentTitle({ title, accent }: { title: string; accent: string }) {
+  const start = title.indexOf(accent)
+  if (start < 0) return <h3 className="race-card__title">{title}</h3>
+  return <h3 className="race-card__title">{title.slice(0, start)}<span className="race-card__title-accent">{accent}</span>{title.slice(start + accent.length)}</h3>
 }
+// Nowości 2027 (instrukcje A1 i A2) w tym samym stylu co karty zawodów i „Sport i spotkanie”: zdjęcie z tytułem, pasek w kolorze, krótki tekst; cała karta jest linkiem.
 function NewsCards({ lang }: Props) {
-  return <div className="news-grid">
-    <article className="news-card news-card--first"><NewsPhoto lang={lang} photo={firstTriathlon.photo} /><p className="eyebrow">{ui(lang, 'Nowość 2027 · Sprint 4:18:4', 'Neu 2027 · Sprint 4:18:4')}</p><h3>{firstTriathlon.eyebrow[lang]}</h3><p>{ui(lang, 'Startujesz po raz pierwszy? W Sprincie 4:18:4 prowadzimy dodatkową klasyfikację dla debiutantów.', 'Dein erster Start? Im Sprint 4:18:4 gibt es eine Zusatzwertung für Einsteiger.')} <Link to={`${path(lang, 'zawody/triathlon-lipiany')}#sprint`}>{ui(lang, 'Zobacz szczegóły', 'Mehr erfahren')}</Link>.</p></article>
-    <article className="news-card news-card--kids"><NewsPhoto lang={lang} photo={kidsRuns.photos.boysFinish} /><p className="eyebrow">{ui(lang, 'Sobota, 12 czerwca · udział bezpłatny', 'Samstag, 12. Juni · kostenlos')}</p><h3>{kidsRuns.title[lang]}</h3><p>{kidsRuns.description[lang]} {ui(lang, 'Miejsca ograniczone.', 'Die Plätze sind begrenzt.')}</p><Link className="text-link" to={path(lang, kidsRuns.slug)}>{ui(lang, 'Zobacz szczegóły', 'Mehr erfahren')}<Icon /></Link></article>
-  </div>
+  const cards = [
+    { slug: 'first', to: `${path(lang, 'zawody/triathlon-lipiany')}#sprint`, photo: firstTriathlon.photo, title: firstTriathlon.eyebrow[lang], accent: ui(lang, 'pierwszy triathlon', 'erster Triathlon'), label: ui(lang, 'Nowość 2027 · Sprint 4:18:4', 'Neu 2027 · Sprint 4:18:4'), text: ui(lang, 'Startujesz po raz pierwszy? W Sprincie 4:18:4 prowadzimy dodatkową klasyfikację dla debiutantów.', 'Dein erster Start? Im Sprint 4:18:4 gibt es eine Zusatzwertung für Einsteiger.') },
+    { slug: 'kids', to: path(lang, kidsRuns.slug), photo: kidsRuns.photos.boysFinish, title: kidsRuns.title[lang], accent: ui(lang, 'biegi dzieci', 'Kinderläufe'), label: ui(lang, 'Sobota, 12 czerwca · udział bezpłatny', 'Samstag, 12. Juni · kostenlos'), text: `${kidsRuns.description[lang]} ${ui(lang, 'Miejsca ograniczone.', 'Die Plätze sind begrenzt.')}` },
+  ]
+  return <div className="news-grid">{cards.map(card => <Link className={`race-card audience-card news-card--${card.slug}`} to={card.to} key={card.slug}>
+    <div className="race-card__image audience-card__image news-card__image"><img src={localUrl(card.photo.src)} srcSet={srcSet(card.photo.src)} sizes="(max-width: 767px) calc(100vw - 40px), 660px" width={card.photo.width} height={card.photo.height} alt={card.photo.alt[lang]} loading="lazy" decoding="async" /><span className="news-card__credit">{photoCredit(lang, card.photo.credit)}</span><AccentTitle title={card.title} accent={card.accent} /></div>
+    <span className="race-card__stripe" aria-hidden="true" />
+    <div className="race-card__body"><p className="race-card__date">{card.label}</p><p className="race-card__description">{card.text}</p></div>
+  </Link>)}</div>
 }
 function NewsSection({ lang }: Props) {
   return <section className="section news-section"><div className="shell"><header className="section-heading"><p className="eyebrow">{ui(lang, 'Nowości 2027', 'Neu 2027')}</p><h2>{ui(lang, 'Dla debiutantów i najmłodszych', 'Für Einsteiger und die Jüngsten')}</h2></header><NewsCards lang={lang} /></div></section>
