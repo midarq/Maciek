@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { Link, useLocation } from 'react-router'
 import { contact, labels, path } from './data'
 import type { Locale, Localized } from './data'
-import { edition, editionCopy, eventById, events2027, eventDistance, eventPath, highlightedStarts, registrationOpen, say, scheduleFilterOf, schedulePath, signupUrl, startSlot, text, triathlonVariants, variantStart } from './edition'
+import { edition, editionCopy, eventById, events2027, eventDistance, eventPath, highlightedStarts, registrationOpen, say, scheduleFilterOf, scheduleFilters, schedulePath, signupUrl, startSlot, text, triathlonVariants, variantStart } from './edition'
 import type { Event2027, EventId, ScheduleItem, TriathlonVariant } from './edition'
 import { Icon, PageIntro, PageMeta, PartnerGroups } from './components'
 import { srcSet } from './images'
@@ -147,9 +147,9 @@ function Slot({ lang, id }: Props & { id: string }) {
 function Emphasis({ value }: { value: string }) {
   return <>{value.split('**').map((part, index) => index % 2 ? <strong key={index}>{part}</strong> : part)}</>
 }
-function DayNotes({ lang, date }: Props & { date: string }) {
-  const notes = edition.days.find(day => day.date === date)?.notes
-  return notes?.length ? <aside className="schedule-notes" aria-label={ui(lang, 'Informacje dla zawodników', 'Hinweise für Teilnehmer')}><h3>{ui(lang, 'Informacje dla zawodników', 'Hinweise für Teilnehmer')}</h3><ul>{notes.map(note => <li key={note.pl}><Emphasis value={note[lang]} /></li>)}</ul></aside> : null
+function ImportantNotes({ lang }: Props) {
+  const notes = edition.days.flatMap(day => day.notes || [])
+  return notes.length ? <aside className="schedule-notes" aria-labelledby="wazne-informacje"><h2 id="wazne-informacje">{ui(lang, 'Ważne informacje', 'Wichtige Hinweise')}</h2><ul>{notes.map(note => <li key={note.pl}><Emphasis value={note[lang]} /></li>)}</ul></aside> : null
 }
 export function Schedule({ lang, rows }: Props & { rows: ScheduleItem[] }) {
   const days = [...new Set(rows.map(row => row.day))]
@@ -245,30 +245,31 @@ function RunningContent({ lang }: Props) {
 function RunningArchive({ lang }: Props) {
   return <Section title={ui(lang, 'Film z zawodów', 'Wettkampffilm')} eyebrow={ui(lang, 'Archiwum', 'Archiv')}><figure className="archival-video"><video controls playsInline preload="none" poster={localUrl('/assets/img/home-bieg-clean.webp')} aria-label={ui(lang, 'Bieg nad Wądołem — film archiwalny', 'Lauf am Wądół — Archivfilm')}><source src={localUrl(archivalVideo)} type="video/mp4" /><a href={localUrl(archivalVideo)}>{ui(lang, 'Otwórz film', 'Film öffnen')}</a></video><figcaption>{ui(lang, 'Materiał z poprzedniej edycji.', 'Material einer früheren Ausgabe.')}</figcaption></figure></Section>
 }
-// Harmonogram weekendu: sobota po lewej, niedziela po prawej (na telefonie pod sobą). Kolorowy pasek = zawody, starty na tle.
+// Harmonogram weekendu: sobota po lewej, niedziela po prawej (na telefonie pod sobą).
+// Każdy punkt ma delikatne tło w kolorze swoich zawodów, starty są mocniej wyróżnione.
 const weekendStarts = ['1000', '3000', 'bieg', 'biegi-dzieci', ...highlightedStarts]
 const scheduleMinutes = (row: ScheduleItem) => { const match = row.time?.match(/(\d{1,2}):(\d{2})/); return match ? Number(match[1]) * 60 + Number(match[2]) : Infinity }
 const scheduleTime = (row: ScheduleItem, lang: Locale) => row.time?.replace(/^od /, ui(lang, 'od ', 'ab ')).replace(/^do /, ui(lang, 'do ', 'bis ')).replace(/^ok\. /, ui(lang, 'ok. ', 'ca. '))
 function WeekendSchedule({ lang, rows }: Props & { rows: ScheduleItem[] }) {
   const locale = lang === 'pl' ? 'pl-PL' : 'de-DE'
   const days = edition.days.filter(day => rows.some(row => row.day === day.date))
-  return <div className="weekend-schedule" style={{ '--days': days.length } as CSSProperties}>{days.map(day => {
+  return <><ul className="schedule-legend" aria-label={ui(lang, 'Kolory w harmonogramie', 'Farben im Zeitplan')}>{scheduleFilters.map(filter => <li key={filter.id} className={`schedule-tone--${filter.id}`}>{filter.label[lang]}</li>)}</ul>
+  <div className="weekend-schedule" style={{ '--days': days.length } as CSSProperties}>{days.map(day => {
     const date = new Date(`${day.date}T12:00:00`), dayRows = rows.filter(row => row.day === day.date).sort((a, b) => scheduleMinutes(a) - scheduleMinutes(b))
     return <section className="weekend-schedule__day" id={day.date} key={day.date} aria-labelledby={`${day.date}-title`}>
       <h2 className="weekend-schedule__title" id={`${day.date}-title`}><span className="weekend-schedule__weekday">{new Intl.DateTimeFormat(locale, { weekday: 'long' }).format(date)}</span> <span className="weekend-schedule__date">{new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long' }).format(date)}</span></h2>
-      <ol className="weekend-schedule__list">{dayRows.map(row => <li key={row.id} className={`weekend-schedule__row weekend-schedule__row--${scheduleFilterOf(row).id}${weekendStarts.includes(row.id) ? ' is-start' : ''}`}>
+      <ol className="weekend-schedule__list">{dayRows.map(row => <li key={row.id} className={`weekend-schedule__row schedule-tone--${scheduleFilterOf(row).id}${weekendStarts.includes(row.id) ? ' is-start' : ''}`}>
         <span className="weekend-schedule__time">{scheduleTime(row, lang) || <TablePlaceholder lang={lang} />}</span>
         <span className="weekend-schedule__what"><span className="weekend-schedule__name">{row.name[lang]}</span>{row.place && <span className="weekend-schedule__place">{row.place[lang]}</span>}</span>
       </li>)}</ol>
-      <DayNotes lang={lang} date={day.date} />
     </section>
   })}</div>
+  <ImportantNotes lang={lang} /></>
 }
-// Harmonogram całego weekendu: sobota i niedziela obok siebie, pod spodem festyn.
+// Harmonogram całego weekendu. Opis festynu jest na stronie Zawodnik i kibic (#kibice).
 export function Harmonogram2027({ lang }: Props) {
   return <><PageMeta lang={lang} title={ui(lang, 'Harmonogram 2027', 'Zeitplan 2027')} /><PageIntro lang={lang} title={ui(lang, 'Harmonogram weekendu', 'Zeitplan des Wochenendes')} crumb={labels[lang].program} image="/assets/img/weekend-program.jpg" />
     <section className="section weekend-schedule-section"><div className="shell"><WeekendSchedule lang={lang} rows={edition.schedule} /></div></section>
-    <Section title={ui(lang, 'Sobotni festyn', 'Samstagsfest')} eyebrow={ui(lang, 'Sport i spotkanie', 'Sport und Begegnung')}><div className="resource-grid"><section className="info-panel info-panel--blue"><h3>{ui(lang, 'Festyn rodzinny', 'Familienfest')}</h3><p>{editionCopy.party[lang]}</p><Link className="text-link" to={path(lang, kidsRuns.slug)}>{ui(lang, 'Bezpłatne biegi dzieci — zasady i zapisy', 'Kostenlose Kinderläufe — Regeln und Anmeldung')}</Link></section>{reviewContent && <section className="info-panel"><h3>{ui(lang, 'Spotkanie uczestników', 'Treffen für Teilnehmer')}</h3><PendingDetails lang={lang} fields={[text('Miejsce i godzina', 'Ort und Uhrzeit'), text('Uczestnicy i zasady wstępu', 'Teilnehmer und Eintritt'), text('Część festynu czy osobne wydarzenie', 'Teil des Festes oder eigene Veranstaltung')]} />{edition.party.audience && <p>{edition.party.audience}</p>}{edition.party.entryRules && <p>{edition.party.entryRules}</p>}</section>}</div></Section>
   </>
 }
 
@@ -334,7 +335,7 @@ export function Info2027({ lang }: Props) {
     <Section id="pakiety" title={ui(lang, 'Odbiór pakietów', 'Abholung der Startunterlagen')} eyebrow={ui(lang, 'Dla zawodnika · biuro zawodów', 'Für Teilnehmer · Wettkampfbüro')}><div className="resource-grid">{edition.logistics.office.map((paragraph, index) => <section className={`info-panel info-panel--${index ? 'yellow' : 'blue'}`} key={index}><h3>{edition.days[index].name[lang]}</h3>{paragraph ? <p>{paragraph[lang]}</p> : <Missing lang={lang} what={ui(lang, 'miejsce i godziny biura', 'Ort und Öffnungszeiten des Büros')} />}</section>)}</div></Section>
     <Section id="co-zabrac" title={ui(lang, 'Co zabrać na start', 'Was du mitbringen solltest')} eyebrow={ui(lang, 'Dla zawodnika', 'Für Teilnehmer')}><div className="equipment-grid">{events2027.map(event => <section className={`info-panel equipment-card equipment-card--${event.id}`} key={event.id}><h3>{event.name[lang]}</h3><Paragraphs lang={lang} items={edition.resources[event.id].equipment} /></section>)}</div></Section>
     <Section id="dojazd" title={ui(lang, 'Dojazd i parkingi', 'Anreise und Parken')} eyebrow="Lipiany"><Directions lang={lang} /></Section>
-    <Section id="kibice" title={ui(lang, 'Kibicowanie', 'Zuschauen')} eyebrow={ui(lang, 'Dla kibica', 'Für Zuschauer')}><div className="resource-grid"><section className="info-panel"><h3>{ui(lang, 'Punkty kibicowania', 'Zuschauerpunkte')}</h3><Paragraphs lang={lang} items={edition.logistics.spectatorPoints} /></section><section className="info-panel info-panel--green"><h3>{ui(lang, 'Aktywności i festyn', 'Aktivitäten und Fest')}</h3><Paragraphs lang={lang} items={edition.logistics.spectatorActivities} /><Link className="text-link" to={path(lang, kidsRuns.slug)}>{ui(lang, 'Bezpłatne biegi dzieci', 'Kostenlose Kinderläufe')}</Link></section></div><Link className="text-link" to={path(lang, 'harmonogram')}>{ui(lang, 'Kiedy kibicować: harmonogram weekendu', 'Wann zuschauen: Zeitplan des Wochenendes')}</Link></Section>
+    <Section id="kibice" title={ui(lang, 'Kibicowanie', 'Zuschauen')} eyebrow={ui(lang, 'Dla kibica', 'Für Zuschauer')}><div className="resource-grid"><section className="info-panel"><h3>{ui(lang, 'Punkty kibicowania', 'Zuschauerpunkte')}</h3><Paragraphs lang={lang} items={edition.logistics.spectatorPoints} /></section><section className="info-panel info-panel--green"><h3>{ui(lang, 'Aktywności i festyn', 'Aktivitäten und Fest')}</h3><Paragraphs lang={lang} items={edition.logistics.spectatorActivities} /><Link className="text-link" to={path(lang, kidsRuns.slug)}>{ui(lang, 'Bezpłatne biegi dzieci', 'Kostenlose Kinderläufe')}</Link></section>{reviewContent && <section className="info-panel"><h3>{ui(lang, 'Spotkanie uczestników', 'Treffen für Teilnehmer')}</h3><PendingDetails lang={lang} fields={[text('Miejsce i godzina', 'Ort und Uhrzeit'), text('Uczestnicy i zasady wstępu', 'Teilnehmer und Eintritt'), text('Część festynu czy osobne wydarzenie', 'Teil des Festes oder eigene Veranstaltung')]} />{edition.party.audience && <p>{edition.party.audience}</p>}{edition.party.entryRules && <p>{edition.party.entryRules}</p>}</section>}</div><Link className="text-link" to={path(lang, 'harmonogram')}>{ui(lang, 'Kiedy kibicować: harmonogram weekendu', 'Wann zuschauen: Zeitplan des Wochenendes')}</Link></Section>
     <Section id="faq" title={ui(lang, 'Najczęstsze pytania', 'Häufige Fragen')} eyebrow={ui(lang, 'Nowości 2027', 'Neu 2027')}><div className="faq-list">{faq.map(item => <details className="faq-item" key={item.question.pl}><summary>{item.question[lang]}</summary><p>{item.answer[lang]}</p></details>)}</div><div className="section-actions"><Link className="text-link" to={`${path(lang, 'zawody/triathlon-lipiany')}#sprint`}>{ui(lang, 'Mój pierwszy triathlon — Sprint 4:18:4', 'Mein erster Triathlon — Sprint 4:18:4')}</Link><Link className="text-link" to={path(lang, kidsRuns.slug)}>{ui(lang, 'Bezpłatne biegi dzieci', 'Kostenlose Kinderläufe')}</Link></div></Section>
     <Section id="kontakt" title={labels[lang].contact}><div className="contact-strip"><a href={`mailto:${contact.email}`}>{contact.email}</a><a href="tel:+48607602807">{contact.phone}</a><Link className="text-link" to={path(lang, 'kontakt')}>{ui(lang, 'Kontakt z organizatorem', 'Veranstalter kontaktieren')}</Link></div></Section>
   </>
