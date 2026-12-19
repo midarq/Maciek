@@ -1217,7 +1217,9 @@ h4, h5, h6 { font-size: var(--title-sm); }
 .weekend-schedule__weekday { text-transform: capitalize; }
 .weekend-schedule__date { color: var(--muted); font-size: 21px; font-style: normal; font-weight: 600; }
 .weekend-schedule__list { margin: 0; padding: 0; list-style: none; }
-.weekend-schedule .weekend-schedule__row { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 16px; padding: 10px 8px 10px 12px; border-bottom: 1px solid var(--line); border-left: 4px solid var(--c); font-size: 18px; line-height: 1.35; }
+.weekend-schedule .weekend-schedule__row { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 16px; position: relative; padding: 10px 8px 10px 16px; border-bottom: 1px solid var(--line); font-size: 18px; line-height: 1.35; }
+/* Pasek zawodów jako zaokrąglona kreska z odstępem od sąsiednich punktów. */
+.weekend-schedule__row::before { content: ''; position: absolute; top: 7px; bottom: 7px; left: 0; width: 5px; border-radius: 5px; background: var(--c); }
 .weekend-schedule__time { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .weekend-schedule__what { min-width: 0; }
 .weekend-schedule__name { margin-right: 10px; }
