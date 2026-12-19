@@ -88,11 +88,6 @@ const pages: PageSeo[] = [
     description: t(
       `Zostań partnerem Triathlonu Lipiany 2027: promocja marki i współpraca przy sportowym weekendzie ${weekend.pl.replace(' 2027', '')} nad jeziorem Wądół w Lipianach.`,
       `Werden Sie Partner des Triathlon Lipiany 2027: Präsentation Ihrer Marke beim Sportwochenende am ${weekend.de.replace(' 2027', '')} am Wądół-See in Lipiany.`) },
-  { slug: 'zapisy', name: t(labels.pl.signup, labels.de.signup), image: images.start,
-    title: t('Zapisy 2027 — triathlon, Open Water i Bieg nad Wądołem', 'Anmeldung 2027 — Triathlon, Open Water und Lauf am Wądół'),
-    description: t(
-      `Zapisy na zawody sportowego weekendu w Lipianach ${weekend.pl} prowadzi serwis Foxter. Wybierz triathlon, Wądół Open Water lub Bieg nad Wądołem.`,
-      `Die Anmeldung zum Sportwochenende in Lipiany am ${weekend.de} läuft über Foxter. Wähle Triathlon, Wądół Open Water oder den Lauf am Wądół.`) },
   { slug: 'kontakt', name: t(labels.pl.contact, labels.de.contact), image: images.start,
     title: t('Kontakt z organizatorem — Triathlon Lipiany', 'Kontakt zum Veranstalter — Triathlon Lipiany'),
     description: t(

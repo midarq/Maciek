@@ -5,7 +5,7 @@ import { Footer, Header } from './components'
 import { labels, path } from './data'
 import type { Locale } from './data'
 import { events2027 } from './edition'
-import { ContentReviewNotice, Event2027Page, Harmonogram2027, Home2027, Info2027, Partners2027, Registration2027, Rule2027Page, Rules2027 } from './edition-pages'
+import { ContentReviewNotice, Event2027Page, Harmonogram2027, Home2027, Info2027, Partners2027, Rule2027Page, Rules2027 } from './edition-pages'
 import { ContactPage, ContentRoute, MissingPage } from './pages'
 import { ForPartners2027 } from './partner-page'
 import { KidsRuns2027 } from './kids-runs-page'
@@ -30,7 +30,7 @@ const redirects: Record<string, string> = {
   'triathlon-dzieci': 'zawody/triathlon-lipiany#dzieci', 'triathlon-dzieci-i-mlodzikow': 'zawody/triathlon-lipiany#dzieci',
   trasy: 'zawody/triathlon-lipiany', 'plan-sytuacyjny': 'zawody/triathlon-lipiany',
   'opis-imprezy': 'zawody/triathlon-lipiany', 'pakiet-startowy': 'informacje#pakiety', dojazd: 'informacje#dojazd',
-  'dane-konta': 'zapisy',
+  'dane-konta': '#zawody',
   regulaminy: 'zawody/regulaminy', 'regulaminy-puchar': 'zawody/regulaminy', 'bieg-nad-wadolem': 'zawody/bieg-nad-wadolem', 'open-water-13-czerwca-2026': 'zawody/open-water',
   'biegi-dzieci': kidsRuns.slug,
   // Do grudnia 2026: cztery strony programu i osobne strony dla zawodnika, kibica i regulaminów.
@@ -38,6 +38,8 @@ const redirects: Record<string, string> = {
   'dla-zawodnika': 'informacje', 'dla-kibica': 'informacje#kibice',
   // Grudzień 2026: przegląd zawodów to karty na stronie głównej; „Zawody” w menu to lista stron zawodów.
   zawody: '#zawody',
+  // Zapisy są przyciskami na kartach zawodów na stronie głównej (osobna strona zapisów usunięta 19.12.2026).
+  zapisy: '#zawody',
 }
 export default function App() {
   const location = useLocation()
@@ -76,7 +78,6 @@ export default function App() {
   else if (slug === 'informacje') page = <Info2027 lang={lang} />
   else if (slug === 'dla-partnerow') page = <ForPartners2027 lang={lang} />
   else if (slug === kidsRuns.slug) page = <KidsRuns2027 lang={lang} />
-  else if (slug === 'zapisy') page = <Registration2027 lang={lang} />
   // Przed wzorcem starych adresów (łapie on wszystko, co zaczyna się od „regulamin”).
   else if (legalDocument) page = <LegalPage lang={lang} document={legalDocument} />
   // Gotowy regulamin (PDF) zastępuje roboczy szablon; stary adres prowadzi do wykazu.

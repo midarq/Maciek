@@ -40,6 +40,17 @@ export function Brand({ lang }: { lang: Locale }) {
   </Link>
 }
 
+// „Zapisz się” prowadzi do kart zawodów na stronie głównej (#zawody), bo tam są przyciski zapisu; osobnej strony zapisów nie ma.
+// Na stronie głównej tylko przewija do kart (link do tego samego adresu nie przewinąłby ponownie).
+export function SignupJump({ lang, className, onClick }: { lang: Locale; className: string; onClick?: () => void }) {
+  const { pathname } = useLocation()
+  const home = path(lang)
+  return <Link className={className} to={`${home}#zawody`} onClick={event => {
+    onClick?.()
+    if (pathname.replace(/index\.html$/, '') === home) { event.preventDefault(); window.setTimeout(() => document.getElementById('zawody')?.scrollIntoView(), 30) }
+  }}>{labels[lang].signup}</Link>
+}
+
 // Rozwijane menu na komputerze (otwiera się po najechaniu, kliknięciu lub strzałką w dół).
 function Dropdown({ title, items, open, setOpen }: { title: string; items: { label: string; to: string }[]; open: boolean; setOpen: (value: boolean) => void }) {
   const { pathname } = useLocation()
@@ -105,8 +116,7 @@ export function Header({ lang, slug }: { lang: Locale; slug: string }) {
         <div className="header__actions">
           <div className="header__languages">{language}</div>
           <button className="icon-button burger" type="button" onClick={() => setMobile(true)} aria-label={t.menu} aria-expanded={mobile} aria-controls="mobile-menu"><Icon name="menu" /></button>
-          {/* Na stronie zapisów przycisk prowadziłby do tej samej strony. */}
-          {slug !== 'zapisy' && <Link className="button header__signup" to={path(lang, 'zapisy')}>{t.signup}</Link>}
+          <SignupJump lang={lang} className="button header__signup" />
           <FacebookLink lang={lang} className="header__social" />
         </div>
       </div>
@@ -117,7 +127,7 @@ export function Header({ lang, slug }: { lang: Locale; slug: string }) {
         <Link to={path(lang)}>{t.home}</Link>
         {items.map(item => item.slug === 'zawody' ? <details key={item.slug}><summary>{item.label}<Icon name="chevron" /></summary><div>{eventItems.map(event => <Link key={event.to} to={event.to} aria-current={path(lang, slug) === event.to ? 'page' : undefined}>{event.label}</Link>)}</div></details> : <Link key={item.slug} to={path(lang, item.slug)} aria-current={section === item.slug ? 'page' : undefined}>{item.label}</Link>)}
       </nav>
-      <div className="mobile-menu__bottom">{language}<div className="mobile-menu__end">{slug !== 'zapisy' && <Link className="button" to={path(lang, 'zapisy')}>{t.signup}</Link>}<FacebookLink lang={lang} /></div></div>
+      <div className="mobile-menu__bottom">{language}<div className="mobile-menu__end"><SignupJump lang={lang} className="button" onClick={() => setMobile(false)} /><FacebookLink lang={lang} /></div></div>
     </dialog>
   </>
 }

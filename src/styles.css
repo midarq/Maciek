@@ -385,10 +385,6 @@ h4, h5, h6 { font-size: var(--title-sm); }
 .race-card--bieg { --race-hover: #93d44f; }
 .race-card a.event-signup { color: var(--race-ink); background: var(--race-color); }
 .race-card a.event-signup:hover, .race-card a.event-signup:focus-visible { color: var(--race-ink); background: var(--race-hover); }
-.registration-grid { grid-template-columns: repeat(2,minmax(0,1fr)); max-width: 1150px; margin-inline: auto; gap: 28px; }
-.registration-grid .race-card__image { aspect-ratio: 16/10; }
-.registration-grid .race-card__image img { object-position: 50% 30%; }
-.registration-grid .race-card__description { min-height: 3.3em; }
 .edition-prose { max-width: 76ch; line-height: var(--line-body); margin-block: 20px; color: var(--muted); }
 .weekend-overview { background: var(--white); padding-block: 40px; }
 .weekend-overview__heading { margin-bottom: 24px; }
@@ -527,7 +523,7 @@ h4, h5, h6 { font-size: var(--title-sm); }
   .edition-race-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width:767px) {
-  .edition-race-grid, .registration-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .edition-race-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
   .resource-grid, .water-distances, .rules-list { grid-template-columns: 1fr; gap: 18px; }
   .distance-grid { gap: 10px; }
   .distance-grid > div { padding: 14px 10px; }
@@ -606,7 +602,6 @@ h4, h5, h6 { font-size: var(--title-sm); }
   .home-hero__image { object-position: 50% 25%; }
   .home-hero__location { bottom: 14px; }
   .race-card__image img { object-position: 50% 25%; }
-  .registration-grid .race-card__image { aspect-ratio: 3/2; }
   .race-card .race-card__title { left: 12px; right: 10px; bottom: 12px; }
   .race-card__stripe { flex-basis: 4px; height: 4px; }
   .race-card__body { padding: 12px; }
@@ -1049,11 +1044,17 @@ h4, h5, h6 { font-size: var(--title-sm); }
 .first-triathlon-note a { color: var(--blue); font-weight: 600; }
 
 .news-section { padding-block: 48px; }
-.news-grid, .registration-extras { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
-.registration-extras { max-width: 1150px; margin: 40px auto 0; }
+.news-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
 .news-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 28px 28px 30px; border-top: 5px solid var(--blue); border-radius: 6px; background: var(--white); box-shadow: 0 0 0 1px #112b3714; }
 .news-card--first { border-top-color: var(--yellow); }
 .news-card--kids { border-top-color: var(--green); }
+/* Zdjęcie na górze karty (debiutant, dzieci z medalami): na całą szerokość, kolorowy pasek karty pod zdjęciem. */
+.news-card:has(.news-card__photo) { padding-top: 0; border-top: 0; overflow: hidden; }
+.news-card__photo { position: relative; align-self: stretch; margin: 0 -28px 24px; border-bottom: 5px solid var(--blue); }
+.news-card--first .news-card__photo { border-bottom-color: var(--yellow); }
+.news-card--kids .news-card__photo { border-bottom-color: var(--green); }
+.news-card__photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.news-card__photo figcaption { position: absolute; bottom: 8px; left: 12px; color: #fff; font-size: 13px; font-weight: 600; text-shadow: 0 1px 4px #000c; }
 .news-card .eyebrow { margin-bottom: 10px; color: var(--muted); }
 .news-card h2, .news-card h3 { margin: 0 0 12px; font-size: var(--title-md); font-style: italic; line-height: 1.15; }
 .subpage .news-card h2 { font-size: 26px; }
@@ -1116,9 +1117,10 @@ h4, h5, h6 { font-size: var(--title-sm); }
 
 @media (max-width: 767px) {
   .news-section { padding-block: 32px; }
-  .news-grid, .registration-extras { grid-template-columns: 1fr; gap: 16px; }
-  .registration-extras, .foxter-notice { margin-top: 28px; }
+  .news-grid { grid-template-columns: 1fr; gap: 16px; }
+  .foxter-notice { margin-top: 28px; }
   .news-card { padding: 22px 20px 24px; }
+  .news-card__photo { margin-inline: -20px; }
   .first-triathlon-panel { margin-inline: calc(var(--gutter) * -1); padding: 28px var(--gutter) 37px; border-radius: 0; }
   .subpage .first-triathlon-panel h3 { font-size: 27px; }
   .subpage .first-triathlon-panel p { font-size: 17px; }
