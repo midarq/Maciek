@@ -114,7 +114,7 @@ export const ruleFacts: Record<string, RuleFact[]> = {
     { label: label.entry, value: t('dziecko zgłasza rodzic lub opiekun prawny; przez cały czas wydarzenia na terenie imprezy jest rodzic, opiekun prawny lub pisemnie upoważniona osoba pełnoletnia', 'die Anmeldung erfolgt durch ein Elternteil oder eine erziehungsberechtigte Person; während der gesamten Veranstaltung ist ein Elternteil, eine erziehungsberechtigte oder eine schriftlich bevollmächtigte volljährige Person auf dem Gelände') },
     { label: label.capacity, value: t('150 dzieci łącznie', 'insgesamt 150 Kinder') },
     fee('bezpłatnie', 'kostenlos'),
-    { label: label.deadline, value: t('formularz internetowy do 9 czerwca 2027 lub do wyczerpania miejsc; na miejscu 12 czerwca w godz. 15:00–16:30, w miarę wolnych miejsc', 'Online-Formular bis 9. Juni 2027 oder bis alle Plätze vergeben sind; vor Ort am 12. Juni von 15:00 bis 16:30 Uhr bei freien Plätzen') },
+    { label: label.deadline, value: t('formularz internetowy do 6 czerwca 2027 lub do wyczerpania miejsc; na miejscu 12 czerwca w godz. 15:00–16:30, w miarę wolnych miejsc', 'Online-Formular bis 6. Juni 2027 oder bis alle Plätze vergeben sind; vor Ort am 12. Juni von 15:00 bis 16:30 Uhr bei freien Plätzen') },
     { label: label.classification, value: t('bez pomiaru czasu i klasyfikacji miejsc; medal dla każdego, kto ukończy bieg', 'ohne Zeitmessung und Platzierung; Medaille für alle im Ziel') },
   ],
 }
