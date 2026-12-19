@@ -1041,6 +1041,14 @@ h4, h5, h6 { font-size: var(--title-sm); }
 .subpage .first-triathlon-panel .text-link { min-height: 44px; color: #9fd0f5; }
 .subpage .first-triathlon-panel .missing { color: #c9d3da; }
 .first-triathlon-panel :focus-visible { outline-color: #fff; }
+.first-triathlon-panel { display: flow-root; }
+.first-triathlon-panel__photo { float: right; width: min(46%, 400px); margin: 6px 0 20px 32px; }
+.first-triathlon-panel__photo img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.first-triathlon-panel__photo figcaption { margin-top: 8px; color: #c9d3da; font-size: 14px; }
+.first-triathlon-panel__rules { clear: both; }
+@media (max-width: 767px) {
+  .first-triathlon-panel__photo { float: none; width: auto; margin: 0 0 24px; }
+}
 .first-triathlon-note { max-width: 72ch; margin: 24px 0 0; padding: 14px 18px; border-left: 3px solid var(--yellow); background: rgba(253, 184, 19, .12); }
 .subpage .first-triathlon-note { font-size: 16px; }
 .first-triathlon-note a { color: var(--blue); font-weight: 600; }

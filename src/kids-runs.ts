@@ -63,12 +63,12 @@ export const kidsRuns = {
   ],
   gifts: t('Upominki od partnerów wydarzenia są możliwe, ale nie są gwarantowanym elementem udziału.', 'Kleine Geschenke von Partnern sind möglich, aber kein garantierter Teil der Teilnahme.'),
   sunday: t('Szukasz zawodów z pływaniem i rowerem? W niedzielę odbywa się osobny, płatny Triathlon dzieci i młodzieży z własnym regulaminem i zapisami.', 'Du suchst einen Wettkampf mit Schwimmen und Radfahren? Am Sonntag findet ein separater, kostenpflichtiger Kinder- und Jugendtriathlon mit eigenem Reglement und eigener Anmeldung statt.'),
-  // Autentyczne zdjęcia z niedzielnego triathlonu dzieci w poprzednich edycjach
-  // (Dulny Foto, znak wodny zachowany). W projekcie nie ma zdjęć wspólnego
-  // finiszu dwóch chłopców ani dzieci z medalami — po ich otrzymaniu podmień tutaj.
+  // Autentyczne zdjęcia z zawodów dzieci w poprzednich edycjach, wybrane według
+  // instrukcji A2: wspólny finisz dwóch chłopców (Piotr Krawczuk) i dzieci
+  // z medalami (Dulny Foto). Znaki wodne fotografów zostają na zdjęciach.
   photos: {
-    hero: { src: '/assets/img/tresc/289756765_567891228038893_7545871383586429753_n.jpg', small: '/assets/img/tresc/289756765_567891228038893_7545871383586429753_n-w800.jpg', width: 1400, height: 934, credit: 'Dulny Foto', alt: t('Chłopiec biegnie z numerem startowym podczas zawodów dzieci w Lipianach', 'Ein Junge mit Startnummer läuft beim Kinderwettkampf in Lipiany') },
-    finish: { src: '/assets/img/tresc/204081236_336180644543287_7978598250422807399_n.jpg', small: '/assets/img/tresc/204081236_336180644543287_7978598250422807399_n-w800.jpg', width: 1400, height: 934, credit: 'Dulny Foto', alt: t('Młody zawodnik biegnie po niebieskim dywanie, kibice biją brawo', 'Ein junger Teilnehmer läuft über den blauen Teppich, Zuschauer applaudieren') },
+    hero: { src: '/assets/img/tresc/biegi-dzieci-wspolny-finisz.jpg', width: 1280, height: 853, credit: 'Piotr Krawczuk', alt: t('Dwóch chłopców z numerami startowymi biegnie razem do mety, jeden obejmuje drugiego', 'Zwei Jungen mit Startnummern laufen gemeinsam ins Ziel, einer legt dem anderen den Arm um die Schulter') },
+    finish: { src: '/assets/img/tresc/biegi-dzieci-medale.jpg', width: 1280, height: 854, credit: 'Dulny Foto', alt: t('Trzy dziewczynki na mecie pokazują medale i unoszą kciuki', 'Drei Mädchen zeigen im Ziel ihre Medaillen und heben den Daumen') },
   },
   photoNote: t('Zdjęcia z zawodów dzieci w poprzednich edycjach.', 'Fotos von Kinderwettkämpfen früherer Ausgaben.'),
 }
@@ -78,6 +78,7 @@ export const kidsRuns = {
 // V pkt 3–4, VI pkt 8–9).
 export const firstTriathlon = {
   eyebrow: t('Mój pierwszy triathlon', 'Mein erster Triathlon'),
+  photo: { src: '/assets/img/tresc/sprint-debiutant.jpg', width: 1280, height: 854, credit: 'Dulny Foto', alt: t('Triathlonista na trasie biegowej w Lipianach rozkłada ręce z radości', 'Ein Triathlet breitet auf der Laufstrecke in Lipiany vor Freude die Arme aus') },
   title: t('Twój pierwszy triathlon?', 'Dein erster Triathlon?'),
   paragraphs: [
     t('Każdy kiedyś zaczynał. Może właśnie w Lipianach rozpocznie się Twoja triathlonowa przygoda?', 'Jeder hat einmal angefangen. Vielleicht beginnt dein Triathlon-Abenteuer genau in Lipiany?'),

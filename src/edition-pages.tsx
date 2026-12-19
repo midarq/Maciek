@@ -11,6 +11,7 @@ import { archivedSitePlan, archivalVideo, arrivalLater, childrenWaves, confirmat
 import type { RouteMap, RuleDocument } from './details'
 import { RuleDocumentArticle, RulesDirectory, RulesFor } from './rules'
 import { faq, firstTriathlon, kidsRuns } from './kids-runs'
+import { photoCredit } from './partner-offer'
 
 type Props = { lang: Locale }
 const ui = say
@@ -43,6 +44,7 @@ function ArchivalSitePlan({ lang }: Props) {
 function FirstTriathlon({ lang }: Props) {
   const copy = firstTriathlon, sprintRules = ruleDocuments.find(document => document.id === 'sprint')
   return <aside className="first-triathlon-panel" id="moj-pierwszy-triathlon" aria-labelledby="moj-pierwszy-triathlon-title">
+    <figure className="first-triathlon-panel__photo"><img src={localUrl(copy.photo.src)} srcSet={srcSet(copy.photo.src)} sizes="(max-width: 767px) calc(100vw - 40px), 400px" width={copy.photo.width} height={copy.photo.height} alt={copy.photo.alt[lang]} loading="lazy" decoding="async" /><figcaption>{photoCredit(lang, copy.photo.credit)}</figcaption></figure>
     <p className="eyebrow">{copy.eyebrow[lang]}</p>
     <h3 id="moj-pierwszy-triathlon-title">{copy.title[lang]}</h3>
     <div className="prose-stack">{copy.paragraphs.map(paragraph => <p key={paragraph.pl}>{paragraph[lang]}</p>)}</div>

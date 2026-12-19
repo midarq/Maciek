@@ -31,6 +31,9 @@ PHOTOS = [
     '/assets/img/tresc/290691924_571654034329279_7826286303397459888_n.jpg',
     '/assets/img/weekend-program.jpg',
     '/assets/img/weekend-spectators.jpg',
+    '/assets/img/tresc/biegi-dzieci-wspolny-finisz.jpg',
+    '/assets/img/tresc/biegi-dzieci-medale.jpg',
+    '/assets/img/tresc/sprint-debiutant.jpg',
 ]
 PHOTO_WIDTHS = [480, 800, 1200, 1600]
 

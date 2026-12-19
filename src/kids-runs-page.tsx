@@ -5,6 +5,7 @@ import { edition, say } from './edition'
 import { Icon, PageIntro, PageMeta } from './components'
 import { Schedule, Section, SignupLink } from './edition-pages'
 import { kidsRuns } from './kids-runs'
+import { srcSet } from './images'
 import { photoCredit } from './partner-offer'
 import { RulesFor } from './rules'
 import { localUrl } from './urls'
@@ -26,7 +27,7 @@ export function KidsRuns2027({ lang }: Props) {
   return <>
     <PageMeta lang={lang} title={kidsRuns.fullName[lang]} description={kidsRuns.description[lang]} />
     <PageIntro lang={lang} crumb={kidsRuns.name[lang]} eyebrow={kidsRuns.eyebrow[lang]} title={kidsRuns.title[lang]} lead={kidsRuns.lead[lang]} tone="biegi-dzieci"
-      image={photos.hero.src} imageSmall={photos.hero.small} imageAlt={photos.hero.alt[lang]} credit={photoCredit(lang, photos.hero.credit)} />
+      image={photos.hero.src} imageAlt={photos.hero.alt[lang]} credit={photoCredit(lang, photos.hero.credit)} />
 
     <section className="section kids-highlight" aria-label={say(lang, 'Najważniejsze informacje', 'Das Wichtigste')}>
       <div className="shell"><div className="kids-highlight__box">
@@ -39,7 +40,7 @@ export function KidsRuns2027({ lang }: Props) {
     <section className="section partner-feature kids-feature" aria-labelledby="biegi-dzieci-o-biegach">
       <div className="shell partner-feature__inner">
         <figure className="partner-photo">
-          <img src={localUrl(photos.finish.src)} srcSet={`${localUrl(photos.finish.small)} 800w, ${localUrl(photos.finish.src)} ${photos.finish.width}w`} sizes="(max-width: 767px) calc(100vw - 32px), 520px" width={photos.finish.width} height={photos.finish.height} alt={photos.finish.alt[lang]} loading="lazy" decoding="async" />
+          <img src={localUrl(photos.finish.src)} srcSet={srcSet(photos.finish.src)} sizes="(max-width: 767px) calc(100vw - 32px), 520px" width={photos.finish.width} height={photos.finish.height} alt={photos.finish.alt[lang]} loading="lazy" decoding="async" />
           <span className="discipline-stripe" aria-hidden="true"><span /><span /><span /></span>
           <figcaption>{kidsRuns.photoNote[lang]} {photoCredit(lang, photos.finish.credit)}</figcaption>
         </figure>
