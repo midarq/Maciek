@@ -1226,6 +1226,9 @@ h4, h5, h6 { font-size: var(--title-sm); }
 .weekend-schedule__place { color: var(--muted); font-size: 15px; font-weight: 400; }
 /* Starty: ten sam krój i rozmiar, tylko półgruby (600), żeby nie wyglądały jak inna czcionka. */
 .weekend-schedule__row.is-start .weekend-schedule__name { font-weight: 600; color: var(--ink); }
+/* Starty w ramce w kolorze zawodów (ramka zastępuje kreskę). */
+.weekend-schedule .weekend-schedule__row.is-start { margin: 6px 0; padding: 12px 8px 12px 14px; border: 2px solid var(--c); border-radius: 8px; background: var(--white); box-shadow: 0 2px 10px rgba(9, 27, 40, .08); }
+.weekend-schedule__row.is-start::before { display: none; }
 .weekend-schedule-section .schedule-notes { margin-top: 48px; }
 .subpage .weekend-schedule-section .schedule-notes h2 { margin: 0 0 12px; font-size: 26px; }
 .subpage .weekend-schedule-section .schedule-notes li { font-size: 17px; }
