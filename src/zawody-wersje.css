@@ -1,0 +1,34 @@
+/* ROBOCZE (20.12): wersje wspólnego schematu stron zawodów (src/zawody-wersje.tsx). Plik znika po wyborze. */
+.look-switch { margin-block: 16px 0; padding: 12px 16px; border: 2px dashed #e0a100; border-radius: 8px; background: #fffaf0; }
+.look-switch__label { margin: 0 0 6px; color: #7a5600; font-size: 15px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.look-switch__row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.look-switch__row span { min-width: 80px; color: var(--muted); font-size: 15px; font-weight: 600; }
+.look-switch__row a { display: inline-flex; align-items: center; min-height: 38px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); font-size: 16px; font-weight: 600; text-decoration: none; }
+.look-switch__row a[aria-current="true"] { border-color: var(--navy); background: var(--navy); color: #fff; }
+
+/* Pusta mapa trasy: ten sam kształt co mapy triathlonu, dopóki organizator nie przyśle prawdziwej. */
+.route-placeholder { display: grid; place-content: center; justify-items: center; gap: 6px; width: 100%; max-width: 760px; aspect-ratio: 1169 / 826; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); background: #fff repeating-linear-gradient(135deg, transparent 0 14px, #091b2808 14px 15px); text-align: center; }
+.route-placeholder .icon { width: 34px; height: 34px; color: var(--green); }
+.route-placeholder strong { color: var(--ink); font-size: 22px; font-style: italic; }
+.route-placeholder span { font-size: 15px; }
+.route-placeholder__text { margin-top: 16px; }
+.route-placeholder--dark { position: absolute; inset: 0; max-width: none; aspect-ratio: auto; padding-bottom: 70px; border: 0; border-radius: 0; color: #c9d3da; background: var(--navy) repeating-linear-gradient(135deg, transparent 0 14px, #ffffff0a 14px 15px); }
+.route-placeholder--dark strong { color: #fff; }
+
+/* Wersja 2: ramka z biegów dzieci w kolorze biegu. */
+.kids-highlight__box.version-box--bieg > .discipline-stripe span { background: var(--green); }
+.version-box--bieg .signup-note { margin-top: 12px; color: #c9d3da; }
+.subpage .version-box { padding-top: 40px; }
+
+/* Wersja 3: karta dystansu z mapą zamiast zdjęcia, obok zasady. */
+.version-distances__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 48px; align-items: start; }
+.version-distance:hover { transform: none; }
+.version-distance__map .race-card__title { z-index: 2; }
+.version-distances__facts h2 { margin: 0 0 12px; }
+
+.version-bottom .audience-grid { margin-top: 8px; }
+
+@media (max-width: 767px) {
+  .version-distances__grid { grid-template-columns: 1fr; gap: 28px; }
+}
+.version-bottom .audience-card { --info-color: var(--green); }

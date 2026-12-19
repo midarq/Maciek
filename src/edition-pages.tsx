@@ -12,6 +12,7 @@ import type { RouteMap, RuleDocument } from './details'
 import { RuleDocumentArticle, RulesDirectory, RulesFor } from './rules'
 import { faq, firstTriathlon, kidsRuns } from './kids-runs'
 import { photoCredit } from './partner-offer'
+import { EventVersionPage, eventVersions } from './zawody-wersje'
 
 type Props = { lang: Locale }
 const ui = say
@@ -78,7 +79,7 @@ export function SignupLink({ lang, url, label, compact = false, open = true, eve
 export function SignupButton({ lang, event, variant, label, compact = false }: Props & { event: EventId; variant?: string; label?: string; compact?: boolean }) {
   return <SignupLink lang={lang} url={signupUrl(event, variant)} label={label} compact={compact} open={registrationOpen(event)} event={event} variant={variant} />
 }
-function FoxterNote({ lang }: Props) {
+export function FoxterNote({ lang }: Props) {
   return <p className="signup-note">{ui(lang, 'Zapisy prowadzi Foxter Sport — przejdziesz do serwisu foxter-sport.pl.', 'Die Anmeldung läuft über Foxter Sport — du wechselst zu foxter-sport.pl.')}</p>
 }
 function CardTitle({ lang, event }: Props & { event: Event2027 }) {
@@ -127,7 +128,7 @@ export function Home2027({ lang }: Props) {
   </>
 }
 // Tytuł na zdjęciu karty z wyróżnionym fragmentem, wspólny dla kart ze zdjęciem na głównej.
-function AccentTitle({ title, accent }: { title: string; accent: string }) {
+export function AccentTitle({ title, accent }: { title: string; accent: string }) {
   const start = title.indexOf(accent)
   if (start < 0) return <h3 className="race-card__title">{title}</h3>
   return <h3 className="race-card__title">{title.slice(0, start)}<span className="race-card__title-accent">{accent}</span>{title.slice(start + accent.length)}</h3>
@@ -183,7 +184,11 @@ function Preparation({ lang, event, documents = true }: Props & { event: EventId
   return <Section title={ui(lang, 'Przed startem', 'Vor dem Start')}><Resources lang={lang} event={event} maps={false} route={false} documents={documents} facts /><Link className="text-link" to={`${path(lang, 'informacje')}#pakiety`}>{ui(lang, 'Odbiór pakietów, dojazd i przygotowanie do startu', 'Startunterlagen, Anreise und Vorbereitung')}</Link></Section>
 }
 export function Event2027Page({ lang, event }: Props & { event: Event2027 }) {
-  return <><PageMeta lang={lang} title={`${event.name[lang]} 2027`} description={event.description[lang]} /><EventHero lang={lang} event={event} />{event.id === 'triathlon' ? <TriathlonContent lang={lang} /> : <>{event.id === 'open-water' ? <OpenWaterContent lang={lang} /> : <RunningContent lang={lang} />}<Preparation lang={lang} event={event.id} />{event.id === 'bieg' && <RunningArchive lang={lang} />}</>}</>
+  // ROBOCZE (20.12): ?wersja=1…3 na Biegu nad Wądołem pokazuje wersje wspólnego schematu stron zawodów (src/zawody-wersje.tsx).
+  const [params] = useSearchParams(), version = event.id === 'bieg' ? eventVersions.find(([id]) => id === params.get('wersja'))?.[0] : undefined
+  const preview = event.id === 'bieg' && <div className="shell"><div className="look-switch"><p className="look-switch__label">Podgląd roboczy — wspólny schemat stron zawodów</p><div className="look-switch__row"><span>Wersja:</span><Link to="?" replace aria-current={!version}>Obecna</Link>{eventVersions.map(([id, label]) => <Link key={id} to={`?wersja=${id}`} replace aria-current={version === id}>{id}. {label}</Link>)}</div></div></div>
+  if (version) return <><PageMeta lang={lang} title={`${event.name[lang]} 2027`} description={event.description[lang]} />{preview}<EventVersionPage lang={lang} version={version} /></>
+  return <><PageMeta lang={lang} title={`${event.name[lang]} 2027`} description={event.description[lang]} />{preview}<EventHero lang={lang} event={event} />{event.id === 'triathlon' ? <TriathlonContent lang={lang} /> : <>{event.id === 'open-water' ? <OpenWaterContent lang={lang} /> : <RunningContent lang={lang} />}<Preparation lang={lang} event={event.id} />{event.id === 'bieg' && <RunningArchive lang={lang} />}</>}</>
 }
 function VariantPanel({ lang, id, title, distance, open, onToggle, children }: Props & {
   id: TriathlonVariant; title: string; distance: string; open: boolean; onToggle: () => void; children: ReactNode
@@ -243,7 +248,7 @@ function RunningContent({ lang }: Props) {
   const data = edition.resources.bieg
   return <><Section title={ui(lang, 'Trasa i start', 'Strecke und Start')}><div className="resource-grid"><div><p>{data.routeDescription?.[lang] || <Missing lang={lang} />}</p><p className="edition-prose">{edition.running.memorial || editionCopy.memorial[lang]}</p><PendingDetails lang={lang} fields={[text('Mapa trasy', 'Streckenkarte')]} /></div><div><Slot lang={lang} id="bieg" /><Facts rows={[{ label: ui(lang, 'Dystans', 'Distanz'), value: edition.running.distance || <TablePlaceholder lang={lang} /> }, { label: ui(lang, 'Start i meta', 'Start und Ziel'), value: data.startPlace?.[lang] || <TablePlaceholder lang={lang} /> }]} /></div></div></Section></>
 }
-function RunningArchive({ lang }: Props) {
+export function RunningArchive({ lang }: Props) {
   return <Section title={ui(lang, 'Film z zawodów', 'Wettkampffilm')} eyebrow={ui(lang, 'Archiwum', 'Archiv')}><figure className="archival-video"><video controls playsInline preload="none" poster={localUrl('/assets/img/home-bieg-clean.webp')} aria-label={ui(lang, 'Bieg nad Wądołem — film archiwalny', 'Lauf am Wądół — Archivfilm')}><source src={localUrl(archivalVideo)} type="video/mp4" /><a href={localUrl(archivalVideo)}>{ui(lang, 'Otwórz film', 'Film öffnen')}</a></video><figcaption>{ui(lang, 'Materiał z poprzedniej edycji.', 'Material einer früheren Ausgabe.')}</figcaption></figure></Section>
 }
 // Harmonogram weekendu: sobota po lewej, niedziela po prawej (na telefonie pod sobą).
