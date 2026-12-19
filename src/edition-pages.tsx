@@ -7,7 +7,7 @@ import type { Event2027, EventId, ScheduleFilter, ScheduleItem, TriathlonVariant
 import { Icon, PageIntro, PageMeta, PartnerGroups, SignupJump } from './components'
 import { srcSet } from './images'
 import { localUrl } from './urls'
-import { archivedSitePlan, archivalVideo, arrivalLater, childrenWaves, confirmations, reviewContent, routeLaps, ruleDocuments, showDetail } from './details'
+import { archivedSitePlan, arrivalLater, childrenWaves, confirmations, reviewContent, routeLaps, ruleDocuments, showDetail } from './details'
 import type { RouteMap, RuleDocument } from './details'
 import { RuleDocumentArticle, RulesDirectory, RulesFor } from './rules'
 import { faq, firstTriathlon, kidsRuns } from './kids-runs'
@@ -189,7 +189,7 @@ export function Event2027Page({ lang, event }: Props & { event: Event2027 }) {
   return <><PageMeta lang={lang} title={`${event.name[lang]} 2027`} description={event.description[lang]} />{event.id === 'bieg' ? <RunPage lang={lang} event={event} /> : <><EventHero lang={lang} event={event} />{event.id === 'triathlon' ? <TriathlonContent lang={lang} /> : <><OpenWaterContent lang={lang} /><Preparation lang={lang} event={event.id} /></>}</>}</>
 }
 // Wspólny schemat stron zawodów (wybrany 20.12.2026, na razie bieg; Open Water i triathlon dojdą):
-// zdjęcie z zapisem → Zasady → Trasa (mapa albo pusta mapa) → Pakiet startowy → (film) → na dole regulamin i harmonogram przefiltrowany na te zawody.
+// zdjęcie z zapisem → Zasady → Trasa (mapa albo pusta mapa) → Pakiet startowy → na dole regulamin i harmonogram przefiltrowany na te zawody.
 function EventRules({ lang, rows, facts }: Props & { rows: { label: string; value: ReactNode }[]; facts: RuleFact[] }) {
   return <Section id="zasady" title={ui(lang, 'Zasady', 'Regeln')}><Facts rows={[...rows, ...facts.map(fact => ({ label: fact.label[lang], value: fact.value[lang] }))]} /></Section>
 }
@@ -220,7 +220,7 @@ function RunPage({ lang, event }: Props & { event: Event2027 }) {
       { label: ui(lang, 'Dystans', 'Distanz'), value: eventDistance(event, lang) || <TablePlaceholder lang={lang} /> },
       { label: ui(lang, 'Start i meta', 'Start und Ziel'), value: place || <TablePlaceholder lang={lang} /> },
     ]} />
-    <EventRoute lang={lang} event="bieg" /><EventPackage lang={lang} event="bieg" /><RunningArchive lang={lang} /><EventLinks lang={lang} event="bieg" filter="bieg-nad-wadolem" /></>
+    <EventRoute lang={lang} event="bieg" /><EventPackage lang={lang} event="bieg" /><EventLinks lang={lang} event="bieg" filter="bieg-nad-wadolem" /></>
 }
 function VariantPanel({ lang, id, title, distance, open, onToggle, children }: Props & {
   id: TriathlonVariant; title: string; distance: string; open: boolean; onToggle: () => void; children: ReactNode
@@ -275,9 +275,6 @@ function TriathlonContent({ lang }: Props) {
 function OpenWaterContent({ lang }: Props) {
   const data = edition.resources['open-water']
   return <><Section title={ui(lang, 'Trasa i sprzęt', 'Strecke und Ausrüstung')}><div className="resource-grid"><div><p>{data.routeDescription?.[lang] || <Missing lang={lang} />}</p>{data.startPlace && <p className="location-line">{data.startPlace[lang]}</p>}</div><div className="info-panel"><h3>{ui(lang, 'Co zabrać', 'Was mitnehmen')}</h3><Paragraphs lang={lang} items={data.equipment} /></div></div>{!edition.openWaterDistancesConfirmed && <Unconfirmed lang={lang} what={ui(lang, 'program 2027 przewiduje 1000 m i 3000 m; poprzednia edycja miała 1000 m i 5000 m', 'Das Programm 2027 sieht 1000 m und 3000 m vor; die letzte Ausgabe hatte 1000 m und 5000 m')} />}</Section><Section title={ui(lang, 'Dystanse', 'Distanzen')}><div className="water-distances">{edition.openWaterDistances.map(distance => <section className="distance-option" id={`dystans-${distance}`} key={distance}><h3>{distance} m</h3><p>{distance === '1000' ? ui(lang, 'Krótszy z dwóch dystansów pływackich.', 'Die kürzere der beiden Schwimmdistanzen.') : ui(lang, 'Dłuższe wyzwanie na wodach otwartych.', 'Die längere Freiwasser-Herausforderung.')}</p><Slot lang={lang} id={distance} /><WaterRoute lang={lang} distance={distance} /><SignupButton compact lang={lang} event="open-water" variant={distance} /></section>)}</div></Section></>
-}
-function RunningArchive({ lang }: Props) {
-  return <Section title={ui(lang, 'Film z zawodów', 'Wettkampffilm')} eyebrow={ui(lang, 'Archiwum', 'Archiv')}><figure className="archival-video"><video controls playsInline preload="none" poster={localUrl('/assets/img/home-bieg-clean.webp')} aria-label={ui(lang, 'Bieg nad Wądołem — film archiwalny', 'Lauf am Wądół — Archivfilm')}><source src={localUrl(archivalVideo)} type="video/mp4" /><a href={localUrl(archivalVideo)}>{ui(lang, 'Otwórz film', 'Film öffnen')}</a></video><figcaption>{ui(lang, 'Materiał z poprzedniej edycji.', 'Material einer früheren Ausgabe.')}</figcaption></figure></Section>
 }
 // Harmonogram weekendu: sobota po lewej, niedziela po prawej (na telefonie pod sobą).
 // Zwarta lista: pionowy pasek w kolorze zawodów, miejsce na szaro obok nazwy (bez „, Lipiany”), starty pogrubione.

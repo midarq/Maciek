@@ -195,5 +195,4 @@ export const ruleDocuments: RuleDocument[] = [
 // Wszystkie regulaminy w jednym pliku (01–08, z zakładkami) — tworzy go generuj_pdf.py.
 export const rulesBundleUrl = '/assets/pdf/regulaminy-2027/regulaminy-2027-komplet.pdf'
 
-export const archivalVideo = '/assets/bieg-nad-wadolem-archiwum.mp4'
 export const archivedSitePlan = '/assets/img/tresc/plan-sytuacyjny.jpg'
