@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { Link, useLocation } from 'react-router'
 import { contact, labels, path } from './data'
 import type { Locale, Localized } from './data'
-import { edition, editionCopy, eventById, events2027, eventDistance, eventPath, highlightedStarts, registrationOpen, say, scheduleFilterOf, scheduleFilters, schedulePath, signupUrl, startSlot, text, triathlonVariants, variantStart } from './edition'
+import { edition, editionCopy, eventById, events2027, eventDistance, eventPath, highlightedStarts, registrationOpen, say, scheduleFilterOf, schedulePath, signupUrl, startSlot, text, triathlonVariants, variantStart } from './edition'
 import type { Event2027, EventId, ScheduleItem, TriathlonVariant } from './edition'
 import { Icon, PageIntro, PageMeta, PartnerGroups } from './components'
 import { srcSet } from './images'
@@ -246,21 +246,20 @@ function RunningArchive({ lang }: Props) {
   return <Section title={ui(lang, 'Film z zawodów', 'Wettkampffilm')} eyebrow={ui(lang, 'Archiwum', 'Archiv')}><figure className="archival-video"><video controls playsInline preload="none" poster={localUrl('/assets/img/home-bieg-clean.webp')} aria-label={ui(lang, 'Bieg nad Wądołem — film archiwalny', 'Lauf am Wądół — Archivfilm')}><source src={localUrl(archivalVideo)} type="video/mp4" /><a href={localUrl(archivalVideo)}>{ui(lang, 'Otwórz film', 'Film öffnen')}</a></video><figcaption>{ui(lang, 'Materiał z poprzedniej edycji.', 'Material einer früheren Ausgabe.')}</figcaption></figure></Section>
 }
 // Harmonogram weekendu: sobota po lewej, niedziela po prawej (na telefonie pod sobą).
-// Każdy punkt ma delikatne tło w kolorze swoich zawodów, starty są mocniej wyróżnione.
+// Czysta lista jak w drukowanym programie: bez teł i miejsc, kolor (kropka) i słowo START tylko przy startach.
 const weekendStarts = ['1000', '3000', 'bieg', 'biegi-dzieci', ...highlightedStarts]
 const scheduleMinutes = (row: ScheduleItem) => { const match = row.time?.match(/(\d{1,2}):(\d{2})/); return match ? Number(match[1]) * 60 + Number(match[2]) : Infinity }
 const scheduleTime = (row: ScheduleItem, lang: Locale) => row.time?.replace(/^od /, ui(lang, 'od ', 'ab ')).replace(/^do /, ui(lang, 'do ', 'bis ')).replace(/^ok\. /, ui(lang, 'ok. ', 'ca. '))
 function WeekendSchedule({ lang, rows }: Props & { rows: ScheduleItem[] }) {
   const locale = lang === 'pl' ? 'pl-PL' : 'de-DE'
   const days = edition.days.filter(day => rows.some(row => row.day === day.date))
-  return <><ul className="schedule-legend" aria-label={ui(lang, 'Kolory w harmonogramie', 'Farben im Zeitplan')}>{scheduleFilters.map(filter => <li key={filter.id} className={`schedule-tone--${filter.id}`}>{filter.label[lang]}</li>)}</ul>
-  <div className="weekend-schedule" style={{ '--days': days.length } as CSSProperties}>{days.map(day => {
+  return <><div className="weekend-schedule" style={{ '--days': days.length } as CSSProperties}>{days.map(day => {
     const date = new Date(`${day.date}T12:00:00`), dayRows = rows.filter(row => row.day === day.date).sort((a, b) => scheduleMinutes(a) - scheduleMinutes(b))
     return <section className="weekend-schedule__day" id={day.date} key={day.date} aria-labelledby={`${day.date}-title`}>
       <h2 className="weekend-schedule__title" id={`${day.date}-title`}><span className="weekend-schedule__weekday">{new Intl.DateTimeFormat(locale, { weekday: 'long' }).format(date)}</span> <span className="weekend-schedule__date">{new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long' }).format(date)}</span></h2>
-      <ol className="weekend-schedule__list">{dayRows.map(row => <li key={row.id} className={`weekend-schedule__row schedule-tone--${scheduleFilterOf(row).id}${weekendStarts.includes(row.id) ? ' is-start' : ''}`}>
+      <ol className="weekend-schedule__list">{dayRows.map(row => <li key={row.id} className={`weekend-schedule__row${weekendStarts.includes(row.id) ? ` is-start schedule-tone--${scheduleFilterOf(row).id}` : ''}`}>
         <span className="weekend-schedule__time">{scheduleTime(row, lang) || <TablePlaceholder lang={lang} />}</span>
-        <span className="weekend-schedule__what"><span className="weekend-schedule__name">{row.name[lang]}</span>{row.place && <span className="weekend-schedule__place">{row.place[lang]}</span>}</span>
+        <span className="weekend-schedule__what">{weekendStarts.includes(row.id) && <span className="weekend-schedule__start">Start</span>}<span className="weekend-schedule__name">{row.name[lang]}</span></span>
       </li>)}</ol>
     </section>
   })}</div>

@@ -1204,37 +1204,33 @@ h4, h5, h6 { font-size: var(--title-sm); }
   .subpage .starts-table .starts-table__distance, .subpage .starts-table .starts-table__rules { grid-column: 2; margin-top: 6px; font-size: 15px; }
 }
 /* Harmonogram weekendu (Harmonogram2027): sobota po lewej, niedziela po prawej, na telefonie pod sobą.
-   Każdy punkt ma delikatne tło w kolorze zawodów (--t) i pasek (--c); starty mocniejsze tło (--s). */
-.schedule-tone--triathlon-lipiany { --c: var(--yellow); --t: #fff8e3; --s: #ffe7a1; }
-.schedule-tone--open-water { --c: var(--blue); --t: #eef5fb; --s: #d1e5f6; }
-.schedule-tone--bieg-nad-wadolem { --c: var(--green); --t: #f2f9ea; --s: #d9eec2; }
-.schedule-tone--biegi-dzieci { --c: #4f9a26; --t: #edf6e4; --s: #cfe7b8; }
-.schedule-tone--festyn { --c: #8b98a1; --t: #eef0f2; --s: #dde2e6; }
-.subpage .weekend-schedule-section { padding-top: 24px; }
-.schedule-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0 0 24px; padding: 0; list-style: none; }
-.subpage .schedule-legend li { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 15px; font-weight: 600; line-height: 1.3; }
-.schedule-legend li::before { content: ''; width: 18px; height: 14px; border-radius: 2px; background: var(--s); box-shadow: inset 4px 0 0 var(--c); }
-.weekend-schedule { display: grid; grid-template-columns: repeat(var(--days), minmax(0, 1fr)); align-items: start; gap: 48px; }
+   Czysta lista jak w drukowanym programie: cienkie linie, bez teł i miejsc. Kolor zawodów (kropka) i START tylko przy startach. */
+.schedule-tone--triathlon-lipiany { --c: #e0a100; }
+.schedule-tone--open-water { --c: var(--blue); }
+.schedule-tone--bieg-nad-wadolem { --c: #5f9a2a; }
+.schedule-tone--biegi-dzieci { --c: #4f9a26; }
+.subpage .weekend-schedule-section { padding-top: 32px; }
+.weekend-schedule { display: grid; grid-template-columns: repeat(var(--days), minmax(0, 1fr)); align-items: start; gap: 56px; }
 .weekend-schedule__day { scroll-margin-top: calc(var(--header-height) + 16px); }
-.weekend-schedule__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; margin: 0 0 10px; padding-bottom: 10px; border-bottom: 3px solid var(--navy); font-size: 32px; line-height: 1.1; }
+.weekend-schedule__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; margin: 0; padding-bottom: 12px; border-bottom: 3px solid var(--navy); font-size: 32px; line-height: 1.1; }
 .weekend-schedule__weekday { text-transform: capitalize; }
 .weekend-schedule__date { color: var(--muted); font-size: 21px; font-style: normal; font-weight: 600; }
-.weekend-schedule__list { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
-.weekend-schedule .weekend-schedule__row { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 10px 10px 10px 12px; border-left: 4px solid var(--c); border-radius: 0 4px 4px 0; background: var(--t); font-size: 18px; line-height: 1.3; }
-.weekend-schedule .weekend-schedule__row.is-start { padding-block: 14px; padding-left: 8px; border-left-width: 8px; background: var(--s); font-size: 20px; }
-.weekend-schedule__row.is-start .weekend-schedule__name { font-weight: 700; }
-.weekend-schedule__time { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.weekend-schedule__what { display: flex; flex-direction: column; min-width: 0; }
-.weekend-schedule__place { margin-top: 2px; color: #4f5d67; font-size: 15px; line-height: 1.35; }
+.weekend-schedule__list { margin: 0; padding: 0; list-style: none; }
+.weekend-schedule .weekend-schedule__row { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 18px; line-height: 1.35; }
+.weekend-schedule__time { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.weekend-schedule__what { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.weekend-schedule .weekend-schedule__row.is-start { padding-block: 14px; font-size: 20px; }
+.weekend-schedule__row.is-start .weekend-schedule__time, .weekend-schedule__row.is-start .weekend-schedule__name { font-weight: 700; }
+.weekend-schedule__start { display: flex; align-items: center; gap: 8px; color: var(--c); font-size: 14px; font-weight: 700; letter-spacing: .08em; line-height: 1.2; text-transform: uppercase; }
+.weekend-schedule__start::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
 .weekend-schedule-section .schedule-notes { margin-top: 48px; }
 .subpage .weekend-schedule-section .schedule-notes h2 { margin: 0 0 12px; font-size: 26px; }
 .subpage .weekend-schedule-section .schedule-notes li { font-size: 17px; }
 @media (max-width: 767px) {
-  .weekend-schedule { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .weekend-schedule { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .weekend-schedule__title { font-size: 26px; }
   .weekend-schedule__date { font-size: 18px; }
-  .weekend-schedule .weekend-schedule__row { grid-template-columns: 74px minmax(0, 1fr); gap: 10px; font-size: 17px; }
+  .weekend-schedule .weekend-schedule__row { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; font-size: 17px; }
   .weekend-schedule .weekend-schedule__row.is-start { font-size: 18px; }
   .weekend-schedule__time { white-space: normal; }
-  .subpage .schedule-legend li { font-size: 14px; }
 }
