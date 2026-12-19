@@ -61,7 +61,7 @@ export function KidsRuns2027({ lang }: Props) {
 
     <Section id="harmonogram" title={say(lang, 'Harmonogram', 'Zeitplan')} eyebrow={say(lang, 'Sobota, 12 czerwca', 'Samstag, 12. Juni')}>
       <Schedule lang={lang} rows={rows} />
-      <Link className="text-link" to={schedulePath(lang, undefined, '2027-06-12')}>{say(lang, 'Pełny harmonogram soboty', 'Der gesamte Zeitplan am Samstag')}</Link>
+      <Link className="text-link" to={schedulePath(lang, '2027-06-12')}>{say(lang, 'Pełny harmonogram soboty', 'Der gesamte Zeitplan am Samstag')}</Link>
     </Section>
 
     <Section id="zapisy" title={say(lang, 'Zapisy', 'Anmeldung')}>

@@ -1184,23 +1184,6 @@ h4, h5, h6 { font-size: var(--title-sm); }
 .subpage .competition-tabs + .page-intro { padding-top: 16px; }
 
 /* Harmonogram: filtr zawodów i etykiety punktów. */
-.schedule-filter { padding-block: 8px 16px; }
-.schedule-filter__label { margin: 0 0 10px; color: var(--muted); font-size: 15px; font-weight: 600; }
-.schedule-filter__options { display: flex; flex-wrap: wrap; gap: 8px; }
-.schedule-filter__option { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink); font: 600 17px/1.2 var(--font-family); cursor: pointer; }
-.schedule-filter__option:hover { border-color: var(--navy); }
-.schedule-filter__option[aria-pressed="true"] { border-color: var(--navy); background: var(--navy); color: var(--white); }
-.schedule-filter__more { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 16px; }
-.schedule-filter__more .signup-placeholder { margin: 0; }
-.schedule-dot, .schedule-tag::before { flex: none; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--muted); }
-.schedule-filter__option--triathlon-lipiany .schedule-dot, .schedule-tag--triathlon-lipiany::before { background: var(--yellow); }
-.schedule-filter__option--open-water .schedule-dot, .schedule-tag--open-water::before { background: var(--blue); }
-.schedule-filter__option--bieg-nad-wadolem .schedule-dot, .schedule-tag--bieg-nad-wadolem::before { background: var(--green); }
-.schedule-filter__option--biegi-dzieci .schedule-dot, .schedule-tag--biegi-dzieci::before { background: var(--white); box-shadow: inset 0 0 0 3px var(--green); }
-.schedule-filter__option[aria-pressed="true"] .schedule-dot { box-shadow: 0 0 0 2px var(--white); }
-.schedule-filter__option--biegi-dzieci[aria-pressed="true"] .schedule-dot { box-shadow: inset 0 0 0 3px var(--green), 0 0 0 2px var(--white); }
-.schedule-tag { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; color: var(--muted); font-size: 13px; font-weight: 600; line-height: 1.3; }
-.subpage .schedule-filter + .program-day { padding-top: 24px; }
 
 /* Zawody: wszystkie starty w jednej tabeli. */
 .starts-overview { display: grid; gap: 32px; }
@@ -1218,7 +1201,6 @@ h4, h5, h6 { font-size: var(--title-sm); }
   .competition-tab { min-height: 56px; padding: 8px 12px; }
   .competition-tab__name { font-size: 16px; }
   .competition-tab__note { font-size: 13px; }
-  .schedule-filter__option { min-height: 40px; padding: 6px 12px; font-size: 16px; }
   .subpage .starts-table .starts-table__distance, .subpage .starts-table .starts-table__rules { grid-column: 2; margin-top: 6px; font-size: 15px; }
 }
 /* Harmonogram weekendu (Harmonogram2027): sobota po lewej, niedziela po prawej, na telefonie pod sobą.
