@@ -250,23 +250,22 @@ function RunningArchive({ lang }: Props) {
 const weekendStarts = ['1000', '3000', 'bieg', 'biegi-dzieci', ...highlightedStarts]
 const scheduleMinutes = (row: ScheduleItem) => { const match = row.time?.match(/(\d{1,2}):(\d{2})/); return match ? Number(match[1]) * 60 + Number(match[2]) : Infinity }
 const scheduleTime = (row: ScheduleItem, lang: Locale) => row.time?.replace(/^od /, ui(lang, 'od ', 'ab ')).replace(/^do /, ui(lang, 'do ', 'bis ')).replace(/^ok\. /, ui(lang, 'ok. ', 'ca. '))
-function WeekendSchedule({ lang, rows, notes, pick }: Props & { rows: ScheduleItem[]; notes: boolean; pick: ReactNode }) {
+function WeekendSchedule({ lang, rows }: Props & { rows: ScheduleItem[] }) {
   const locale = lang === 'pl' ? 'pl-PL' : 'de-DE'
   const days = edition.days.filter(day => rows.some(row => row.day === day.date))
-  return <><div className="weekend-schedule" style={{ '--days': days.length } as CSSProperties}>{days.map(day => {
+  return <div className="weekend-schedule" style={{ '--days': days.length } as CSSProperties}>{days.map(day => {
     const date = new Date(`${day.date}T12:00:00`), dayRows = rows.filter(row => row.day === day.date).sort((a, b) => scheduleMinutes(a) - scheduleMinutes(b))
     return <section className="weekend-schedule__day" id={day.date} key={day.date} aria-labelledby={`${day.date}-title`}>
-      <div className="weekend-schedule__head"><h2 className="weekend-schedule__title" id={`${day.date}-title`}><span className="weekend-schedule__weekday">{new Intl.DateTimeFormat(locale, { weekday: 'long' }).format(date)}</span> <span className="weekend-schedule__date">{new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long' }).format(date)}</span></h2>{pick}</div>
+      <h2 className="weekend-schedule__title" id={`${day.date}-title`}><span className="weekend-schedule__weekday">{new Intl.DateTimeFormat(locale, { weekday: 'long' }).format(date)}</span> <span className="weekend-schedule__date">{new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long' }).format(date)}</span></h2>
       <ol className="weekend-schedule__list">{dayRows.map(row => <li key={row.id} className={`weekend-schedule__row schedule-tone--${scheduleFilterOf(row).id}${weekendStarts.includes(row.id) ? ' is-start' : ''}`}>
         <span className="weekend-schedule__time">{scheduleTime(row, lang) || <TablePlaceholder lang={lang} />}</span>
         <span className="weekend-schedule__what"><span className="weekend-schedule__name">{row.name[lang]}</span>{row.place && <span className="weekend-schedule__place">{row.place[lang].replace(/,\s*Lipiany$/, '')}</span>}</span>
       </li>)}</ol>
     </section>
   })}</div>
-  {notes && <ImportantNotes lang={lang} />}</>
 }
-// Filtr zawodów w tej samej linijce co nazwa dnia: jeden przycisk po prawej, rozwija granatową listę kategorii.
-// Na komputerze widać go tylko przy ostatnim dniu (prawy koniec wiersza), na telefonie przy każdym dniu.
+// Filtr zawodów: granatowy przycisk w prawym dolnym rogu, przyklejony do dołu ekranu, dopóki widać listę.
+// Rozwija do góry granatową listę kategorii; po wyborze ma kropkę i obrys w kolorze kategorii.
 type ScheduleFilterItem = (typeof scheduleFilters)[number]
 function SchedulePick({ lang, active, choose }: Props & { active: ScheduleFilterItem | null; choose: (id: ScheduleFilter | null) => void }) {
   const [open, setOpen] = useState(false)
@@ -290,7 +289,7 @@ function SchedulePick({ lang, active, choose }: Props & { active: ScheduleFilter
     </li>)}</ul>}
   </div>
 }
-// Harmonogram całego weekendu z filtrem zawodów (?zawody=…). Nazwy dni z filtrem przyklejają się przy przewijaniu.
+// Harmonogram całego weekendu z filtrem zawodów (?zawody=…). Nazwy dni przyklejają się przy przewijaniu.
 // Opis festynu jest na stronie Zawodnik i kibic (#kibice).
 export function Harmonogram2027({ lang }: Props) {
   const [params, setParams] = useSearchParams()
@@ -304,12 +303,10 @@ export function Harmonogram2027({ lang }: Props) {
     if (list.current && list.current.getBoundingClientRect().top < 0) list.current.scrollIntoView()
   }
   const notes = !active || active.id === 'triathlon-lipiany' || active.id === 'dzieci'
-  // ROBOCZE (19.12): ?filtr=rog = filtr jako pływający przycisk w prawym dolnym rogu zamiast w linijce z datą.
-  const corner = params.get('filtr') === 'rog', pick = <SchedulePick lang={lang} active={active} choose={choose} />
   return <><PageMeta lang={lang} title={ui(lang, 'Harmonogram 2027', 'Zeitplan 2027')} /><PageIntro lang={lang} title={ui(lang, 'Harmonogram weekendu', 'Zeitplan des Wochenendes')} crumb={labels[lang].program} image="/assets/img/weekend-program.jpg" />
     <section className="section weekend-schedule-section" ref={list}><div className="shell">
-      <WeekendSchedule lang={lang} rows={rows} notes={false} pick={corner ? null : pick} />
-      {corner && <div className="schedule-corner">{pick}</div>}
+      <WeekendSchedule lang={lang} rows={rows} />
+      <div className="schedule-corner"><SchedulePick lang={lang} active={active} choose={choose} /></div>
       {notes && <ImportantNotes lang={lang} />}
     </div></section>
   </>

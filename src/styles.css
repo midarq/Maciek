@@ -1215,30 +1215,25 @@ h4, h5, h6 { font-size: var(--title-sm); }
 .subpage .weekend-schedule-section { padding-top: 24px; scroll-margin-top: var(--header-height); }
 .weekend-schedule { display: grid; grid-template-columns: repeat(var(--days), minmax(0, 1fr)); align-items: start; gap: 56px; }
 .weekend-schedule__day { scroll-margin-top: var(--header-height); }
-/* Nazwa dnia (z filtrem po prawej) przyklejona pod menu, dopóki przewija się lista tego dnia. */
-.weekend-schedule__head { position: sticky; z-index: 3; top: var(--header-height); display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 63px; padding: 10px 0; border-bottom: 3px solid var(--navy); background: var(--paper); }
-.weekend-schedule__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; min-width: 0; margin: 0; font-size: 32px; line-height: 1.1; }
+/* Nazwa dnia przyklejona pod menu, dopóki przewija się lista tego dnia. */
+.weekend-schedule__title { position: sticky; z-index: 3; top: var(--header-height); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; margin: 0; padding: 10px 0 12px; border-bottom: 3px solid var(--navy); background: var(--paper); font-size: 32px; line-height: 1.1; }
 .weekend-schedule__weekday { text-transform: capitalize; }
 .weekend-schedule__date { color: var(--muted); font-size: 21px; font-style: normal; font-weight: 600; }
-/* Filtr: obrys bez tła; po wyborze kategorii obrys i kropka w jej kolorze. Lista granatowa jak menu strony. */
+/* Filtr w prawym dolnym rogu: granatowy przycisk przyklejony do dołu ekranu, dopóki widać listę; lista rozwija się do góry.
+   Po wyborze kategorii obrys i kropka w jej kolorze. */
+.schedule-corner { position: sticky; z-index: 6; bottom: 20px; display: flex; justify-content: flex-end; margin-top: 20px; }
 .schedule-pick { --c: var(--navy); position: relative; flex: none; }
-.schedule-pick__button { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 10px 0 14px; border: 2px solid var(--c); border-radius: 999px; background: none; color: var(--ink); font: 600 17px/1 var(--font-family); cursor: pointer; }
-.schedule-pick__button:hover { background: rgba(9, 27, 40, .06); }
+.schedule-pick__button { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 14px 0 18px; border: 2px solid var(--c); border-radius: 999px; background: var(--navy); color: #fff; font: 600 17px/1 var(--font-family); box-shadow: 0 10px 28px rgba(9, 27, 40, .32); cursor: pointer; }
+.schedule-pick__button:hover { background: #12304a; }
 .schedule-pick__icon, .schedule-pick__chevron { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .schedule-pick__chevron { transition: transform .15s; }
 .schedule-pick__button[aria-expanded="true"] .schedule-pick__chevron { transform: rotate(180deg); }
 .schedule-pick__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .schedule-pick__dot { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
-.schedule-pick__menu { position: absolute; z-index: 5; top: calc(100% + 8px); right: 0; min-width: 240px; margin: 0; padding: 6px; list-style: none; border-radius: 12px; background: var(--navy); box-shadow: 0 14px 34px rgba(9, 27, 40, .3); }
+.schedule-pick__menu { position: absolute; z-index: 5; bottom: calc(100% + 10px); right: 0; min-width: 240px; margin: 0; padding: 6px; list-style: none; border-radius: 12px; background: var(--navy); box-shadow: 0 14px 34px rgba(9, 27, 40, .3); }
 .schedule-pick__option { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 12px; border: 0; border-radius: 8px; background: none; color: #c3cfd8; font: 600 18px/1.2 var(--font-family); text-align: left; white-space: nowrap; cursor: pointer; }
 .schedule-pick__option:hover { background: rgba(255, 255, 255, .08); color: #fff; }
 .schedule-pick__option[aria-pressed="true"] { background: rgba(255, 255, 255, .14); color: #fff; }
-/* ROBOCZE: filtr w prawym dolnym rogu (?filtr=rog). Granatowy przycisk przyklejony do dołu ekranu, dopóki widać listę; lista rozwija się do góry. */
-.schedule-corner { position: sticky; z-index: 6; bottom: 20px; display: flex; justify-content: flex-end; margin-top: 20px; }
-.schedule-corner .schedule-pick__button { height: 48px; padding: 0 14px 0 18px; border-color: var(--navy); background: var(--navy); color: #fff; box-shadow: 0 10px 28px rgba(9, 27, 40, .32); }
-.schedule-corner .schedule-pick__button:hover { background: #12304a; }
-.schedule-corner .schedule-pick__button[class*="schedule-tone--"] { border-color: var(--c); }
-.schedule-corner .schedule-pick__menu { top: auto; bottom: calc(100% + 10px); }
 .weekend-schedule__list { margin: 0; padding: 0; list-style: none; }
 .weekend-schedule .weekend-schedule__row { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 16px; position: relative; padding: 10px 8px 10px 16px; border-bottom: 1px solid var(--line); font-size: 18px; line-height: 1.35; }
 /* Pasek zawodów jako zaokrąglona kreska z odstępem od sąsiednich punktów. */
@@ -1256,16 +1251,10 @@ h4, h5, h6 { font-size: var(--title-sm); }
 .weekend-schedule-section .schedule-notes { margin-top: 48px; }
 .subpage .weekend-schedule-section .schedule-notes h2 { margin: 0 0 12px; font-size: 26px; }
 .subpage .weekend-schedule-section .schedule-notes li { font-size: 17px; }
-@media (min-width: 768px) {
-  .weekend-schedule__day:not(:last-child) .schedule-pick { display: none; }
-}
 @media (max-width: 767px) {
   .weekend-schedule { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-  .weekend-schedule__head { min-height: 58px; }
   .weekend-schedule__title { font-size: 26px; }
   .weekend-schedule__date { font-size: 18px; }
-  .schedule-pick { flex: 0 1 auto; min-width: 0; }
-  .schedule-pick__button { max-width: 100%; height: 38px; padding: 0 8px 0 12px; font-size: 16px; }
   .weekend-schedule .weekend-schedule__row { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; font-size: 17px; }
   .weekend-schedule__time { white-space: normal; }
 }
