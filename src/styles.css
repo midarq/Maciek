@@ -1206,55 +1206,33 @@ h4, h5, h6 { font-size: var(--title-sm); }
 /* Harmonogram weekendu (Harmonogram2027): sobota po lewej, niedziela po prawej, na telefonie pod sobą.
    Zwarta lista: cienkie linie, pionowy pasek w kolorze zawodów, miejsce na szaro obok nazwy, starty pogrubione. */
 .weekend-schedule__row { --c: #8b98a1; }
+.schedule-tone--all { --c: conic-gradient(var(--yellow) 0 25%, var(--blue) 0 50%, var(--green) 0 75%, #7b4fd6 0); }
 .schedule-tone--triathlon-lipiany { --c: var(--yellow); }
 .schedule-tone--open-water { --c: var(--blue); }
 .schedule-tone--bieg-nad-wadolem { --c: var(--green); }
-.schedule-tone--dzieci { --c: var(--kids, #7b4fd6); }
+.schedule-tone--dzieci { --c: #7b4fd6; }
 .schedule-tone--festyn { --c: #8b98a1; }
-.subpage .weekend-schedule-section { --schedule-bar: 0px; --kids: #7b4fd6; padding-top: 24px; scroll-margin-top: var(--header-height); }
-/* ROBOCZE: kolor dzieci do wyboru (data-kids) i 4 wersje filtrów (schedule-filters--1…4). */
-.weekend-schedule-section[data-kids="roz"] { --kids: #e0457b; }
-.weekend-schedule-section[data-kids="pomarancz"] { --kids: #f07c1d; }
-.weekend-schedule-section[data-kids="turkus"] { --kids: #0fa3a3; }
-.look-switch { margin-block: 8px 0; padding: 12px 16px; border: 2px dashed #e0a100; border-radius: 8px; background: #fffaf0; }
-.look-switch__label { margin: 0 0 6px; color: #7a5600; font-size: 15px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
-.look-switch__row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
-.look-switch__row span { min-width: 100px; color: var(--muted); font-size: 15px; font-weight: 600; }
-.look-switch__row a { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); font-size: 16px; font-weight: 600; text-decoration: none; }
-.look-switch__row a[aria-current="true"] { border-color: var(--navy); background: var(--navy); color: #fff; }
-.look-switch__row i { width: 14px; height: 14px; border-radius: 50%; }
-/* Wspólne: filtr to sam tekst z kropką w kolorze kreski, bez tła. */
-.schedule-bar { --c: var(--navy); scrollbar-width: none; }
-.schedule-bar::-webkit-scrollbar { display: none; }
-.schedule-chip { flex: none; position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; color: var(--muted); font: 600 17px/1.2 var(--font-family); cursor: pointer; }
-.schedule-chip:hover, .schedule-chip[aria-pressed="true"] { color: var(--ink); }
-.schedule-chip__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
-/* 1. Zakładki z kreską: cienki pasek pod menu, wybrana zakładka podkreślona w swoim kolorze. */
-.subpage .weekend-schedule-section.schedule-filters--1 { --schedule-bar: 52px; }
-.schedule-filters--1 .schedule-bar { position: sticky; z-index: 4; top: var(--header-height); display: flex; align-items: stretch; gap: 28px; height: var(--schedule-bar); margin-bottom: 8px; overflow-x: auto; border-bottom: 1px solid var(--line); background: var(--paper); }
-.schedule-filters--1 .schedule-chip[aria-pressed="true"]::after { content: ''; position: absolute; right: 0; bottom: 0; left: 0; height: 3px; border-radius: 3px; background: var(--c); }
-/* 2. Pasek na dole ekranu: granatowa pigułka przyklejona do dołu, dopóki widać listę. */
-.schedule-filters--2 .schedule-bar { --c: #fff; position: sticky; z-index: 6; bottom: 16px; display: flex; gap: 24px; width: fit-content; max-width: 100%; margin: 28px auto 0; padding: 13px 26px; overflow-x: auto; border-radius: 999px; background: var(--navy); box-shadow: 0 8px 24px rgba(9, 27, 40, .28); }
-.schedule-filters--2 .schedule-chip { color: #aebdc8; }
-.schedule-filters--2 .schedule-chip:hover, .schedule-filters--2 .schedule-chip[aria-pressed="true"] { color: #fff; }
-.schedule-filters--2 .schedule-chip[aria-pressed="true"]::after { content: ''; position: absolute; right: 0; bottom: -5px; left: 0; height: 3px; border-radius: 3px; background: var(--c); }
-/* 3. Z boku: pionowa lista po lewej, przyklejona; wybrana ma kreskę w swoim kolorze. */
-.schedule-layout { display: grid; grid-template-columns: 170px minmax(0, 1fr); align-items: start; gap: 36px; }
-.schedule-filters--3 .schedule-bar { position: sticky; top: calc(var(--header-height) + 24px); display: flex; flex-direction: column; gap: 2px; padding-top: 10px; }
-.schedule-filters--3 .schedule-chip { padding: 9px 0 9px 14px; }
-.schedule-filters--3 .schedule-chip::before { content: ''; position: absolute; top: 6px; bottom: 6px; left: 0; width: 4px; border-radius: 4px; background: transparent; }
-.schedule-filters--3 .schedule-chip[aria-pressed="true"]::before { background: var(--c); }
-/* 4. Linijka tekstu nad listą, nie przykleja się. */
-.schedule-filters--4 .schedule-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; margin-bottom: 18px; }
-.schedule-bar__label { margin-right: -12px; color: var(--muted); font-size: 17px; font-weight: 600; }
-.schedule-filters--4 .schedule-chip { padding: 2px 0; }
-.schedule-filters--4 .schedule-chip[aria-pressed="true"] { text-decoration: underline 3px var(--c); text-underline-offset: 7px; }
+.subpage .weekend-schedule-section { padding-top: 24px; scroll-margin-top: var(--header-height); }
 .weekend-schedule { display: grid; grid-template-columns: repeat(var(--days), minmax(0, 1fr)); align-items: start; gap: 56px; }
-.weekend-schedule__day { scroll-margin-top: calc(var(--header-height) + var(--schedule-bar)); }
-/* Nazwa dnia przyklejona pod paskiem filtrów, dopóki przewija się lista tego dnia. */
-.weekend-schedule__title { position: sticky; z-index: 3; top: calc(var(--header-height) + var(--schedule-bar)); padding-top: 10px; background: var(--paper); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; margin: 0; padding-bottom: 12px; border-bottom: 3px solid var(--navy); font-size: 32px; line-height: 1.1; }
+.weekend-schedule__day { scroll-margin-top: var(--header-height); }
+/* Nazwa dnia (z filtrem po prawej) przyklejona pod menu, dopóki przewija się lista tego dnia. */
+.weekend-schedule__head { position: sticky; z-index: 3; top: var(--header-height); display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 63px; padding: 10px 0; border-bottom: 3px solid var(--navy); background: var(--paper); }
+.weekend-schedule__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; min-width: 0; margin: 0; font-size: 32px; line-height: 1.1; }
 .weekend-schedule__weekday { text-transform: capitalize; }
 .weekend-schedule__date { color: var(--muted); font-size: 21px; font-style: normal; font-weight: 600; }
+/* Filtr: obrys bez tła; po wyborze kategorii obrys i kropka w jej kolorze. Lista granatowa jak menu strony. */
+.schedule-pick { --c: var(--navy); position: relative; flex: none; }
+.schedule-pick__button { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 10px 0 14px; border: 2px solid var(--c); border-radius: 999px; background: none; color: var(--ink); font: 600 17px/1 var(--font-family); cursor: pointer; }
+.schedule-pick__button:hover { background: rgba(9, 27, 40, .06); }
+.schedule-pick__icon, .schedule-pick__chevron { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.schedule-pick__chevron { transition: transform .15s; }
+.schedule-pick__button[aria-expanded="true"] .schedule-pick__chevron { transform: rotate(180deg); }
+.schedule-pick__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.schedule-pick__dot { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+.schedule-pick__menu { position: absolute; z-index: 5; top: calc(100% + 8px); right: 0; min-width: 240px; margin: 0; padding: 6px; list-style: none; border-radius: 12px; background: var(--navy); box-shadow: 0 14px 34px rgba(9, 27, 40, .3); }
+.schedule-pick__option { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 12px; border: 0; border-radius: 8px; background: none; color: #c3cfd8; font: 600 18px/1.2 var(--font-family); text-align: left; white-space: nowrap; cursor: pointer; }
+.schedule-pick__option:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+.schedule-pick__option[aria-pressed="true"] { background: rgba(255, 255, 255, .14); color: #fff; }
 .weekend-schedule__list { margin: 0; padding: 0; list-style: none; }
 .weekend-schedule .weekend-schedule__row { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 16px; position: relative; padding: 10px 8px 10px 16px; border-bottom: 1px solid var(--line); font-size: 18px; line-height: 1.35; }
 /* Pasek zawodów jako zaokrąglona kreska z odstępem od sąsiednich punktów. */
@@ -1271,16 +1249,16 @@ h4, h5, h6 { font-size: var(--title-sm); }
 .weekend-schedule-section .schedule-notes { margin-top: 48px; }
 .subpage .weekend-schedule-section .schedule-notes h2 { margin: 0 0 12px; font-size: 26px; }
 .subpage .weekend-schedule-section .schedule-notes li { font-size: 17px; }
+@media (min-width: 768px) {
+  .weekend-schedule__day:not(:last-child) .schedule-pick { display: none; }
+}
 @media (max-width: 767px) {
-  .schedule-filters--1 .schedule-bar { gap: 22px; margin-inline: -16px; padding-inline: 16px; }
-  .schedule-filters--2 .schedule-bar { gap: 18px; padding: 12px 20px; }
-  .schedule-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .subpage .weekend-schedule-section.schedule-filters--3 { --schedule-bar: 52px; }
-  .schedule-filters--3 .schedule-bar { z-index: 4; top: var(--header-height); flex-direction: row; gap: 18px; height: var(--schedule-bar); margin: 0 -16px 8px; padding: 0 16px; overflow-x: auto; border-bottom: 1px solid var(--line); background: var(--paper); }
-  .schedule-filters--3 .schedule-chip { padding: 0 0 0 12px; }
   .weekend-schedule { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .weekend-schedule__head { min-height: 58px; }
   .weekend-schedule__title { font-size: 26px; }
   .weekend-schedule__date { font-size: 18px; }
+  .schedule-pick { flex: 0 1 auto; min-width: 0; }
+  .schedule-pick__button { max-width: 100%; height: 38px; padding: 0 8px 0 12px; font-size: 16px; }
   .weekend-schedule .weekend-schedule__row { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; font-size: 17px; }
   .weekend-schedule__time { white-space: normal; }
 }

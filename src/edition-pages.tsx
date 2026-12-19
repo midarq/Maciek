@@ -250,13 +250,13 @@ function RunningArchive({ lang }: Props) {
 const weekendStarts = ['1000', '3000', 'bieg', 'biegi-dzieci', ...highlightedStarts]
 const scheduleMinutes = (row: ScheduleItem) => { const match = row.time?.match(/(\d{1,2}):(\d{2})/); return match ? Number(match[1]) * 60 + Number(match[2]) : Infinity }
 const scheduleTime = (row: ScheduleItem, lang: Locale) => row.time?.replace(/^od /, ui(lang, 'od ', 'ab ')).replace(/^do /, ui(lang, 'do ', 'bis ')).replace(/^ok\. /, ui(lang, 'ok. ', 'ca. '))
-function WeekendSchedule({ lang, rows, notes }: Props & { rows: ScheduleItem[]; notes: boolean }) {
+function WeekendSchedule({ lang, rows, notes, pick }: Props & { rows: ScheduleItem[]; notes: boolean; pick: ReactNode }) {
   const locale = lang === 'pl' ? 'pl-PL' : 'de-DE'
   const days = edition.days.filter(day => rows.some(row => row.day === day.date))
   return <><div className="weekend-schedule" style={{ '--days': days.length } as CSSProperties}>{days.map(day => {
     const date = new Date(`${day.date}T12:00:00`), dayRows = rows.filter(row => row.day === day.date).sort((a, b) => scheduleMinutes(a) - scheduleMinutes(b))
     return <section className="weekend-schedule__day" id={day.date} key={day.date} aria-labelledby={`${day.date}-title`}>
-      <h2 className="weekend-schedule__title" id={`${day.date}-title`}><span className="weekend-schedule__weekday">{new Intl.DateTimeFormat(locale, { weekday: 'long' }).format(date)}</span> <span className="weekend-schedule__date">{new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long' }).format(date)}</span></h2>
+      <div className="weekend-schedule__head"><h2 className="weekend-schedule__title" id={`${day.date}-title`}><span className="weekend-schedule__weekday">{new Intl.DateTimeFormat(locale, { weekday: 'long' }).format(date)}</span> <span className="weekend-schedule__date">{new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long' }).format(date)}</span></h2>{pick}</div>
       <ol className="weekend-schedule__list">{dayRows.map(row => <li key={row.id} className={`weekend-schedule__row schedule-tone--${scheduleFilterOf(row).id}${weekendStarts.includes(row.id) ? ' is-start' : ''}`}>
         <span className="weekend-schedule__time">{scheduleTime(row, lang) || <TablePlaceholder lang={lang} />}</span>
         <span className="weekend-schedule__what"><span className="weekend-schedule__name">{row.name[lang]}</span>{row.place && <span className="weekend-schedule__place">{row.place[lang].replace(/,\s*Lipiany$/, '')}</span>}</span>
@@ -265,37 +265,48 @@ function WeekendSchedule({ lang, rows, notes }: Props & { rows: ScheduleItem[]; 
   })}</div>
   {notes && <ImportantNotes lang={lang} />}</>
 }
-const filterLooks: [string, string][] = [['1', '1. Zakładki z kreską'], ['2', '2. Pasek na dole ekranu'], ['3', '3. Z boku, pionowo'], ['4', '4. Linijka tekstu']]
-const kidsColors: [string, string, string][] = [['fiolet', 'Fioletowy', '#7b4fd6'], ['roz', 'Różowy', '#e0457b'], ['pomarancz', 'Pomarańczowy', '#f07c1d'], ['turkus', 'Turkusowy', '#0fa3a3']]
-// Harmonogram całego weekendu z filtrem zawodów (?zawody=…). Pasek filtrów i nazwy dni przyklejają się przy przewijaniu.
+// Filtr zawodów w tej samej linijce co nazwa dnia: jeden przycisk po prawej, rozwija granatową listę kategorii.
+// Na komputerze widać go tylko przy ostatnim dniu (prawy koniec wiersza), na telefonie przy każdym dniu.
+type ScheduleFilterItem = (typeof scheduleFilters)[number]
+function SchedulePick({ lang, active, choose }: Props & { active: ScheduleFilterItem | null; choose: (id: ScheduleFilter | null) => void }) {
+  const [open, setOpen] = useState(false)
+  const box = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!open) return
+    const close = (event: Event) => { if (event instanceof KeyboardEvent ? event.key === 'Escape' : !box.current?.contains(event.target as Node)) setOpen(false) }
+    document.addEventListener('pointerdown', close); document.addEventListener('keydown', close)
+    return () => { document.removeEventListener('pointerdown', close); document.removeEventListener('keydown', close) }
+  }, [open])
+  const all = ui(lang, 'Wszystko', 'Alles')
+  const options: { id: ScheduleFilter | null; label: string }[] = [{ id: null, label: all }, ...scheduleFilters.map(filter => ({ id: filter.id, label: filter.label[lang] }))]
+  return <div className="schedule-pick" ref={box}>
+    <button type="button" className={`schedule-pick__button${active ? ` schedule-tone--${active.id}` : ''}`} aria-expanded={open} aria-label={`${ui(lang, 'Pokaż', 'Anzeigen')}: ${active ? active.label[lang] : all}`} onClick={() => setOpen(!open)}>
+      {active ? <span className="schedule-pick__dot" aria-hidden="true" /> : <svg className="schedule-pick__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5z" /></svg>}
+      <span className="schedule-pick__label">{active ? active.label[lang] : all}</span>
+      <svg className="schedule-pick__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
+    </button>
+    {open && <ul className="schedule-pick__menu">{options.map(option => <li key={option.id || 'all'}>
+      <button type="button" className={`schedule-pick__option schedule-tone--${option.id || 'all'}`} aria-pressed={(active?.id || null) === option.id} onClick={() => { setOpen(false); choose(option.id) }}><span className="schedule-pick__dot" aria-hidden="true" />{option.label}</button>
+    </li>)}</ul>}
+  </div>
+}
+// Harmonogram całego weekendu z filtrem zawodów (?zawody=…). Nazwy dni z filtrem przyklejają się przy przewijaniu.
 // Opis festynu jest na stronie Zawodnik i kibic (#kibice).
 export function Harmonogram2027({ lang }: Props) {
   const [params, setParams] = useSearchParams()
   const list = useRef<HTMLElement>(null)
   const active = scheduleFilters.find(filter => filter.id === params.get('zawody')) || null
   const rows = active ? edition.schedule.filter(row => active.events.includes(row.event)) : edition.schedule
-  // ROBOCZE (19.12): ?filtry=1…4 = wygląd filtrów, ?kolor=… = kolor dzieci. Po wyborze zostaje jedna wersja.
-  const preview = params.has('filtry') || params.has('kolor'), look = filterLooks.find(([id]) => id === params.get('filtry'))?.[0] || '1', kids = kidsColors.find(([id]) => id === params.get('kolor'))?.[0] || 'fiolet'
-  const withParam = (key: string, value: string) => { const next = new URLSearchParams(params); next.set(key, value); return `?${next}` }
   const choose = (id: ScheduleFilter | null) => {
     const next = new URLSearchParams(params); if (id) next.set('zawody', id); else next.delete('zawody')
     setParams(next, { replace: true, preventScrollReset: true })
-    // Przewinięty w dół (pasek przyklejony) wraca na początek listy, bo inna kategoria może być krótsza.
+    // Przewinięty w dół wraca na początek listy, bo inna kategoria może być krótsza.
     if (list.current && list.current.getBoundingClientRect().top < 0) list.current.scrollIntoView()
   }
   const notes = !active || active.id === 'triathlon-lipiany' || active.id === 'dzieci'
-  const bar = <div className="schedule-bar" role="group" aria-label={ui(lang, 'Pokaż zawody', 'Wettkämpfe anzeigen')}>{look === '4' && <span className="schedule-bar__label">{ui(lang, 'Pokaż:', 'Anzeigen:')}</span>}
-    <button type="button" className="schedule-chip" aria-pressed={!active} onClick={() => choose(null)}>{ui(lang, 'Wszystko', 'Alles')}</button>
-    {scheduleFilters.map(filter => <button type="button" key={filter.id} className={`schedule-chip schedule-tone--${filter.id}`} aria-pressed={active?.id === filter.id} onClick={() => choose(filter.id)}><span className="schedule-chip__dot" aria-hidden="true" />{filter.label[lang]}</button>)}
-  </div>
   return <><PageMeta lang={lang} title={ui(lang, 'Harmonogram 2027', 'Zeitplan 2027')} /><PageIntro lang={lang} title={ui(lang, 'Harmonogram weekendu', 'Zeitplan des Wochenendes')} crumb={labels[lang].program} image="/assets/img/weekend-program.jpg" />
-    {preview && <div className="shell"><div className="look-switch"><p className="look-switch__label">Podgląd roboczy</p>
-      <div className="look-switch__row"><span>Filtry:</span>{filterLooks.map(([id, label]) => <Link key={id} to={withParam('filtry', id)} replace preventScrollReset aria-current={id === look}>{label}</Link>)}</div>
-      <div className="look-switch__row"><span>Kolor dzieci:</span>{kidsColors.map(([id, label, color]) => <Link key={id} to={withParam('kolor', id)} replace preventScrollReset aria-current={id === kids}><i style={{ background: color }} />{label}</Link>)}</div>
-    </div></div>}
-    <section className={`section weekend-schedule-section schedule-filters--${look}`} data-kids={kids} ref={list}><div className="shell">
-      {look === '3' ? <div className="schedule-layout">{bar}<div><WeekendSchedule lang={lang} rows={rows} notes={notes} /></div></div>
-        : <>{look !== '2' && bar}<WeekendSchedule lang={lang} rows={rows} notes={notes} />{look === '2' && bar}</>}
+    <section className="section weekend-schedule-section" ref={list}><div className="shell">
+      <WeekendSchedule lang={lang} rows={rows} notes={notes} pick={<SchedulePick lang={lang} active={active} choose={choose} />} />
     </div></section>
   </>
 }
