@@ -107,7 +107,8 @@ export function Header({ lang, slug }: { lang: Locale; slug: string }) {
         <div className="header__actions">
           <div className="header__languages">{language}</div>
           <button className="icon-button burger" type="button" onClick={() => setMobile(true)} aria-label={t.menu} aria-expanded={mobile} aria-controls="mobile-menu"><Icon name="menu" /></button>
-          <Link className="button header__signup" to={path(lang, 'zapisy')} aria-current={slug === 'zapisy' ? 'page' : undefined}>{t.signup}</Link>
+          {/* Na stronie zapisów przycisk prowadziłby do tej samej strony. */}
+          {slug !== 'zapisy' && <Link className="button header__signup" to={path(lang, 'zapisy')}>{t.signup}</Link>}
           <FacebookLink lang={lang} className="header__social" />
         </div>
       </div>
@@ -120,7 +121,7 @@ export function Header({ lang, slug }: { lang: Locale; slug: string }) {
         <details><summary>{say(lang, 'Program', 'Programm')}<Icon name="chevron" /></summary><div>{programItems.map(item => <Link key={item.to} to={item.to} aria-current={path(lang, slug) === item.to ? 'page' : undefined}>{item.label}</Link>)}</div></details>
         <Link to={path(lang, 'dla-zawodnika')} aria-current={slug === 'dla-zawodnika' ? 'page' : undefined}>{say(lang, 'Dla zawodnika', 'Für Teilnehmer')}</Link><Link to={path(lang, 'dla-kibica')} aria-current={slug === 'dla-kibica' ? 'page' : undefined}>{say(lang, 'Dla kibica', 'Für Zuschauer')}</Link><Link to={path(lang, 'dla-partnerow')} aria-current={slug === 'dla-partnerow' ? 'page' : undefined}>{partnerOffer.menu[lang]}</Link>
       </nav>
-      <div className="mobile-menu__bottom">{language}<div className="mobile-menu__end"><Link className="button" to={path(lang, 'zapisy')}>{t.signup}</Link><FacebookLink lang={lang} /></div></div>
+      <div className="mobile-menu__bottom">{language}<div className="mobile-menu__end">{slug !== 'zapisy' && <Link className="button" to={path(lang, 'zapisy')}>{t.signup}</Link>}<FacebookLink lang={lang} /></div></div>
     </dialog>
   </>
 }
