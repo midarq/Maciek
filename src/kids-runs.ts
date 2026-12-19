@@ -63,12 +63,12 @@ export const kidsRuns = {
   ],
   gifts: t('Upominki od partnerów wydarzenia są możliwe, ale nie są gwarantowanym elementem udziału.', 'Kleine Geschenke von Partnern sind möglich, aber kein garantierter Teil der Teilnahme.'),
   sunday: t('Szukasz zawodów z pływaniem i rowerem? W niedzielę odbywa się osobny, płatny Triathlon dzieci i młodzieży z własnym regulaminem i zapisami.', 'Du suchst einen Wettkampf mit Schwimmen und Radfahren? Am Sonntag findet ein separater, kostenpflichtiger Kinder- und Jugendtriathlon mit eigenem Reglement und eigener Anmeldung statt.'),
-  // Autentyczne zdjęcia z zawodów dzieci w poprzednich edycjach, wybrane według
+  // Autentyczne zdjęcia z zawodów dzieci w poprzednich edycjach (nazwy mówią, co jest na zdjęciu), wybrane według
   // instrukcji A2: wspólny finisz dwóch chłopców (Piotr Krawczuk) i dzieci
   // z medalami (Dulny Foto). Znaki wodne fotografów zostają na zdjęciach.
   photos: {
-    hero: { src: '/assets/img/tresc/biegi-dzieci-wspolny-finisz.jpg', width: 1280, height: 853, credit: 'Piotr Krawczuk', alt: t('Dwóch chłopców z numerami startowymi biegnie razem do mety, jeden obejmuje drugiego', 'Zwei Jungen mit Startnummern laufen gemeinsam ins Ziel, einer legt dem anderen den Arm um die Schulter') },
-    finish: { src: '/assets/img/tresc/biegi-dzieci-medale.jpg', width: 1280, height: 854, credit: 'Dulny Foto', alt: t('Trzy dziewczynki na mecie pokazują medale i unoszą kciuki', 'Drei Mädchen zeigen im Ziel ihre Medaillen und heben den Daumen') },
+    boysFinish: { src: '/assets/img/tresc/biegi-dzieci-wspolny-finisz.jpg', width: 1280, height: 853, credit: 'Piotr Krawczuk', alt: t('Dwóch chłopców z numerami startowymi biegnie razem do mety, jeden obejmuje drugiego', 'Zwei Jungen mit Startnummern laufen gemeinsam ins Ziel, einer legt dem anderen den Arm um die Schulter') },
+    girlsMedals: { src: '/assets/img/tresc/biegi-dzieci-medale.jpg', width: 1280, height: 854, credit: 'Dulny Foto', alt: t('Trzy dziewczynki na mecie pokazują medale i unoszą kciuki', 'Drei Mädchen zeigen im Ziel ihre Medaillen und heben den Daumen') },
   },
   photoNote: t('Zdjęcia z zawodów dzieci w poprzednich edycjach.', 'Fotos von Kinderwettkämpfen früherer Ausgaben.'),
 }

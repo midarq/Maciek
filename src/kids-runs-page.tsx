@@ -27,7 +27,7 @@ export function KidsRuns2027({ lang }: Props) {
   return <>
     <PageMeta lang={lang} title={kidsRuns.fullName[lang]} description={kidsRuns.description[lang]} />
     <PageIntro lang={lang} crumb={kidsRuns.name[lang]} parent={competitionsCrumb(lang)} eyebrow={kidsRuns.eyebrow[lang]} title={kidsRuns.title[lang]} lead={kidsRuns.lead[lang]} tone="biegi-dzieci"
-      image={photos.hero.src} imageAlt={photos.hero.alt[lang]} credit={photoCredit(lang, photos.hero.credit)} />
+      image={photos.boysFinish.src} imageAlt={photos.boysFinish.alt[lang]} credit={photoCredit(lang, photos.boysFinish.credit)} />
 
     <section className="section kids-highlight" aria-label={say(lang, 'Najważniejsze informacje', 'Das Wichtigste')}>
       <div className="shell"><div className="kids-highlight__box">
@@ -40,9 +40,9 @@ export function KidsRuns2027({ lang }: Props) {
     <section className="section partner-feature kids-feature" aria-labelledby="biegi-dzieci-o-biegach">
       <div className="shell partner-feature__inner">
         <figure className="partner-photo">
-          <img src={localUrl(photos.finish.src)} srcSet={srcSet(photos.finish.src)} sizes="(max-width: 767px) calc(100vw - 32px), 520px" width={photos.finish.width} height={photos.finish.height} alt={photos.finish.alt[lang]} loading="lazy" decoding="async" />
+          <img src={localUrl(photos.girlsMedals.src)} srcSet={srcSet(photos.girlsMedals.src)} sizes="(max-width: 767px) calc(100vw - 32px), 520px" width={photos.girlsMedals.width} height={photos.girlsMedals.height} alt={photos.girlsMedals.alt[lang]} loading="lazy" decoding="async" />
           <span className="discipline-stripe" aria-hidden="true"><span /><span /><span /></span>
-          <figcaption>{kidsRuns.photoNote[lang]} {photoCredit(lang, photos.finish.credit)}</figcaption>
+          <figcaption>{kidsRuns.photoNote[lang]} {photoCredit(lang, photos.girlsMedals.credit)}</figcaption>
         </figure>
         <div className="partner-copy">
           <header className="partner-heading"><p className="eyebrow">{say(lang, 'Sobota, 12 czerwca 2027', 'Samstag, 12. Juni 2027')}</p><h2 id="biegi-dzieci-o-biegach">{say(lang, 'Sportowe święto najmłodszych', 'Das Sportfest der Jüngsten')}</h2></header>

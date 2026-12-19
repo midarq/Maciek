@@ -109,7 +109,7 @@ export function Home2027({ lang }: Props) {
       <div className="home-hero__visual"><picture><source media="(max-width: 767px)" srcSet={srcSet(edition.heroMobileImage)} sizes="100vw" width="1536" height="1024" /><img className="home-hero__image" src={localUrl(edition.heroImage)} srcSet={srcSet(edition.heroImage)} sizes="100vw" width="1983" height="793" alt="" fetchPriority="high" /></picture><span className="home-hero__location"><Icon name="pin" />Lipiany</span></div>
       <div className="discipline-stripe" aria-hidden="true"><span /><span /><span /></div>
     </section>
-    <section className="section races-section" id="zawody"><div className="shell"><header className="section-heading"><p className="eyebrow">{ui(lang, 'Wybierz swoją konkurencję', 'Wähle deine Disziplin')}</p><h2>{ui(lang, 'Zawody', 'Wettkämpfe')}</h2></header><div className="race-grid edition-race-grid">{events2027.map(event => <EventCard lang={lang} event={event} key={event.id} sizes="(max-width: 1199px) 50vw, (max-width: 1536px) 23vw, 360px" />)}</div><FoxterNotice lang={lang} /></div></section>
+    <section className="section races-section" id="zawody"><div className="shell"><header className="section-heading"><p className="eyebrow">{ui(lang, 'Wybierz swoją konkurencję', 'Wähle deine Disziplin')}</p><h2>{ui(lang, 'Zawody', 'Wettkämpfe')}</h2></header><div className="race-grid edition-race-grid">{events2027.map(event => <EventCard lang={lang} event={event} key={event.id} sizes="(max-width: 1199px) 50vw, (max-width: 1536px) 23vw, 360px" />)}</div></div></section>
     <NewsSection lang={lang} />
     <section className="section weekend-overview"><div className="shell">
       <header className="weekend-overview__heading"><p className="eyebrow">{ui(lang, 'Jeden weekend. Wiele powodów, by tu być.', 'Ein Wochenende. Viele Gründe, dabei zu sein.')}</p><h2>{ui(lang, 'Sport i spotkanie', 'Sport und Begegnung')}</h2></header>
@@ -127,16 +127,17 @@ export function Home2027({ lang }: Props) {
       })}</div>
     </div></section>
     <section className="partners-section"><div className="shell"><PartnerGroups lang={lang} /></div></section>
+    <div className="shell"><FoxterNotice lang={lang} /></div>
   </>
 }
-// Nowości 2027 (instrukcje A1 i A2): klasyfikacja debiutantów i bezpłatne biegi dzieci; na górze kart zdjęcie debiutanta i dzieci z medalami.
+// Nowości 2027 (instrukcje A1 i A2): klasyfikacja debiutantów i bezpłatne biegi dzieci; w kartach zdjęcie debiutanta i chłopców na wspólnym finiszu.
 function NewsPhoto({ lang, photo }: Props & { photo: { src: string; width: number; height: number; credit: string; alt: Localized } }) {
   return <figure className="news-card__photo"><img src={localUrl(photo.src)} srcSet={srcSet(photo.src)} sizes="(max-width: 767px) 100vw, 600px" width={photo.width} height={photo.height} alt={photo.alt[lang]} loading="lazy" decoding="async" /><figcaption>{photoCredit(lang, photo.credit)}</figcaption></figure>
 }
 function NewsCards({ lang }: Props) {
   return <div className="news-grid">
     <article className="news-card news-card--first"><NewsPhoto lang={lang} photo={firstTriathlon.photo} /><p className="eyebrow">{ui(lang, 'Nowość 2027 · Sprint 4:18:4', 'Neu 2027 · Sprint 4:18:4')}</p><h3>{firstTriathlon.eyebrow[lang]}</h3><p>{firstTriathlon.short[lang]}</p><Link className="text-link" to={`${path(lang, 'zawody/triathlon-lipiany')}#sprint`}>{ui(lang, 'Poznaj zasady', 'Zu den Regeln')}<Icon /></Link></article>
-    <article className="news-card news-card--kids"><NewsPhoto lang={lang} photo={kidsRuns.photos.finish} /><p className="eyebrow">{ui(lang, 'Sobota, 12 czerwca · udział bezpłatny', 'Samstag, 12. Juni · kostenlos')}</p><h3>{kidsRuns.title[lang]}</h3><p>{kidsRuns.description[lang]} {ui(lang, 'Start od 16:45, limit 150 dzieci.', 'Start ab 16:45 Uhr, maximal 150 Kinder.')}</p><Link className="text-link" to={path(lang, kidsRuns.slug)}>{ui(lang, 'Zobacz szczegóły', 'Mehr erfahren')}<Icon /></Link></article>
+    <article className="news-card news-card--kids"><NewsPhoto lang={lang} photo={kidsRuns.photos.boysFinish} /><p className="eyebrow">{ui(lang, 'Sobota, 12 czerwca · udział bezpłatny', 'Samstag, 12. Juni · kostenlos')}</p><h3>{kidsRuns.title[lang]}</h3><p>{kidsRuns.description[lang]} {ui(lang, 'Start od 16:45, limit 150 dzieci.', 'Start ab 16:45 Uhr, maximal 150 Kinder.')}</p><Link className="text-link" to={path(lang, kidsRuns.slug)}>{ui(lang, 'Zobacz szczegóły', 'Mehr erfahren')}<Icon /></Link></article>
   </div>
 }
 function NewsSection({ lang }: Props) {
@@ -309,7 +310,7 @@ export function Harmonogram2027({ lang }: Props) {
 // Zakładka „Zawody”: przegląd wszystkich startów, podstrony zawodów i regulaminy pod wspólnym wyborem u góry.
 // Przegląd wszystkich zawodów jest na stronie głównej (#zawody); osobnej strony /zawody/ nie ma.
 export const competitionsCrumb = (lang: Locale) => ({ label: ui(lang, 'Zawody', 'Wettkämpfe'), to: `${path(lang)}#zawody` })
-// Tekst informacyjny pod kartami zawodów na stronie głównej, gdzie są przyciski zapisu (projekt RODO organizatora, grudzień 2026).
+// Tekst informacyjny o zapisach i danych na samym dole strony głównej, nad stopką (projekt RODO organizatora, grudzień 2026).
 export function FoxterNotice({ lang }: Props) {
   return <aside className="foxter-notice" aria-label={ui(lang, 'Informacja o zapisach i danych', 'Hinweis zur Anmeldung und zum Datenschutz')}><p>{ui(lang, 'Zapisy obsługuje Foxter Group Sp. z o.o. na foxter-sport.pl. Foxter zbiera dane w formularzu i udostępnia organizatorowi zakres potrzebny do przeprowadzenia zawodów. Za organizację wydarzenia i związane z nią przetwarzanie danych odpowiada Stowarzyszenie Epidemia Sportu, ul. Barlinecka 3J, 74-240 Lipiany (info@triathlon-lipiany.pl).', 'Die Anmeldung wird von der Foxter Group Sp. z o.o. auf foxter-sport.pl abgewickelt. Foxter erhebt die Daten im Formular und stellt dem Veranstalter den für die Durchführung der Wettkämpfe nötigen Umfang bereit. Für die Organisation der Veranstaltung und die damit verbundene Datenverarbeitung ist der Verein Stowarzyszenie Epidemia Sportu, ul. Barlinecka 3J, 74-240 Lipiany (info@triathlon-lipiany.pl), verantwortlich.')} {ui(lang, 'Zobacz', 'Siehe')} <Link to={path(lang, 'polityka-prywatnosci')}>{ui(lang, 'Politykę prywatności organizatora', 'Datenschutzerklärung des Veranstalters')}</Link> {ui(lang, 'oraz', 'und')} <a href="https://foxter-sport.pl/polityka-prywatnosci" target="_blank" rel="noopener noreferrer">{ui(lang, 'Politykę prywatności Foxtera', 'Datenschutzerklärung von Foxter')}</a>.</p></aside>
 }
