@@ -1,0 +1,66 @@
+/* Harmonogram jako timetable (src/schedule-timetable.tsx). Kolor = zawody, jak w filtrze. */
+.tt-tone--triathlon-lipiany { --c: #fdb813; --t: #fff4d4; --c-ink: #7a5600; --on: #0b0d12; }
+.tt-tone--open-water { --c: #116fb6; --t: #e4f0fa; --c-ink: #0d5a94; --on: #fff; }
+.tt-tone--bieg-nad-wadolem { --c: #84c441; --t: #edf7e2; --c-ink: #3d6b12; --on: #0b0d12; }
+.tt-tone--biegi-dzieci { --c: #4f9a26; --t: #f5fbee; --c-ink: #3d6b12; --on: #fff; }
+.tt-tone--festyn { --c: #8b98a1; --t: #eff1f3; --c-ink: #4a5862; --on: #fff; }
+.tt-dot { flex: none; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.tt-tone--biegi-dzieci .tt-dot { background: #fff; box-shadow: inset 0 0 0 3px var(--c); }
+
+.subpage .tt-section { padding-top: 16px; }
+.subpage .section.tt-section--list { padding-bottom: 0; }
+.tt-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: 16px; }
+.tt-daytabs { display: flex; gap: 8px; }
+.tt-daytabs button { display: flex; flex-direction: column; align-items: flex-start; min-width: 150px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font: 500 15px/1.2 var(--font-family); text-transform: capitalize; cursor: pointer; }
+.tt-daytabs button strong { font-size: 21px; text-transform: none; }
+.tt-daytabs button[aria-pressed="true"] { border-color: var(--navy); background: var(--navy); color: #fff; }
+.tt-view { display: flex; align-items: center; gap: 6px; }
+.tt-view span { margin-right: 4px; color: var(--muted); font-size: 15px; font-weight: 600; }
+.tt-view button { min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); font: 600 16px/1.2 var(--font-family); cursor: pointer; }
+.tt-view button[aria-pressed="true"] { border-color: var(--navy); background: var(--blue-pale); }
+.tt-hint { margin: -6px 0 12px; color: var(--muted); font-size: 15px; }
+
+/* Siatka godzin */
+.tt__scroll { border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.tt__grid { --axis: 52px; display: grid; column-gap: 8px; padding: 0 8px 8px 0; }
+.tt__corner, .tt__head { position: sticky; z-index: 4; top: var(--header-height); background: var(--paper); }
+.tt__corner { left: 0; z-index: 5; }
+.tt__head { display: flex; align-items: flex-end; min-height: 64px; margin: 0 0 8px; padding: 10px 8px 8px; border-bottom: 4px solid var(--c); font-size: 18px; line-height: 1.15; }
+.tt__grid > .tt-axis { position: sticky; z-index: 3; left: 0; background: var(--paper); }
+.tt-col { position: relative; border: 1px solid var(--line); border-radius: 6px; background-color: #fff; background-image: linear-gradient(var(--line) 1px, transparent 1px); background-size: 100% var(--tt-hour); }
+.tt-axis { position: relative; }
+.tt-axis span { position: absolute; right: 8px; transform: translateY(-50%); color: var(--muted); font-size: 13px; font-weight: 700; }
+.tt-axis span:first-child { transform: none; }
+.tt-block { position: absolute; display: flex; flex-direction: column; gap: 1px; padding: 3px 6px; overflow: hidden; border: 0; border-left: 4px solid var(--c); border-radius: 4px; background: var(--t); color: var(--ink); font: 500 14px/1.15 var(--font-family); text-align: left; cursor: pointer; box-shadow: 0 0 0 1px #fff; }
+.tt-tone--biegi-dzieci.tt-block { background: repeating-linear-gradient(135deg, #f5fbee 0 8px, #e7f4d8 8px 16px); }
+.tt-block:hover, .tt-block:focus-visible { z-index: 3; outline: 0; box-shadow: 0 0 0 2px var(--navy), 0 6px 16px #091b2826; }
+.tt-block__time { flex: none; color: var(--c-ink); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.tt-block__name { display: -webkit-box; -webkit-line-clamp: var(--lines, 2); -webkit-box-orient: vertical; overflow: hidden; }
+.tt-block--start { z-index: 2; background: var(--c) !important; color: var(--on); font-weight: 700; }
+.tt-block--start .tt-block__time { color: inherit; }
+
+/* Szczegóły punktu */
+.tt-sheet { position: fixed; z-index: 95; left: 50%; bottom: 16px; width: min(560px, calc(100vw - 24px)); padding: 18px 20px 16px; border-top: 6px solid var(--c); border-radius: 10px; background: #fff; box-shadow: 0 18px 50px #091b2840, 0 0 0 1px #091b2814; transform: translateX(-50%); }
+.tt-sheet h3 { margin: 4px 40px 6px 0; font-size: 24px; line-height: 1.2; }
+.tt-sheet__close { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--paper); color: var(--ink); font-size: 26px; line-height: 1; cursor: pointer; }
+.tt-sheet__tag { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--c-ink); font-size: 14px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.tt-sheet__when, .tt-sheet__place { margin: 0 0 4px; font-size: 18px; }
+.tt-sheet__place { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+.tt-sheet__actions { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 10px; }
+.tt-sheet__actions .text-link { font-size: 17px; gap: 8px; }
+
+@media (max-width: 899px) {
+  /* Na telefonie timetable przewija się w ramce w obie strony: nagłówki kolumn i godziny zostają na wierzchu. */
+  .tt__scroll { max-height: calc(100svh - var(--header-height) - 24px); overflow: auto; }
+  .tt__grid { --axis: 44px; }
+  .tt__corner, .tt__head { top: 0; }
+}
+@media (max-width: 767px) {
+  .tt-toolbar { align-items: stretch; }
+  .tt-daytabs { flex-basis: 100%; }
+  .tt-daytabs button { flex: 1; min-width: 0; }
+}
+@media print {
+  .tt-sheet, .tt-view, .tt-hint { display: none !important; }
+  .tt__scroll { max-height: none; overflow: visible; }
+}

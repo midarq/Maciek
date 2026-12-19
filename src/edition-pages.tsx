@@ -1,10 +1,10 @@
-import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router'
 import { contact, labels, path } from './data'
 import type { Locale, Localized } from './data'
 import { edition, editionCopy, eventById, events2027, eventDistance, eventPath, highlightedStarts, registrationOpen, say, scheduleFilterOf, scheduleFilters, schedulePath, signupUrl, startSlot, text, triathlonVariants, variantStart } from './edition'
 import type { Event2027, EventId, ScheduleFilter, ScheduleItem, TriathlonVariant } from './edition'
-import { Icon, Loading, PageIntro, PageMeta, PartnerGroups } from './components'
+import { Icon, PageIntro, PageMeta, PartnerGroups } from './components'
 import { srcSet } from './images'
 import { localUrl } from './urls'
 import { archivedSitePlan, archivalVideo, arrivalLater, childrenWaves, confirmations, reviewContent, routeLaps, ruleDocuments, showDetail } from './details'
@@ -12,6 +12,7 @@ import type { RouteMap, RuleDocument } from './details'
 import { RuleDocumentArticle, RulesBundle, RulesDirectory, RulesFor } from './rules'
 import { faq, firstTriathlon, kidsRuns } from './kids-runs'
 import { photoCredit } from './partner-offer'
+import { DayTabs, firstStartDay, scheduleDays, ScheduleTimetable } from './schedule-timetable'
 
 type Props = { lang: Locale }
 const ui = say
@@ -246,29 +247,22 @@ function RunningContent({ lang }: Props) {
 function RunningArchive({ lang }: Props) {
   return <Section title={ui(lang, 'Film z zawodów', 'Wettkampffilm')} eyebrow={ui(lang, 'Archiwum', 'Archiv')}><figure className="archival-video"><video controls playsInline preload="none" poster={localUrl('/assets/img/home-bieg-clean.webp')} aria-label={ui(lang, 'Bieg nad Wądołem — film archiwalny', 'Lauf am Wądół — Archivfilm')}><source src={localUrl(archivalVideo)} type="video/mp4" /><a href={localUrl(archivalVideo)}>{ui(lang, 'Otwórz film', 'Film öffnen')}</a></video><figcaption>{ui(lang, 'Materiał z poprzedniej edycji.', 'Material einer früheren Ausgabe.')}</figcaption></figure></Section>
 }
-// ROBOCZE (grudzień 2026): warianty kalendarza do wyboru, tylko pod ?wariant=0…5 (src/schedule-variants.tsx).
-const ScheduleVariants = lazy(() => import('./schedule-variants'))
-const scheduleVariants: [string, string][] = [['0', 'Obecny: lista'], ['1', '1. Kalendarz tygodnia'], ['2', '2. Timetable zawodów'], ['3', '3. Oś czasu z kartkami'], ['4', '4. Kalendarz miesiąca'], ['5', '5. Mój plan']]
-const variantHints: Record<string, string> = {
-  '0': 'Obecna wersja: tabela godzin dzień po dniu.',
-  '1': 'Jak Google Kalendarz: sobota i niedziela obok siebie, godziny w dół, kolor = zawody. Kliknij blok, żeby zobaczyć szczegóły. Na telefonie jeden dzień naraz.',
-  '2': 'Jak timetable festiwalu muzycznego: jeden dzień, każda kolumna to jedne zawody (w niedzielę osobno dzieci, olimpijka, sprint, biuro i strefa zmian).',
-  '3': 'Kartka z kalendarza i oś czasu dnia. Starty wyróżnione, przy każdym punkcie zawody i miejsce. Najlepsza czytelność na telefonie.',
-  '4': 'Kalendarz czerwca: weekend zawodów i termin zapisów na biegi dzieci (6.06). Kliknij dzień, a poniżej pokaże się jego harmonogram.',
-  '5': 'Zawodnik zaznacza swoje starty i dostaje osobisty plan: tylko jego pakiety, odprawy, start i dekorację. Plan można pobrać do kalendarza w telefonie.',
-}
-// Jeden harmonogram weekendu z filtrem zawodów (?zawody=…). Bez filtra każdy punkt ma etykietę zawodów.
+// Jeden harmonogram weekendu z filtrem zawodów (?zawody=…). Domyślnie timetable jednego dnia
+// (dzień z #2027-06-12 albo dzień pierwszego startu), a ?widok=lista pokazuje tabelę godzin dzień po dniu.
 export function Harmonogram2027({ lang }: Props) {
   const [params, setParams] = useSearchParams()
+  const { hash } = useLocation()
   const active = scheduleFilters.find(filter => filter.id === params.get('zawody')) || null
   const rows = active ? edition.schedule.filter(row => active.events.includes(row.event)) : edition.schedule
   const update = (key: string, value: string | null) => { const next = new URLSearchParams(params); if (value) next.set(key, value); else next.delete(key); setParams(next, { replace: true, preventScrollReset: true }) }
   const choose = (id: ScheduleFilter | null) => update('zawody', id)
   const festival = !active || active.id === 'festyn' || active.id === 'biegi-dzieci'
-  const variant = params.get('wariant'), calendar = variant && variant !== '0' && variantHints[variant] ? Number(variant) : 0
+  const list = params.get('widok') === 'lista'
+  const [picked, setPicked] = useState(hash.slice(1))
+  useEffect(() => { if (hash) setPicked(hash.slice(1)) }, [hash])
+  const days = scheduleDays(rows), day = days.includes(picked) ? picked : firstStartDay(rows)
+  const notes = !active || active.id === 'triathlon-lipiany'
   return <><PageMeta lang={lang} title={ui(lang, 'Harmonogram 2027', 'Zeitplan 2027')} /><PageIntro lang={lang} title={ui(lang, 'Harmonogram weekendu', 'Zeitplan des Wochenendes')} crumb={labels[lang].program} lead={editionCopy.weekend[lang]} image="/assets/img/weekend-program.jpg" />
-    {variant !== null && <div className="shell"><div className="sv-switch"><p className="sv-switch__label">Podgląd roboczy — wariant harmonogramu</p><div className="sv-switch__options" role="group" aria-label="Wariant harmonogramu">{scheduleVariants.map(([id, label]) => <button type="button" key={id} aria-pressed={(variantHints[variant] ? variant : '0') === id} onClick={() => update('wariant', id)}>{label}</button>)}</div><p className="sv-switch__hint">{variantHints[variant] || variantHints['0']}</p></div></div>}
-    {calendar === 5 ? <Suspense fallback={<Loading lang={lang} />}><ScheduleVariants lang={lang} variant={5} rows={edition.schedule} /></Suspense> : <>
     <div className="schedule-filter shell">
       <p className="schedule-filter__label" id="schedule-filter-label">{ui(lang, 'Pokaż harmonogram:', 'Zeitplan anzeigen:')}</p>
       <div className="schedule-filter__options" role="group" aria-labelledby="schedule-filter-label">
@@ -277,11 +271,16 @@ export function Harmonogram2027({ lang }: Props) {
       </div>
       {active?.page && <div className="schedule-filter__more"><Link className="text-link" to={path(lang, active.page)}>{ui(lang, `${active.label.pl}: dystanse, trasa, regulamin i zapisy`, `${active.label.de}: Distanzen, Strecke, Reglement und Anmeldung`)}<Icon /></Link>{active.signup && <SignupButton compact lang={lang} event={active.signup} />}</div>}
     </div>
-    {variant !== null && <Suspense fallback={<Loading lang={lang} />}><ScheduleVariants lang={lang} variant={calendar} rows={rows} /></Suspense>}
-    {calendar ? (!active || active.id === 'triathlon-lipiany') && <Section title="" className="program-day"><DayNotes lang={lang} date="2027-06-13" /></Section> : edition.days.map(day => {
-      const dayRows = rows.filter(row => row.day === day.date)
-      return dayRows.length ? <Section id={day.date} key={day.date} title={day.name[lang]} className="program-day"><Schedule lang={lang} rows={dayRows} showEvent={!active} />{(!active || active.id === 'triathlon-lipiany') && <DayNotes lang={lang} date={day.date} />}</Section> : null
-    })}</>}
+    <section className={`section tt-section${list ? ' tt-section--list' : ''}`} id={list ? undefined : day}><div className="shell">
+      <div className="tt-toolbar">{list ? <span /> : <DayTabs lang={lang} days={days} current={day} onChange={setPicked} />}
+        <div className="tt-view" role="group" aria-label={ui(lang, 'Widok harmonogramu', 'Ansicht des Zeitplans')}><span>{ui(lang, 'Widok:', 'Ansicht:')}</span><button type="button" aria-pressed={!list} onClick={() => update('widok', null)}>{ui(lang, 'Kalendarz', 'Kalender')}</button><button type="button" aria-pressed={list} onClick={() => update('widok', 'lista')}>{ui(lang, 'Lista', 'Liste')}</button></div>
+      </div>
+      {!list && <><p className="tt-hint">{ui(lang, 'Kliknij punkt, żeby zobaczyć miejsce i dodać go do kalendarza.', 'Klicke auf einen Programmpunkt für Ort und Kalendereintrag.')}</p><ScheduleTimetable lang={lang} rows={rows} day={day} />{notes && <DayNotes lang={lang} date={day} />}</>}
+    </div></section>
+    {list && edition.days.map(item => {
+      const dayRows = rows.filter(row => row.day === item.date)
+      return dayRows.length ? <Section id={item.date} key={item.date} title={item.name[lang]} className="program-day"><Schedule lang={lang} rows={dayRows} showEvent={!active} />{notes && <DayNotes lang={lang} date={item.date} />}</Section> : null
+    })}
     {festival && <Section title={ui(lang, 'Sobotni festyn', 'Samstagsfest')} eyebrow={ui(lang, 'Sport i spotkanie', 'Sport und Begegnung')}><div className="resource-grid"><section className="info-panel info-panel--blue"><h3>{ui(lang, 'Festyn rodzinny', 'Familienfest')}</h3><p>{editionCopy.party[lang]}</p><Link className="text-link" to={path(lang, kidsRuns.slug)}>{ui(lang, 'Bezpłatne biegi dzieci — zasady i zapisy', 'Kostenlose Kinderläufe — Regeln und Anmeldung')}</Link></section>{reviewContent && <section className="info-panel"><h3>{ui(lang, 'Spotkanie uczestników', 'Treffen für Teilnehmer')}</h3><PendingDetails lang={lang} fields={[text('Miejsce i godzina', 'Ort und Uhrzeit'), text('Uczestnicy i zasady wstępu', 'Teilnehmer und Eintritt'), text('Część festynu czy osobne wydarzenie', 'Teil des Festes oder eigene Veranstaltung')]} />{edition.party.audience && <p>{edition.party.audience}</p>}{edition.party.entryRules && <p>{edition.party.entryRules}</p>}</section>}</div></Section>}
   </>
 }
