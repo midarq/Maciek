@@ -304,9 +304,13 @@ export function Harmonogram2027({ lang }: Props) {
     if (list.current && list.current.getBoundingClientRect().top < 0) list.current.scrollIntoView()
   }
   const notes = !active || active.id === 'triathlon-lipiany' || active.id === 'dzieci'
+  // ROBOCZE (19.12): ?filtr=rog = filtr jako pływający przycisk w prawym dolnym rogu zamiast w linijce z datą.
+  const corner = params.get('filtr') === 'rog', pick = <SchedulePick lang={lang} active={active} choose={choose} />
   return <><PageMeta lang={lang} title={ui(lang, 'Harmonogram 2027', 'Zeitplan 2027')} /><PageIntro lang={lang} title={ui(lang, 'Harmonogram weekendu', 'Zeitplan des Wochenendes')} crumb={labels[lang].program} image="/assets/img/weekend-program.jpg" />
     <section className="section weekend-schedule-section" ref={list}><div className="shell">
-      <WeekendSchedule lang={lang} rows={rows} notes={notes} pick={<SchedulePick lang={lang} active={active} choose={choose} />} />
+      <WeekendSchedule lang={lang} rows={rows} notes={false} pick={corner ? null : pick} />
+      {corner && <div className="schedule-corner">{pick}</div>}
+      {notes && <ImportantNotes lang={lang} />}
     </div></section>
   </>
 }

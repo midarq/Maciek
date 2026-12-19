@@ -1233,6 +1233,12 @@ h4, h5, h6 { font-size: var(--title-sm); }
 .schedule-pick__option { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 12px; border: 0; border-radius: 8px; background: none; color: #c3cfd8; font: 600 18px/1.2 var(--font-family); text-align: left; white-space: nowrap; cursor: pointer; }
 .schedule-pick__option:hover { background: rgba(255, 255, 255, .08); color: #fff; }
 .schedule-pick__option[aria-pressed="true"] { background: rgba(255, 255, 255, .14); color: #fff; }
+/* ROBOCZE: filtr w prawym dolnym rogu (?filtr=rog). Granatowy przycisk przyklejony do dołu ekranu, dopóki widać listę; lista rozwija się do góry. */
+.schedule-corner { position: sticky; z-index: 6; bottom: 20px; display: flex; justify-content: flex-end; margin-top: 20px; }
+.schedule-corner .schedule-pick__button { height: 48px; padding: 0 14px 0 18px; border-color: var(--navy); background: var(--navy); color: #fff; box-shadow: 0 10px 28px rgba(9, 27, 40, .32); }
+.schedule-corner .schedule-pick__button:hover { background: #12304a; }
+.schedule-corner .schedule-pick__button[class*="schedule-tone--"] { border-color: var(--c); }
+.schedule-corner .schedule-pick__menu { top: auto; bottom: calc(100% + 10px); }
 .weekend-schedule__list { margin: 0; padding: 0; list-style: none; }
 .weekend-schedule .weekend-schedule__row { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 16px; position: relative; padding: 10px 8px 10px 16px; border-bottom: 1px solid var(--line); font-size: 18px; line-height: 1.35; }
 /* Pasek zawodów jako zaokrąglona kreska z odstępem od sąsiednich punktów. */
@@ -1243,9 +1249,10 @@ h4, h5, h6 { font-size: var(--title-sm); }
 .weekend-schedule__place { color: var(--muted); font-size: 15px; font-weight: 400; }
 /* Starty: ten sam krój i rozmiar, tylko półgruby (600), żeby nie wyglądały jak inna czcionka. */
 .weekend-schedule__row.is-start .weekend-schedule__name { font-weight: 600; color: var(--ink); }
-/* Starty w samej ramce w kolorze zawodów, bez tła (ramka zastępuje kreskę). */
-.weekend-schedule .weekend-schedule__row.is-start { margin: 6px 0; padding: 12px 8px 12px 14px; border: 2px solid var(--c); border-radius: 8px; }
-.weekend-schedule__row.is-start::before { display: none; }
+/* Starty: kreska zostaje (grubsza), od niej w prawo miękka poświata w kolorze zawodów, zanikająca do zera. */
+.weekend-schedule__row.is-start { isolation: isolate; }
+.weekend-schedule__row.is-start::before { width: 7px; }
+.weekend-schedule__row.is-start::after { content: ''; position: absolute; z-index: -1; top: 7px; right: 0; bottom: 7px; left: 0; border-radius: 5px; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 22%, transparent), transparent 85%); }
 .weekend-schedule-section .schedule-notes { margin-top: 48px; }
 .subpage .weekend-schedule-section .schedule-notes h2 { margin: 0 0 12px; font-size: 26px; }
 .subpage .weekend-schedule-section .schedule-notes li { font-size: 17px; }
