@@ -12,6 +12,7 @@ import type { RouteMap, RuleDocument } from './details'
 import { RuleDocumentArticle, RulesBundle, RulesDirectory, RulesFor } from './rules'
 import { faq, firstTriathlon, kidsRuns } from './kids-runs'
 import { photoCredit } from './partner-offer'
+import { CompetitionsVersion, competitionVersions } from './zawody-wersje'
 
 type Props = { lang: Locale }
 const ui = say
@@ -341,6 +342,11 @@ function StartsOverview({ lang }: Props) {
   </tbody></table></div></section>)}</div>
 }
 export function Competitions2027({ lang }: Props) {
+  // ROBOCZE (19.12): ?wersja=1…3 pokazuje nowe wersje strony do porównania (src/zawody-wersje.tsx).
+  const [params] = useSearchParams(), version = competitionVersions.find(([id]) => id === params.get('wersja'))?.[0]
+  if (version) return <><PageMeta lang={lang} title={ui(lang, 'Zawody 2027', 'Wettkämpfe 2027')} /><PageIntro lang={lang} title={ui(lang, 'Zawody', 'Wettkämpfe')} image="/assets/img/home-hero-triathlon.webp" />
+    <div className="shell"><div className="look-switch"><p className="look-switch__label">Podgląd roboczy</p><div className="look-switch__row"><span>Wersja:</span>{competitionVersions.map(([id, label]) => <Link key={id} to={`?wersja=${id}`} replace aria-current={id === version}>{label}</Link>)}</div></div></div>
+    <CompetitionsVersion lang={lang} version={version} /></>
   return <><PageMeta lang={lang} title={ui(lang, 'Zawody 2027', 'Wettkämpfe 2027')} /><CompetitionTabs lang={lang} current="zawody" /><PageIntro lang={lang} title={ui(lang, 'Zawody', 'Wettkämpfe')} lead={ui(lang, 'Wybierz zawody powyżej, aby zobaczyć dystanse, trasę, regulamin i zapisy. Poniżej wszystkie starty weekendu w skrócie.', 'Wähle oben einen Wettkampf, um Distanzen, Strecke, Reglement und Anmeldung zu sehen. Unten alle Starts des Wochenendes im Überblick.')} image="/assets/img/home-hero-triathlon.webp" />
     <Section title={ui(lang, 'Wszystkie starty', 'Alle Starts')} eyebrow={edition.weekend[lang]}><StartsOverview lang={lang} /><div className="section-actions"><RulesBundle lang={lang} /><Link className="text-link" to={path(lang, 'harmonogram')}>{ui(lang, 'Pełny harmonogram weekendu: biura, odprawy, limity i dekoracje', 'Der vollständige Zeitplan: Büros, Besprechungen, Zeitlimits und Siegerehrungen')}</Link></div></Section>
   </>
