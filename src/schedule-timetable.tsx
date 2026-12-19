@@ -103,14 +103,14 @@ function Axis({ from, to, scale }: { from: number; to: number; scale: number }) 
 }
 
 // W niedzielę triathlon rozpada się na kolumny: biuro i strefa zmian, dzieci, olimpijka, sprint.
-const sundayTracks: Record<string, string> = {
+export const sundayTracks: Record<string, string> = {
   'tri-pakiety-dzieci': 'tri-dzieci', 'dzieci-odprawa': 'tri-dzieci', dzieci: 'tri-dzieci', 'dzieci-dekoracja': 'tri-dzieci',
   'triathlon-odprawa': 'tri-olimpijka', olimpijka: 'tri-olimpijka', 'olimpijka-limit-rower': 'tri-olimpijka', 'olimpijka-limit': 'tri-olimpijka', 'olimpijka-dekoracja': 'tri-olimpijka',
   'sprint-odprawa': 'tri-sprint', sprint: 'tri-sprint', 'sprint-limit': 'tri-sprint', 'sztafety-sprint-limit': 'tri-sprint', 'sprint-dekoracja': 'tri-sprint',
   'triathlon-office': 'tri-strefa', 'triathlon-rowery': 'tri-strefa', 'trasa-kolarska-zamkniecie': 'tri-strefa', 'triathlon-rowery-odbior': 'tri-strefa',
 }
-const trackOrder = ['open-water', 'bieg-nad-wadolem', 'biegi-dzieci', 'triathlon-lipiany', 'tri-strefa', 'tri-dzieci', 'tri-olimpijka', 'tri-sprint', 'festyn']
-const trackNames: Record<string, Localized> = {
+export const trackOrder = ['open-water', 'bieg-nad-wadolem', 'biegi-dzieci', 'triathlon-lipiany', 'tri-strefa', 'tri-dzieci', 'tri-olimpijka', 'tri-sprint', 'festyn']
+export const trackNames: Record<string, Localized> = {
   'tri-strefa': text('Biuro i strefa zmian', 'Büro und Wechselzone'), 'tri-dzieci': text('Triathlon dzieci', 'Kindertriathlon'),
   'tri-olimpijka': text('Olimpijka i sztafety olimpijskie', 'Olympisch und olympische Staffeln'), 'tri-sprint': text('Sprint 4:18:4 i sztafety krótkie', 'Sprint 4:18:4 und kurze Staffeln'),
   'triathlon-lipiany': text('Triathlon: pakiety na niedzielę', 'Triathlon: Unterlagen für Sonntag'),

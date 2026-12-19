@@ -1,0 +1,95 @@
+/* ROBOCZE: 5 wersji listy harmonogramu (src/schedule-lists.tsx), tylko z ?wersja=1…5. */
+.sl-tone--triathlon-lipiany { --c: #fdb813; --t: #fff4d4; }
+.sl-tone--open-water { --c: #116fb6; --t: #e4f0fa; }
+.sl-tone--bieg-nad-wadolem { --c: #84c441; --t: #edf7e2; }
+.sl-tone--biegi-dzieci { --c: #4f9a26; --t: #f0f8e8; }
+.sl-tone--festyn { --c: #8b98a1; --t: #eff1f3; }
+
+.sl-switch { margin-block: 8px 4px; padding: 12px 16px; border: 2px dashed #e0a100; border-radius: 8px; background: #fffaf0; }
+.sl-switch__label { margin: 0 0 8px; color: #7a5600; font-size: 15px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.sl-switch__options { display: flex; flex-wrap: wrap; gap: 6px; }
+.sl-switch__options a { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); font-size: 16px; font-weight: 600; text-decoration: none; }
+.sl-switch__options a[aria-current="true"] { border-color: var(--navy); background: var(--navy); color: #fff; }
+.sl-switch__hint { margin: 8px 0 0; color: var(--muted); font-size: 15px; line-height: 1.35; }
+.subpage .sl-section { padding-top: 24px; }
+
+.sl { display: grid; grid-template-columns: repeat(var(--days), minmax(0, 1fr)); align-items: start; gap: 48px; }
+.sl-dayhead { display: flex; align-items: baseline; gap: 12px; margin: 0 0 8px; padding-bottom: 10px; border-bottom: 3px solid var(--navy); font-size: 32px; line-height: 1.1; }
+.sl-dayhead__weekday { text-transform: capitalize; }
+.sl-dayhead__date { color: var(--muted); font-size: 21px; font-style: normal; font-weight: 600; }
+.sl-list { margin: 0; padding: 0; list-style: none; }
+.sl-time { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sl-what { display: flex; flex-direction: column; min-width: 0; }
+.sl-place { margin-top: 2px; color: var(--muted); font-size: 15px; line-height: 1.35; }
+.sl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* 1. Lista klasyczna */
+.sl--v1 .sl-row { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 10px 8px 10px 12px; border-bottom: 1px solid var(--line); border-left: 4px solid var(--c); font-size: 18px; line-height: 1.3; }
+.sl--v1 .sl-row.is-start { background: var(--t); }
+.sl--v1 .is-start .sl-name { font-weight: 700; }
+
+/* 2. Pogrupowana po zawodach */
+.sl-group h4 { margin: 28px 0 4px; padding-left: 10px; border-left: 5px solid var(--c); font-size: 21px; line-height: 1.2; }
+.sl--v2 .sl-row { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 6px 0 6px 15px; border-bottom: 1px dotted var(--line); font-size: 17px; line-height: 1.3; }
+.sl--v2 .is-start { font-weight: 700; }
+.sl--v2 .is-start .sl-name::after { content: ''; display: inline-block; width: 8px; height: 8px; margin-left: 8px; border-radius: 50%; background: var(--c); vertical-align: middle; }
+
+/* 3. Oś czasu */
+.sl--v3 .sl-dayhead { position: sticky; z-index: 2; top: var(--header-height); padding-top: 10px; background: var(--paper); }
+.sl-axis { position: relative; margin: 0; padding: 4px 0 0; list-style: none; }
+.sl-axis::before { content: ''; position: absolute; top: 14px; bottom: 14px; left: 99px; width: 2px; background: var(--line); }
+.sl-axis__item { display: grid; grid-template-columns: 88px 24px minmax(0, 1fr); padding: 7px 0; font-size: 17px; line-height: 1.3; }
+.sl-axis__item .sl-time { padding-right: 10px; text-align: right; }
+.sl-axis__dot { position: relative; z-index: 1; justify-self: center; width: 12px; height: 12px; margin-top: 4px; border: 3px solid var(--c); border-radius: 50%; background: #fff; }
+.sl-axis__item .sl-what { padding-left: 8px; }
+.sl-axis__item.is-start .sl-axis__dot { width: 18px; height: 18px; margin-top: 1px; border: 0; background: var(--c); box-shadow: 0 0 0 4px var(--t); }
+.sl-axis__item.is-start .sl-what { margin: -5px 0 -3px 6px; padding: 5px 10px; border-radius: 6px; background: var(--t); }
+.sl-axis__item.is-start .sl-name { font-size: 19px; font-weight: 700; }
+
+/* 4. Plakat */
+.sl--v4 { gap: 24px; }
+.sl-poster { padding: 24px 28px 28px; border-radius: 12px; background: var(--navy); color: #c9d5de; }
+.sl-poster .sl-dayhead { border-color: var(--yellow); color: #fff; }
+.sl-poster .sl-dayhead__date { color: var(--yellow); }
+.sl-poster .sl-row { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid #ffffff1a; font-size: 18px; line-height: 1.3; }
+.sl-poster .sl-row:last-child { border-bottom: 0; }
+.sl-poster .sl-time { color: var(--yellow); }
+.sl-poster .sl-name::before { content: ''; display: inline-block; width: 8px; height: 8px; margin: 0 10px 2px 0; border-radius: 50%; background: var(--c); vertical-align: middle; }
+.sl-poster .is-start { color: #fff; }
+.sl-poster .is-start .sl-name, .sl-poster .is-start .sl-time { font-size: 21px; font-weight: 700; }
+.sl-poster .is-start .sl-name { text-transform: uppercase; letter-spacing: .02em; }
+
+/* 5. Wspólne godziny */
+.sl--v5 { display: block; }
+.sl-hours { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.sl-hours thead th { padding: 0 14px 10px; border-bottom: 3px solid var(--navy); font-size: 28px; font-style: italic; text-align: left; }
+.sl-hours thead th:first-child { width: 72px; }
+.sl-hours tbody th { padding: 12px 12px 12px 0; color: var(--muted); font-size: 18px; text-align: right; vertical-align: top; }
+.sl-hours td { padding: 8px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.sl-hours td + td { border-left: 1px solid var(--line); }
+.sl-cell { margin: 4px 0; padding: 2px 0 2px 10px; border-left: 3px solid var(--c); font-size: 17px; line-height: 1.3; }
+.sl-cell.is-start { padding-block: 4px; background: var(--t); font-weight: 700; }
+
+@media (max-width: 767px) {
+  .sl { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .sl-dayhead { font-size: 26px; }
+  .sl-dayhead__date { font-size: 18px; }
+  .sl--v1 .sl-row, .sl--v2 .sl-row, .sl-poster .sl-row { grid-template-columns: 74px minmax(0, 1fr); gap: 10px; font-size: 17px; }
+  .sl--v1 .sl-row .sl-time, .sl--v2 .sl-row .sl-time { white-space: normal; }
+  .sl-axis::before { left: 79px; }
+  .sl-axis__item { grid-template-columns: 68px 24px minmax(0, 1fr); font-size: 16px; }
+  .sl-axis__item .sl-time { white-space: normal; }
+  /* Plakat: dni obok siebie, przewijane palcem w bok. */
+  .sl--v4 { display: flex; gap: 12px; margin-inline: -16px; padding: 0 16px 8px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; }
+  .sl--v4 .sl-day { flex: 0 0 86%; scroll-snap-align: start; }
+  .sl-poster { padding: 18px 16px 20px; }
+  .sl-poster .sl-time { white-space: normal; }
+  .sl-poster .is-start .sl-name, .sl-poster .is-start .sl-time { font-size: 18px; }
+  /* Wspólne godziny: na telefonie też obie kolumny obok siebie. */
+  .sl-hours thead th { padding: 0 6px 8px; font-size: 19px; }
+  .sl-hours thead th:first-child { width: 38px; }
+  .sl-hours tbody th { padding: 10px 4px 10px 0; font-size: 14px; }
+  .sl-hours td { padding: 6px; }
+  .sl-cell { padding-left: 6px; font-size: 14px; }
+  .sl-cell .sl-time { display: block; white-space: normal; }
+}
