@@ -429,6 +429,12 @@ a.event-signup[data-zawody="dzieci"]:hover, a.event-signup[data-zawody="dzieci"]
 .route-map-grid .route-map { min-width: 0; margin: 0; }
 .route-map-grid .route-map > a { display: block; }
 .route-map-grid .route-map img { aspect-ratio: 1169 / 826; object-fit: contain; background: #fff; }
+/* Pusta mapa trasy: ten sam kształt co mapy triathlonu, dopóki organizator nie przyśle prawdziwej. */
+.route-placeholder { display: grid; place-content: center; justify-items: center; gap: 6px; width: 100%; max-width: 760px; aspect-ratio: 1169 / 826; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); background: #fff repeating-linear-gradient(135deg, transparent 0 14px, #091b2808 14px 15px); text-align: center; }
+.route-placeholder .icon { width: 34px; height: 34px; }
+.route-placeholder strong { color: var(--ink); font-size: 22px; font-style: italic; }
+.route-placeholder span { font-size: 15px; }
+.route-note { margin-top: 16px; }
 .variant-maps { margin-block: 28px; }
 .variant-maps h3 { margin-bottom: 12px; }
 .event-resources > section > h3 { margin-bottom: 16px; }

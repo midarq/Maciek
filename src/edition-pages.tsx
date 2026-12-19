@@ -12,7 +12,8 @@ import type { RouteMap, RuleDocument } from './details'
 import { RuleDocumentArticle, RulesDirectory, RulesFor } from './rules'
 import { faq, firstTriathlon, kidsRuns } from './kids-runs'
 import { photoCredit } from './partner-offer'
-import { EventVersionPage, eventVersions } from './zawody-wersje'
+import { ruleFacts } from './rule-facts'
+import type { RuleFact } from './rule-facts'
 
 type Props = { lang: Locale }
 const ui = say
@@ -79,7 +80,7 @@ export function SignupLink({ lang, url, label, compact = false, open = true, eve
 export function SignupButton({ lang, event, variant, label, compact = false }: Props & { event: EventId; variant?: string; label?: string; compact?: boolean }) {
   return <SignupLink lang={lang} url={signupUrl(event, variant)} label={label} compact={compact} open={registrationOpen(event)} event={event} variant={variant} />
 }
-export function FoxterNote({ lang }: Props) {
+function FoxterNote({ lang }: Props) {
   return <p className="signup-note">{ui(lang, 'Zapisy prowadzi Foxter Sport — przejdziesz do serwisu foxter-sport.pl.', 'Die Anmeldung läuft über Foxter Sport — du wechselst zu foxter-sport.pl.')}</p>
 }
 function CardTitle({ lang, event }: Props & { event: Event2027 }) {
@@ -128,7 +129,7 @@ export function Home2027({ lang }: Props) {
   </>
 }
 // Tytuł na zdjęciu karty z wyróżnionym fragmentem, wspólny dla kart ze zdjęciem na głównej.
-export function AccentTitle({ title, accent }: { title: string; accent: string }) {
+function AccentTitle({ title, accent }: { title: string; accent: string }) {
   const start = title.indexOf(accent)
   if (start < 0) return <h3 className="race-card__title">{title}</h3>
   return <h3 className="race-card__title">{title.slice(0, start)}<span className="race-card__title-accent">{accent}</span>{title.slice(start + accent.length)}</h3>
@@ -177,18 +178,49 @@ function Resources({ lang, event, routeOnly = false, maps = true, route = true, 
     <div className="resource-grid">{!routeOnly && <section className="info-panel"><h3>{ui(lang, 'Pakiet startowy', 'Startpaket')}</h3><Paragraphs lang={lang} items={data.package} /></section>}{documents && <section className="info-panel"><h3>{ui(lang, 'Regulaminy', 'Reglement')}</h3><RulesFor lang={lang} event={event} facts={facts} /></section>}</div>
   </div>
 }
-function EventHero({ lang, event }: Props & { event: Event2027 }) {
-  return <PageIntro lang={lang} title={event.name[lang]} parent={competitionsCrumb(lang)} lead={event.description[lang]} image={event.image} tone={event.id} meta={eventDistance(event, lang)}><div className="button-row"><SignupButton lang={lang} event={event.id} /><Link className="text-link" to={schedulePath(lang, scheduleFilters.find(filter => filter.signup === event.id)?.id)}>{ui(lang, 'Harmonogram zawodów', 'Zeitplan des Wettkampfs')}</Link></div>{signupUrl(event.id) && <FoxterNote lang={lang} />}</PageIntro>
+// schedule: link do harmonogramu przy zapisie; strony na wspólnym schemacie mają go na dole.
+function EventHero({ lang, event, schedule = true }: Props & { event: Event2027; schedule?: boolean }) {
+  return <PageIntro lang={lang} title={event.name[lang]} parent={competitionsCrumb(lang)} lead={event.description[lang]} image={event.image} tone={event.id} meta={eventDistance(event, lang)}><div className="button-row"><SignupButton lang={lang} event={event.id} />{schedule && <Link className="text-link" to={schedulePath(lang, scheduleFilters.find(filter => filter.signup === event.id)?.id)}>{ui(lang, 'Harmonogram zawodów', 'Zeitplan des Wettkampfs')}</Link>}</div>{signupUrl(event.id) && <FoxterNote lang={lang} />}</PageIntro>
 }
 function Preparation({ lang, event, documents = true }: Props & { event: EventId; documents?: boolean }) {
   return <Section title={ui(lang, 'Przed startem', 'Vor dem Start')}><Resources lang={lang} event={event} maps={false} route={false} documents={documents} facts /><Link className="text-link" to={`${path(lang, 'informacje')}#pakiety`}>{ui(lang, 'Odbiór pakietów, dojazd i przygotowanie do startu', 'Startunterlagen, Anreise und Vorbereitung')}</Link></Section>
 }
 export function Event2027Page({ lang, event }: Props & { event: Event2027 }) {
-  // ROBOCZE (20.12): ?wersja=1…3 na Biegu nad Wądołem pokazuje wersje wspólnego schematu stron zawodów (src/zawody-wersje.tsx).
-  const [params] = useSearchParams(), version = event.id === 'bieg' ? eventVersions.find(([id]) => id === params.get('wersja'))?.[0] : undefined
-  const preview = event.id === 'bieg' && <div className="shell"><div className="look-switch"><p className="look-switch__label">Podgląd roboczy — wspólny schemat stron zawodów</p><div className="look-switch__row"><span>Wersja:</span><Link to="?" replace aria-current={!version}>Obecna</Link>{eventVersions.map(([id, label]) => <Link key={id} to={`?wersja=${id}`} replace aria-current={version === id}>{id}. {label}</Link>)}</div></div></div>
-  if (version) return <><PageMeta lang={lang} title={`${event.name[lang]} 2027`} description={event.description[lang]} />{preview}<EventVersionPage lang={lang} version={version} /></>
-  return <><PageMeta lang={lang} title={`${event.name[lang]} 2027`} description={event.description[lang]} />{preview}<EventHero lang={lang} event={event} />{event.id === 'triathlon' ? <TriathlonContent lang={lang} /> : <>{event.id === 'open-water' ? <OpenWaterContent lang={lang} /> : <RunningContent lang={lang} />}<Preparation lang={lang} event={event.id} />{event.id === 'bieg' && <RunningArchive lang={lang} />}</>}</>
+  return <><PageMeta lang={lang} title={`${event.name[lang]} 2027`} description={event.description[lang]} />{event.id === 'bieg' ? <RunPage lang={lang} event={event} /> : <><EventHero lang={lang} event={event} />{event.id === 'triathlon' ? <TriathlonContent lang={lang} /> : <><OpenWaterContent lang={lang} /><Preparation lang={lang} event={event.id} /></>}</>}</>
+}
+// Wspólny schemat stron zawodów (wybrany 20.12.2026, na razie bieg; Open Water i triathlon dojdą):
+// zdjęcie z zapisem → Zasady → Trasa (mapa albo pusta mapa) → Pakiet startowy → (film) → na dole regulamin i harmonogram przefiltrowany na te zawody.
+function EventRules({ lang, rows, facts }: Props & { rows: { label: string; value: ReactNode }[]; facts: RuleFact[] }) {
+  return <Section id="zasady" title={ui(lang, 'Zasady', 'Regeln')}><Facts rows={[...rows, ...facts.map(fact => ({ label: fact.label[lang], value: fact.value[lang] }))]} /></Section>
+}
+function RoutePlaceholder({ lang }: Props) {
+  return <div className="route-placeholder" role="img" aria-label={ui(lang, 'Mapa trasy — wkrótce', 'Streckenkarte — folgt')}><Icon name="pin" /><strong>{ui(lang, 'Mapa trasy', 'Streckenkarte')}</strong><span>{pendingLabel(lang)}</span></div>
+}
+function EventRoute({ lang, event }: Props & { event: EventId }) {
+  const data = edition.resources[event]
+  return <Section id="trasa" title={ui(lang, 'Trasa', 'Strecke')}>{data.maps.length ? <MapGallery lang={lang} maps={data.maps} /> : <RoutePlaceholder lang={lang} />}<p className="route-note">{data.routeDescription?.[lang] || <Missing lang={lang} what={ui(lang, 'opis trasy', 'Streckenbeschreibung')} />}</p></Section>
+}
+function EventPackage({ lang, event }: Props & { event: EventId }) {
+  return <Section id="pakiet" title={ui(lang, 'Pakiet startowy', 'Startpaket')}><Paragraphs lang={lang} items={edition.resources[event].package} /></Section>
+}
+function EventLinks({ lang, event, filter }: Props & { event: EventId; filter: ScheduleFilter }) {
+  const schedule = scheduleFilters.find(item => item.id === filter)!
+  const rows = [
+    ...ruleDocuments.filter(document => document.event === event && document.kind !== 'form').map(document => ({ title: `${ui(lang, 'Regulamin', 'Reglement')}: ${document.name[lang]} 2027`, meta: ui(lang, 'PDF · 2027', 'PDF auf Polnisch · 2027'), link: document.url ? <a className="text-link" href={localUrl(document.url)}>{ui(lang, 'Otwórz regulamin', 'Reglement öffnen')}</a> : <TablePlaceholder lang={lang} /> })),
+    { title: `${ui(lang, 'Harmonogram', 'Zeitplan')}: ${schedule.label[lang]}`, meta: ui(lang, 'Wszystkie godziny w harmonogramie weekendu', 'Alle Zeiten im Wochenend-Zeitplan'), link: <Link className="text-link" to={schedulePath(lang, filter)}>{ui(lang, 'Zobacz harmonogram', 'Zum Zeitplan')}</Link> },
+    { title: ui(lang, 'Odbiór pakietów i dojazd', 'Startunterlagen und Anreise'), meta: ui(lang, 'Zawodnik i kibic', 'Teilnehmer und Zuschauer'), link: <Link className="text-link" to={`${path(lang, 'informacje')}#pakiety`}>{ui(lang, 'Przejdź', 'Öffnen')}</Link> },
+  ]
+  return <Section id="dokumenty" title={ui(lang, 'Regulamin i harmonogram', 'Reglement und Zeitplan')}><div className="document-grid">{rows.map(row => <article className="document-card" key={row.title}><div className="document-card__copy"><h3>{row.title}</h3><div className="document-meta"><span>{row.meta}</span></div></div>{row.link}</article>)}</div></Section>
+}
+function RunPage({ lang, event }: Props & { event: Event2027 }) {
+  const start = startSlot('bieg'), place = edition.resources.bieg.startPlace?.[lang]
+  return <><EventHero lang={lang} event={event} schedule={false} />
+    <EventRules lang={lang} facts={ruleFacts.bieg || []} rows={[
+      { label: ui(lang, 'Start', 'Start'), value: start?.day && start.time ? `${dayName(start.day, lang)}, ${start.time}` : <TablePlaceholder lang={lang} /> },
+      { label: ui(lang, 'Dystans', 'Distanz'), value: eventDistance(event, lang) || <TablePlaceholder lang={lang} /> },
+      { label: ui(lang, 'Start i meta', 'Start und Ziel'), value: place || <TablePlaceholder lang={lang} /> },
+    ]} />
+    <EventRoute lang={lang} event="bieg" /><EventPackage lang={lang} event="bieg" /><RunningArchive lang={lang} /><EventLinks lang={lang} event="bieg" filter="bieg-nad-wadolem" /></>
 }
 function VariantPanel({ lang, id, title, distance, open, onToggle, children }: Props & {
   id: TriathlonVariant; title: string; distance: string; open: boolean; onToggle: () => void; children: ReactNode
@@ -244,11 +276,7 @@ function OpenWaterContent({ lang }: Props) {
   const data = edition.resources['open-water']
   return <><Section title={ui(lang, 'Trasa i sprzęt', 'Strecke und Ausrüstung')}><div className="resource-grid"><div><p>{data.routeDescription?.[lang] || <Missing lang={lang} />}</p>{data.startPlace && <p className="location-line">{data.startPlace[lang]}</p>}</div><div className="info-panel"><h3>{ui(lang, 'Co zabrać', 'Was mitnehmen')}</h3><Paragraphs lang={lang} items={data.equipment} /></div></div>{!edition.openWaterDistancesConfirmed && <Unconfirmed lang={lang} what={ui(lang, 'program 2027 przewiduje 1000 m i 3000 m; poprzednia edycja miała 1000 m i 5000 m', 'Das Programm 2027 sieht 1000 m und 3000 m vor; die letzte Ausgabe hatte 1000 m und 5000 m')} />}</Section><Section title={ui(lang, 'Dystanse', 'Distanzen')}><div className="water-distances">{edition.openWaterDistances.map(distance => <section className="distance-option" id={`dystans-${distance}`} key={distance}><h3>{distance} m</h3><p>{distance === '1000' ? ui(lang, 'Krótszy z dwóch dystansów pływackich.', 'Die kürzere der beiden Schwimmdistanzen.') : ui(lang, 'Dłuższe wyzwanie na wodach otwartych.', 'Die längere Freiwasser-Herausforderung.')}</p><Slot lang={lang} id={distance} /><WaterRoute lang={lang} distance={distance} /><SignupButton compact lang={lang} event="open-water" variant={distance} /></section>)}</div></Section></>
 }
-function RunningContent({ lang }: Props) {
-  const data = edition.resources.bieg
-  return <><Section title={ui(lang, 'Trasa i start', 'Strecke und Start')}><div className="resource-grid"><div><p>{data.routeDescription?.[lang] || <Missing lang={lang} />}</p><p className="edition-prose">{edition.running.memorial || editionCopy.memorial[lang]}</p><PendingDetails lang={lang} fields={[text('Mapa trasy', 'Streckenkarte')]} /></div><div><Slot lang={lang} id="bieg" /><Facts rows={[{ label: ui(lang, 'Dystans', 'Distanz'), value: edition.running.distance || <TablePlaceholder lang={lang} /> }, { label: ui(lang, 'Start i meta', 'Start und Ziel'), value: data.startPlace?.[lang] || <TablePlaceholder lang={lang} /> }]} /></div></div></Section></>
-}
-export function RunningArchive({ lang }: Props) {
+function RunningArchive({ lang }: Props) {
   return <Section title={ui(lang, 'Film z zawodów', 'Wettkampffilm')} eyebrow={ui(lang, 'Archiwum', 'Archiv')}><figure className="archival-video"><video controls playsInline preload="none" poster={localUrl('/assets/img/home-bieg-clean.webp')} aria-label={ui(lang, 'Bieg nad Wądołem — film archiwalny', 'Lauf am Wądół — Archivfilm')}><source src={localUrl(archivalVideo)} type="video/mp4" /><a href={localUrl(archivalVideo)}>{ui(lang, 'Otwórz film', 'Film öffnen')}</a></video><figcaption>{ui(lang, 'Materiał z poprzedniej edycji.', 'Material einer früheren Ausgabe.')}</figcaption></figure></Section>
 }
 // Harmonogram weekendu: sobota po lewej, niedziela po prawej (na telefonie pod sobą).
