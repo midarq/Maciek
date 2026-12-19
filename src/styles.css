@@ -1210,10 +1210,20 @@ h4, h5, h6 { font-size: var(--title-sm); }
 .schedule-tone--open-water { --c: var(--blue); }
 .schedule-tone--bieg-nad-wadolem { --c: var(--green); }
 .schedule-tone--biegi-dzieci { --c: #4f9a26; }
-.subpage .weekend-schedule-section { padding-top: 32px; }
+.schedule-tone--festyn { --c: #8b98a1; }
+.subpage .weekend-schedule-section { --schedule-bar: 64px; padding-top: 24px; scroll-margin-top: var(--header-height); }
+/* Pasek filtrów przyklejony pod menu; kropka = kolor kreski w liście. Jeden rząd, na wąskim ekranie przewijany w bok. */
+.schedule-bar { position: sticky; z-index: 4; top: var(--header-height); display: flex; align-items: center; gap: 8px; height: var(--schedule-bar); margin-bottom: 8px; overflow-x: auto; background: var(--paper); scrollbar-width: none; }
+.schedule-bar::-webkit-scrollbar { display: none; }
+.schedule-chip { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 6px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink); font: 600 16px/1.2 var(--font-family); cursor: pointer; }
+.schedule-chip:hover { border-color: var(--navy); }
+.schedule-chip[aria-pressed="true"] { border-color: var(--navy); background: var(--navy); color: var(--white); }
+.schedule-chip__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.schedule-chip[aria-pressed="true"] .schedule-chip__dot { box-shadow: 0 0 0 2px var(--white); }
 .weekend-schedule { display: grid; grid-template-columns: repeat(var(--days), minmax(0, 1fr)); align-items: start; gap: 56px; }
-.weekend-schedule__day { scroll-margin-top: calc(var(--header-height) + 16px); }
-.weekend-schedule__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; margin: 0; padding-bottom: 12px; border-bottom: 3px solid var(--navy); font-size: 32px; line-height: 1.1; }
+.weekend-schedule__day { scroll-margin-top: calc(var(--header-height) + var(--schedule-bar)); }
+/* Nazwa dnia przyklejona pod paskiem filtrów, dopóki przewija się lista tego dnia. */
+.weekend-schedule__title { position: sticky; z-index: 3; top: calc(var(--header-height) + var(--schedule-bar)); padding-top: 10px; background: var(--paper); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; margin: 0; padding-bottom: 12px; border-bottom: 3px solid var(--navy); font-size: 32px; line-height: 1.1; }
 .weekend-schedule__weekday { text-transform: capitalize; }
 .weekend-schedule__date { color: var(--muted); font-size: 21px; font-style: normal; font-weight: 600; }
 .weekend-schedule__list { margin: 0; padding: 0; list-style: none; }
@@ -1233,6 +1243,9 @@ h4, h5, h6 { font-size: var(--title-sm); }
 .subpage .weekend-schedule-section .schedule-notes h2 { margin: 0 0 12px; font-size: 26px; }
 .subpage .weekend-schedule-section .schedule-notes li { font-size: 17px; }
 @media (max-width: 767px) {
+  .subpage .weekend-schedule-section { --schedule-bar: 60px; }
+  .schedule-bar { margin-inline: -16px; padding-inline: 16px; }
+  .schedule-chip { min-height: 40px; padding: 6px 12px; font-size: 15px; }
   .weekend-schedule { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .weekend-schedule__title { font-size: 26px; }
   .weekend-schedule__date { font-size: 18px; }

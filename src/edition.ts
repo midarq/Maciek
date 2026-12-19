@@ -214,7 +214,7 @@ export const scheduleFilters: { id: ScheduleFilter; events: ScheduleItem['event'
   { id: 'festyn', events: ['weekend'], label: text('Festyn i ceremonie', 'Fest und Zeremonien'), page: null, signup: null },
 ]
 export function scheduleFilterOf(row: ScheduleItem) { return scheduleFilters.find(filter => filter.events.includes(row.event))! }
-export function schedulePath(lang: Locale, day?: string) { return `${lang === 'de' ? '/de' : ''}/harmonogram/${day ? `#${day}` : ''}` }
+export function schedulePath(lang: Locale, filter?: ScheduleFilter, day?: string) { return `${lang === 'de' ? '/de' : ''}/harmonogram/${filter ? `?zawody=${filter}` : ''}${day ? `#${day}` : ''}` }
 
 export const editionCopy = {
   heroLead: text('Triathlon, pływanie na wodach otwartych i bieg. Dołącz do sportowego weekendu w Lipianach.', 'Triathlon, Freiwasserschwimmen und Laufen. Sei beim Sportwochenende in Lipiany dabei.'),

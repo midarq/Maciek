@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { Link, useLocation } from 'react-router'
+import { Link, useLocation, useSearchParams } from 'react-router'
 import { contact, labels, path } from './data'
 import type { Locale, Localized } from './data'
-import { edition, editionCopy, eventById, events2027, eventDistance, eventPath, highlightedStarts, registrationOpen, say, scheduleFilterOf, schedulePath, signupUrl, startSlot, text, triathlonVariants, variantStart } from './edition'
-import type { Event2027, EventId, ScheduleItem, TriathlonVariant } from './edition'
+import { edition, editionCopy, eventById, events2027, eventDistance, eventPath, highlightedStarts, registrationOpen, say, scheduleFilterOf, scheduleFilters, schedulePath, signupUrl, startSlot, text, triathlonVariants, variantStart } from './edition'
+import type { Event2027, EventId, ScheduleFilter, ScheduleItem, TriathlonVariant } from './edition'
 import { Icon, PageIntro, PageMeta, PartnerGroups } from './components'
 import { srcSet } from './images'
 import { localUrl } from './urls'
@@ -176,7 +176,7 @@ function Resources({ lang, event, routeOnly = false, maps = true, route = true, 
   </div>
 }
 function EventHero({ lang, event }: Props & { event: Event2027 }) {
-  return <PageIntro lang={lang} title={event.name[lang]} parent={competitionsCrumb(lang)} lead={event.description[lang]} image={event.image} tone={event.id} meta={eventDistance(event, lang)}><div className="button-row"><SignupButton lang={lang} event={event.id} /><Link className="text-link" to={schedulePath(lang, startSlot(event.id === 'triathlon' || event.id === 'dzieci' ? 'sprint' : event.id === 'open-water' ? '1000' : 'bieg')?.day ?? undefined)}>{ui(lang, 'Harmonogram zawodów', 'Zeitplan des Wettkampfs')}</Link></div>{signupUrl(event.id) && <FoxterNote lang={lang} />}</PageIntro>
+  return <PageIntro lang={lang} title={event.name[lang]} parent={competitionsCrumb(lang)} lead={event.description[lang]} image={event.image} tone={event.id} meta={eventDistance(event, lang)}><div className="button-row"><SignupButton lang={lang} event={event.id} /><Link className="text-link" to={schedulePath(lang, scheduleFilters.find(filter => filter.signup === event.id)?.id)}>{ui(lang, 'Harmonogram zawodów', 'Zeitplan des Wettkampfs')}</Link></div>{signupUrl(event.id) && <FoxterNote lang={lang} />}</PageIntro>
 }
 function Preparation({ lang, event, documents = true }: Props & { event: EventId; documents?: boolean }) {
   return <Section title={ui(lang, 'Przed startem', 'Vor dem Start')}><Resources lang={lang} event={event} maps={false} route={false} documents={documents} facts /><Link className="text-link" to={`${path(lang, 'informacje')}#pakiety`}>{ui(lang, 'Odbiór pakietów, dojazd i przygotowanie do startu', 'Startunterlagen, Anreise und Vorbereitung')}</Link></Section>
@@ -250,7 +250,7 @@ function RunningArchive({ lang }: Props) {
 const weekendStarts = ['1000', '3000', 'bieg', 'biegi-dzieci', ...highlightedStarts]
 const scheduleMinutes = (row: ScheduleItem) => { const match = row.time?.match(/(\d{1,2}):(\d{2})/); return match ? Number(match[1]) * 60 + Number(match[2]) : Infinity }
 const scheduleTime = (row: ScheduleItem, lang: Locale) => row.time?.replace(/^od /, ui(lang, 'od ', 'ab ')).replace(/^do /, ui(lang, 'do ', 'bis ')).replace(/^ok\. /, ui(lang, 'ok. ', 'ca. '))
-function WeekendSchedule({ lang, rows }: Props & { rows: ScheduleItem[] }) {
+function WeekendSchedule({ lang, rows, notes }: Props & { rows: ScheduleItem[]; notes: boolean }) {
   const locale = lang === 'pl' ? 'pl-PL' : 'de-DE'
   const days = edition.days.filter(day => rows.some(row => row.day === day.date))
   return <><div className="weekend-schedule" style={{ '--days': days.length } as CSSProperties}>{days.map(day => {
@@ -263,12 +263,29 @@ function WeekendSchedule({ lang, rows }: Props & { rows: ScheduleItem[] }) {
       </li>)}</ol>
     </section>
   })}</div>
-  <ImportantNotes lang={lang} /></>
+  {notes && <ImportantNotes lang={lang} />}</>
 }
-// Harmonogram całego weekendu. Opis festynu jest na stronie Zawodnik i kibic (#kibice).
+// Harmonogram całego weekendu z filtrem zawodów (?zawody=…). Pasek filtrów i nazwy dni przyklejają się przy przewijaniu.
+// Opis festynu jest na stronie Zawodnik i kibic (#kibice).
 export function Harmonogram2027({ lang }: Props) {
+  const [params, setParams] = useSearchParams()
+  const list = useRef<HTMLElement>(null)
+  const active = scheduleFilters.find(filter => filter.id === params.get('zawody')) || null
+  const rows = active ? edition.schedule.filter(row => active.events.includes(row.event)) : edition.schedule
+  const choose = (id: ScheduleFilter | null) => {
+    const next = new URLSearchParams(params); if (id) next.set('zawody', id); else next.delete('zawody')
+    setParams(next, { replace: true, preventScrollReset: true })
+    // Przewinięty w dół (pasek przyklejony) wraca na początek listy, bo inna kategoria może być krótsza.
+    if (list.current && list.current.getBoundingClientRect().top < 0) list.current.scrollIntoView()
+  }
   return <><PageMeta lang={lang} title={ui(lang, 'Harmonogram 2027', 'Zeitplan 2027')} /><PageIntro lang={lang} title={ui(lang, 'Harmonogram weekendu', 'Zeitplan des Wochenendes')} crumb={labels[lang].program} image="/assets/img/weekend-program.jpg" />
-    <section className="section weekend-schedule-section"><div className="shell"><WeekendSchedule lang={lang} rows={edition.schedule} /></div></section>
+    <section className="section weekend-schedule-section" ref={list}><div className="shell">
+      <div className="schedule-bar" role="group" aria-label={ui(lang, 'Pokaż zawody', 'Wettkämpfe anzeigen')}>
+        <button type="button" className="schedule-chip" aria-pressed={!active} onClick={() => choose(null)}>{ui(lang, 'Wszystko', 'Alles')}</button>
+        {scheduleFilters.map(filter => <button type="button" key={filter.id} className={`schedule-chip schedule-tone--${filter.id}`} aria-pressed={active?.id === filter.id} onClick={() => choose(filter.id)}><span className="schedule-chip__dot" aria-hidden="true" />{filter.label[lang]}</button>)}
+      </div>
+      <WeekendSchedule lang={lang} rows={rows} notes={!active || active.id === 'triathlon-lipiany'} />
+    </div></section>
   </>
 }
 
