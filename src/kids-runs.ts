@@ -104,7 +104,7 @@ export const firstTriathlon = {
     t('Nagrody: statuetki za miejsca I–III wśród kobiet i mężczyzn, wręczane podczas oficjalnej dekoracji Sprintu. Można je łączyć z pozostałymi nagrodami. Organizator może dodać nagrody rzeczowe od partnerów.', 'Preise: Pokale für die Plätze 1–3 bei Frauen und Männern, überreicht bei der offiziellen Siegerehrung des Sprints. Sie sind mit anderen Preisen kombinierbar. Der Veranstalter kann Sachpreise von Partnern ergänzen.'),
     t('Organizator może sprawdzić deklarację w publicznych wynikach. Nieprawdziwa deklaracja oznacza usunięcie z tej klasyfikacji; pozostałe wyniki pozostają ważne, jeśli nie naruszono innych zasad.', 'Der Veranstalter kann die Angabe anhand öffentlicher Ergebnisse prüfen. Bei falscher Angabe wird die Person aus dieser Wertung gestrichen; die übrigen Ergebnisse bleiben gültig, sofern keine anderen Regeln verletzt wurden.'),
   ],
-  short: t('Pierwszy triathlon? W Sprincie 4:18:4 prowadzimy dodatkową klasyfikację „Mój pierwszy triathlon” — osobno dla kobiet i mężczyzn, bez dopłaty. Zaznacz ją podczas zapisów.', 'Dein erster Triathlon? Im Sprint 4:18:4 gibt es die Zusatzwertung „Mein erster Triathlon“ — getrennt für Frauen und Männer, ohne Aufpreis. Wähle sie bei der Anmeldung aus.'),
+  short: t('W Sprincie 4:18:4 prowadzimy dodatkową klasyfikację „Mój pierwszy triathlon” — osobno dla kobiet i mężczyzn, bez dopłaty. Zaznacz ją podczas zapisów.', 'Im Sprint 4:18:4 gibt es die Zusatzwertung „Mein erster Triathlon“ — getrennt für Frauen und Männer, ohne Aufpreis. Wähle sie bei der Anmeldung aus.'),
 }
 
 // Krótkie pytania i odpowiedzi (Dla zawodnika → Najczęstsze pytania).
