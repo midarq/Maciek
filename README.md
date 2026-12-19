@@ -77,7 +77,11 @@ endpoint `public/kontakt/wyslij.php`, wymagający działającego `mail()`.
 ## Edycja
 
 - `src/edition.ts` — termin, konkurencje, dystanse, harmonogram i linki zapisów.
-- `src/edition-pages.tsx` — aktualne widoki zawodów i programu.
+- `src/edition-pages.tsx` — aktualne widoki: harmonogram z filtrem zawodów,
+  zakładka „Zawody” (przegląd startów, podstrony zawodów i regulaminy pod wspólnym
+  wyborem u góry) oraz strona „Zawodnik i kibic”. Od 19.12.2026 zastępują cztery
+  strony programu i osobne strony dla zawodnika, kibica i regulaminów; stare adresy
+  przekierowuje `public/.htaccess`.
 - `src/details.ts` — dwujęzyczne propozycje treści, wspólne lokalizacje, mapy,
   potwierdzenia danych 2027 i adresy dokumentów.
 - `src/rules.tsx` — wspólny wykaz regulaminów i ich robocze szablony.
@@ -146,7 +150,7 @@ Potwierdzenia tras, lokalizacji, sprzętu i świadczeń są oddzielne w
 `confirmations` w `src/details.ts`. Dopóki pozostają `false`, propozycje nie
 pojawiają się w zwykłym buildzie. Gotowe, zatwierdzone regulaminy należy
 przypisać do `ruleDocuments[].url`; ten sam adres jest używany na podstronach
-zawodów, w programie i w informacjach dla zawodnika. Regulaminy 2027 (PDF,
+zawodów, w zakładce regulaminów i w tabeli wszystkich startów. Regulaminy 2027 (PDF,
 wersja uzgodniona 9.12.2026) leżą w `public/assets/pdf/regulaminy-2027/`; nowsze
 wersje wgrywaj pod tymi samymi nazwami plików, żeby linki się nie zmieniły. Dla
 dokumentu z plikiem roboczy szablon nie jest już wyświetlany, a jego dawny adres

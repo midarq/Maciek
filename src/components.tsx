@@ -1,9 +1,9 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link, useLocation } from 'react-router'
 import { contact, labels, partnerGroups, partners, path } from './data'
 import type { Locale } from './data'
-import { edition, events2027, eventPath, menu2027, say } from './edition'
+import { edition, events2027, eventPath, menu2027 } from './edition'
 import { kidsRuns } from './kids-runs'
 import { legalDocuments } from './legal'
 import { CookieSettingsButton } from './cookie-consent'
@@ -40,38 +40,15 @@ export function Brand({ lang }: { lang: Locale }) {
   </Link>
 }
 
-function Dropdown({ title, items, open, setOpen }: { title: string; items: { label: string; to: string }[]; open: boolean; setOpen: (value: boolean) => void }) {
-  const { pathname } = useLocation()
-  const currentPath = pathname.replace(/\/index\.html$/, '/')
-  const ref = useRef<HTMLDivElement>(null)
-  const button = useRef<HTMLButtonElement>(null)
-  const id = useId()
-  useEffect(() => {
-    const close = (event: globalThis.MouseEvent) => { if (!ref.current?.contains(event.target as Node)) setOpen(false) }
-    document.addEventListener('click', close)
-    return () => document.removeEventListener('click', close)
-  }, [])
-  return <div className="dropdown" data-active={items.some(item => item.to === currentPath) || undefined} ref={ref} onMouseEnter={() => setOpen(true)} onMouseLeave={() => { if (!ref.current?.contains(document.activeElement)) setOpen(false) }} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false) }} onKeyDown={event => {
-    if (event.key === 'Escape') { setOpen(false); button.current?.focus(); event.preventDefault() }
-    if (event.key === 'ArrowDown' && event.target === button.current) { setOpen(true); requestAnimationFrame(() => ref.current?.querySelector<HTMLAnchorElement>('a')?.focus()); event.preventDefault() }
-  }}>
-    <button className="nav-link" ref={button} aria-expanded={open} aria-controls={id} onClick={event => { if (event.detail === 0) setOpen(!open); else setOpen(true) }}>{title}<Icon name="chevron" /></button>
-    <div className="dropdown__panel" id={id} hidden={!open}>
-      {items.map(item => <Link key={item.to} to={item.to} aria-current={item.to === currentPath ? 'page' : undefined} onClick={() => setOpen(false)}>{item.label}</Link>)}
-    </div>
-  </div>
-}
-
 export function Header({ lang, slug }: { lang: Locale; slug: string }) {
   const t = labels[lang]
   const location = useLocation()
   const [mobile, setMobile] = useState(false)
-  const [openMenu, setOpenMenu] = useState<'events' | 'program' | null>(null)
   const dialog = useRef<HTMLDialogElement>(null)
-  const eventItems = menu2027.events.map(item => ({ label: item.label[lang], to: path(lang, item.slug) }))
-  const programItems = menu2027.program.map(item => ({ label: item.label[lang], to: path(lang, item.slug) }))
-  function changeMenu(name: 'events' | 'program', open: boolean) { setOpenMenu(current => open ? name : current === name ? null : current) }
-  useEffect(() => { setMobile(false); setOpenMenu(null) }, [location.pathname])
+  // Zakładka „Zawody” obejmuje też podstrony poszczególnych zawodów i regulaminy.
+  const section = slug.split('/')[0]
+  const items = [...menu2027.map(item => ({ slug: item.slug, label: item.label[lang] })), { slug: 'dla-partnerow', label: partnerOffer.menu[lang] }]
+  useEffect(() => { setMobile(false) }, [location.pathname])
   useEffect(() => {
     if (mobile) { dialog.current?.showModal(); document.body.style.overflow = 'hidden' }
     else { dialog.current?.close(); document.body.style.overflow = '' }
@@ -98,11 +75,7 @@ export function Header({ lang, slug }: { lang: Locale; slug: string }) {
       <div className="shell header__inner">
         <Brand lang={lang} />
         <nav className="desktop-nav" aria-label={lang === 'pl' ? 'Menu główne' : 'Hauptmenü'}>
-          <Dropdown title={t.events} items={eventItems} open={openMenu === 'events'} setOpen={open => changeMenu('events', open)} />
-          <Dropdown title={say(lang, 'Program', 'Programm')} items={programItems} open={openMenu === 'program'} setOpen={open => changeMenu('program', open)} />
-          <Link className="nav-link" to={path(lang, 'dla-zawodnika')} aria-current={slug === 'dla-zawodnika' ? 'page' : undefined}>{say(lang, 'Dla zawodnika', 'Für Teilnehmer')}</Link>
-          <Link className="nav-link" to={path(lang, 'dla-kibica')} aria-current={slug === 'dla-kibica' ? 'page' : undefined}>{say(lang, 'Dla kibica', 'Für Zuschauer')}</Link>
-          <Link className="nav-link" to={path(lang, 'dla-partnerow')} aria-current={slug === 'dla-partnerow' ? 'page' : undefined}>{partnerOffer.menu[lang]}</Link>
+          {items.map(item => <Link className="nav-link" key={item.slug} to={path(lang, item.slug)} aria-current={section === item.slug ? 'page' : undefined}>{item.label}</Link>)}
         </nav>
         <div className="header__actions">
           <div className="header__languages">{language}</div>
@@ -117,9 +90,7 @@ export function Header({ lang, slug }: { lang: Locale; slug: string }) {
       <div className="mobile-menu__top"><Brand lang={lang} /><button className="icon-button" onClick={() => setMobile(false)} aria-label={t.close}><Icon name="close" /></button></div>
       <nav className="mobile-menu__nav" aria-label={t.menu}>
         <Link to={path(lang)}>{t.home}</Link>
-        <details><summary>{t.events}<Icon name="chevron" /></summary><div>{eventItems.map(item => <Link key={item.to} to={item.to} aria-current={path(lang, slug) === item.to ? 'page' : undefined}>{item.label}</Link>)}</div></details>
-        <details><summary>{say(lang, 'Program', 'Programm')}<Icon name="chevron" /></summary><div>{programItems.map(item => <Link key={item.to} to={item.to} aria-current={path(lang, slug) === item.to ? 'page' : undefined}>{item.label}</Link>)}</div></details>
-        <Link to={path(lang, 'dla-zawodnika')} aria-current={slug === 'dla-zawodnika' ? 'page' : undefined}>{say(lang, 'Dla zawodnika', 'Für Teilnehmer')}</Link><Link to={path(lang, 'dla-kibica')} aria-current={slug === 'dla-kibica' ? 'page' : undefined}>{say(lang, 'Dla kibica', 'Für Zuschauer')}</Link><Link to={path(lang, 'dla-partnerow')} aria-current={slug === 'dla-partnerow' ? 'page' : undefined}>{partnerOffer.menu[lang]}</Link>
+        {items.map(item => <Link key={item.slug} to={path(lang, item.slug)} aria-current={section === item.slug ? 'page' : undefined}>{item.label}</Link>)}
       </nav>
       <div className="mobile-menu__bottom">{language}<div className="mobile-menu__end">{slug !== 'zapisy' && <Link className="button" to={path(lang, 'zapisy')}>{t.signup}</Link>}<FacebookLink lang={lang} /></div></div>
     </dialog>
@@ -140,7 +111,7 @@ export function Footer({ lang }: { lang: Locale }) {
       </nav>
       <nav className="footer__group footer__information" aria-label={t.information}>
         <h2>{t.information}</h2>
-        <div className="footer__links footer__links--columns">{[{ slug: 'program', name: say(lang, 'Program weekendu', 'Wochenendprogramm') }, { slug: 'dla-zawodnika', name: say(lang, 'Dla zawodnika', 'Für Teilnehmer') }, { slug: 'dla-kibica', name: say(lang, 'Dla kibica', 'Für Zuschauer') }, { slug: 'dla-partnerow', name: partnerOffer.menu[lang] }, { slug: 'regulaminy', name: t.rules }, { slug: 'partnerzy', name: t.partners }, { slug: 'kontakt', name: t.contact }, ...legalDocuments.map(document => ({ slug: document.slug, name: document.title[lang] }))].map(item => <Link key={item.slug} to={path(lang, item.slug)}>{item.name}</Link>)}<CookieSettingsButton lang={lang} /></div>
+        <div className="footer__links footer__links--columns">{[...menu2027.map(item => ({ slug: item.slug, name: item.label[lang] })), { slug: 'zawody/regulaminy', name: t.rules }, { slug: 'dla-partnerow', name: partnerOffer.menu[lang] }, { slug: 'partnerzy', name: t.partners }, { slug: 'kontakt', name: t.contact }, ...legalDocuments.map(document => ({ slug: document.slug, name: document.title[lang] }))].map(item => <Link key={item.slug} to={path(lang, item.slug)}>{item.name}</Link>)}<CookieSettingsButton lang={lang} /></div>
       </nav>
       <div className="footer__group footer__contact-group">
         <h2>{t.contact}</h2>
@@ -204,8 +175,8 @@ export function PageMeta({ title, description, lang, documentTitle }: { title: s
   return null
 }
 
-export function PageIntro({ lang, title, lead, children, centered = false, image, imageSmall, imageAlt = '', credit, crumb, eyebrow, tone, meta }: { lang: Locale; title: string; lead?: string; children?: ReactNode; centered?: boolean; image?: string; imageSmall?: string; imageAlt?: string; credit?: string; crumb?: string; eyebrow?: string; tone?: string; meta?: string }) {
-  return <section className={`page-intro${centered ? ' page-intro--centered' : ''}${image ? ' page-intro--photo' : ''}${tone ? ` page-intro--${tone}` : ''}`}><div className="shell page-intro__inner"><div className="page-intro__copy"><nav className="breadcrumb" aria-label={lang === 'pl' ? 'Nawigacja okruszkowa' : 'Brotkrümelnavigation'}><Link to={path(lang)}>{labels[lang].home}</Link><span>/</span><span>{crumb || title}</span></nav><p className="eyebrow">{eyebrow || edition.weekend[lang]}</p><h1>{title}</h1>{meta && <p className="page-intro__meta">{meta}</p>}</div>{image && <figure className="page-intro__photo"><img src={localUrl(image)} srcSet={srcSet(image) ?? (imageSmall ? `${localUrl(imageSmall)} 800w, ${localUrl(image)} 1400w` : undefined)} sizes={srcSet(image) || imageSmall ? '(max-width: 767px) 90vw, 560px' : undefined} alt={imageAlt} width="1400" height="934" fetchPriority="high" />{credit && <figcaption className="page-intro__credit">{credit}</figcaption>}<span className="discipline-stripe" aria-hidden="true"><span /><span /><span /></span></figure>}</div>{(lead || children) && <div className="shell page-intro__after">{lead && <p className="page-intro__lead">{lead}</p>}{children && <div className="page-intro__actions">{children}</div>}</div>}</section>
+export function PageIntro({ lang, title, lead, children, centered = false, image, imageSmall, imageAlt = '', credit, crumb, parent, eyebrow, tone, meta }: { lang: Locale; title: string; lead?: string; children?: ReactNode; centered?: boolean; image?: string; imageSmall?: string; imageAlt?: string; credit?: string; crumb?: string; parent?: { label: string; to: string }; eyebrow?: string; tone?: string; meta?: string }) {
+  return <section className={`page-intro${centered ? ' page-intro--centered' : ''}${image ? ' page-intro--photo' : ''}${tone ? ` page-intro--${tone}` : ''}`}><div className="shell page-intro__inner"><div className="page-intro__copy"><nav className="breadcrumb" aria-label={lang === 'pl' ? 'Nawigacja okruszkowa' : 'Brotkrümelnavigation'}><Link to={path(lang)}>{labels[lang].home}</Link><span>/</span>{parent && <><Link to={parent.to}>{parent.label}</Link><span>/</span></>}<span>{crumb || title}</span></nav><p className="eyebrow">{eyebrow || edition.weekend[lang]}</p><h1>{title}</h1>{meta && <p className="page-intro__meta">{meta}</p>}</div>{image && <figure className="page-intro__photo"><img src={localUrl(image)} srcSet={srcSet(image) ?? (imageSmall ? `${localUrl(imageSmall)} 800w, ${localUrl(image)} 1400w` : undefined)} sizes={srcSet(image) || imageSmall ? '(max-width: 767px) 90vw, 560px' : undefined} alt={imageAlt} width="1400" height="934" fetchPriority="high" />{credit && <figcaption className="page-intro__credit">{credit}</figcaption>}<span className="discipline-stripe" aria-hidden="true"><span /><span /><span /></span></figure>}</div>{(lead || children) && <div className="shell page-intro__after">{lead && <p className="page-intro__lead">{lead}</p>}{children && <div className="page-intro__actions">{children}</div>}</div>}</section>
 }
 
 export function Loading({ lang }: { lang: Locale }) { return <div className="loading shell" role="status"><span className="loading__dot" />{labels[lang].loading}</div> }

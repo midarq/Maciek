@@ -13,7 +13,6 @@ export interface Event2027 {
   titleLines: [Localized, Localized]
   titleAccent: Localized
   slug: string
-  programSlug: string
   image: string
   imageWidth: number
   imageHeight: number
@@ -54,10 +53,10 @@ function eventResources(id: EventId): EventResources {
 }
 
 export const events2027: Event2027[] = [
-  { id: 'triathlon', titleAccent: text('Triathlon', 'Triathlon'), name: text('Triathlon Lipiany', 'Triathlon Lipiany'), titleLines: [text('Triathlon', 'Triathlon'), text('Lipiany', 'Lipiany')], slug: 'zawody/triathlon-lipiany', programSlug: 'program/triathlon-lipiany', image: '/assets/img/home-triathlon-clean.webp', imageWidth: 1402, imageHeight: 1122, description: text('Sprint, olimpijka i wspólny start w sztafecie. Znajdź swój sposób na triathlon w Lipianach.', 'Sprint, olympische Distanz und gemeinsam als Staffel. Finde deinen Triathlon in Lipiany.'), distance: text('Sprint · Olimpijka · Sztafety', 'Sprint · Olympisch · Staffeln') },
-  { id: 'open-water', titleAccent: text('Open Water', 'Open Water'), name: text('Wądół Open Water', 'Wądół Open Water'), titleLines: [text('Wądół', 'Wądół'), text('Open Water', 'Open Water')], slug: 'zawody/open-water', programSlug: 'program/open-water', image: '/assets/img/home-open-water-clean.webp', imageWidth: 1402, imageHeight: 1122, description: text('Wybierz 1000 m lub 3000 m i podejmij wyzwanie na wodach otwartych w Lipianach.', 'Wähle 1000 m oder 3000 m und stelle dich der Freiwasser-Herausforderung in Lipiany.'), distance: text('1000 m · 3000 m', '1000 m · 3000 m') },
-  { id: 'bieg', titleAccent: text('Bieg', 'Lauf'), name: text('Bieg nad Wądołem', 'Lauf am Wądół'), titleLines: [text('Bieg nad', 'Lauf am'), text('Wądołem', 'Wądół')], slug: 'zawody/bieg-nad-wadolem', programSlug: 'program/bieg-nad-wadolem', image: '/assets/img/home-bieg-clean.webp', imageWidth: 1402, imageHeight: 1122, description: text('Bieg ku czci Alexa. Dołącz do wspólnego sportowego spotkania w Lipianach.', 'Ein Lauf zu Ehren von Alex. Sei beim gemeinsamen Sportwochenende in Lipiany dabei.'), distance: text('', '') },
-  { id: 'dzieci', titleAccent: text('Triathlon', 'Triathlon'), name: text('Triathlon dzieci', 'Kindertriathlon'), titleLines: [text('Triathlon', 'Triathlon'), text('dzieci', 'für Kinder')], slug: 'zawody/triathlon-lipiany#dzieci', programSlug: 'program/triathlon-lipiany', image: '/assets/img/tresc/289594026_567886484706034_4173012077054302764_n.jpg', imageWidth: 1400, imageHeight: 934, description: text('Sportowa przygoda dla najmłodszych.', 'Sport für die Jüngsten.'), distance: text('', '') },
+  { id: 'triathlon', titleAccent: text('Triathlon', 'Triathlon'), name: text('Triathlon Lipiany', 'Triathlon Lipiany'), titleLines: [text('Triathlon', 'Triathlon'), text('Lipiany', 'Lipiany')], slug: 'zawody/triathlon-lipiany', image: '/assets/img/home-triathlon-clean.webp', imageWidth: 1402, imageHeight: 1122, description: text('Sprint, olimpijka i wspólny start w sztafecie. Znajdź swój sposób na triathlon w Lipianach.', 'Sprint, olympische Distanz und gemeinsam als Staffel. Finde deinen Triathlon in Lipiany.'), distance: text('Sprint · Olimpijka · Sztafety', 'Sprint · Olympisch · Staffeln') },
+  { id: 'open-water', titleAccent: text('Open Water', 'Open Water'), name: text('Wądół Open Water', 'Wądół Open Water'), titleLines: [text('Wądół', 'Wądół'), text('Open Water', 'Open Water')], slug: 'zawody/open-water', image: '/assets/img/home-open-water-clean.webp', imageWidth: 1402, imageHeight: 1122, description: text('Wybierz 1000 m lub 3000 m i podejmij wyzwanie na wodach otwartych w Lipianach.', 'Wähle 1000 m oder 3000 m und stelle dich der Freiwasser-Herausforderung in Lipiany.'), distance: text('1000 m · 3000 m', '1000 m · 3000 m') },
+  { id: 'bieg', titleAccent: text('Bieg', 'Lauf'), name: text('Bieg nad Wądołem', 'Lauf am Wądół'), titleLines: [text('Bieg nad', 'Lauf am'), text('Wądołem', 'Wądół')], slug: 'zawody/bieg-nad-wadolem', image: '/assets/img/home-bieg-clean.webp', imageWidth: 1402, imageHeight: 1122, description: text('Bieg ku czci Alexa. Dołącz do wspólnego sportowego spotkania w Lipianach.', 'Ein Lauf zu Ehren von Alex. Sei beim gemeinsamen Sportwochenende in Lipiany dabei.'), distance: text('', '') },
+  { id: 'dzieci', titleAccent: text('Triathlon', 'Triathlon'), name: text('Triathlon dzieci', 'Kindertriathlon'), titleLines: [text('Triathlon', 'Triathlon'), text('dzieci', 'für Kinder')], slug: 'zawody/triathlon-lipiany#dzieci', image: '/assets/img/tresc/289594026_567886484706034_4173012077054302764_n.jpg', imageWidth: 1400, imageHeight: 934, description: text('Sportowa przygoda dla najmłodszych.', 'Sport für die Jüngsten.'), distance: text('', '') },
 ]
 
 // Program i ustawienia edycji 2027. Treści i potwierdzenia są w details.ts.
@@ -195,11 +194,27 @@ export function variantStart(id: string): ScheduleItem | undefined {
   return olympic && sprint ? { ...sprint, id, time: `${olympic.time} / ${sprint.time}` } : undefined
 }
 export function eventPath(event: Event2027, lang: Locale) { const [slug, hash] = event.slug.split('#'); return `${lang === 'de' ? '/de' : ''}/${slug}/${hash ? `#${hash}` : ''}` }
-export const menu2027 = {
-  // Biegi dzieci (sobota) mają własną podstronę; niedzielny triathlon dzieci jest sekcją strony triathlonu.
-  events: [...events2027.filter(event => event.id !== 'dzieci').map(event => ({ label: event.name, slug: event.slug })), { label: kidsRuns.name, slug: kidsRuns.slug }],
-  program: [{ label: text('Opis weekendu', 'Das Wochenende'), slug: 'program' }, { label: text('Triathlon Lipiany', 'Triathlon Lipiany'), slug: 'program/triathlon-lipiany' }, { label: text('Bieg nad Wądołem', 'Lauf am Wądół'), slug: 'program/bieg-nad-wadolem' }, { label: text('Open Water', 'Open Water'), slug: 'program/open-water' }],
-}
+// Menu główne (grudzień 2026, po spotkaniu z organizatorem): jeden harmonogram, jedna
+// strona zawodów z wyborem zawodów i regulaminami, jedna strona dla zawodnika i kibica.
+// Partnerzy i oferta dla partnerów zostają osobno.
+export const menu2027 = [
+  { slug: 'harmonogram', label: text('Harmonogram', 'Zeitplan') },
+  { slug: 'zawody', label: text('Zawody', 'Wettkämpfe') },
+  { slug: 'informacje', label: text('Zawodnik i kibic', 'Teilnehmer und Zuschauer') },
+]
+
+// Filtr harmonogramu (/harmonogram/?zawody=…): które wiersze edition.schedule należą do których zawodów.
+// Niedzielny triathlon dzieci jest częścią Triathlonu Lipiany; „festyn” to wspólne punkty weekendu.
+export type ScheduleFilter = 'triathlon-lipiany' | 'open-water' | 'bieg-nad-wadolem' | 'biegi-dzieci' | 'festyn'
+export const scheduleFilters: { id: ScheduleFilter; events: ScheduleItem['event'][]; label: Localized; page: string | null; signup: EventId | null }[] = [
+  { id: 'triathlon-lipiany', events: ['triathlon', 'dzieci'], label: text('Triathlon Lipiany', 'Triathlon Lipiany'), page: 'zawody/triathlon-lipiany', signup: 'triathlon' },
+  { id: 'open-water', events: ['open-water'], label: text('Wądół Open Water', 'Wądół Open Water'), page: 'zawody/open-water', signup: 'open-water' },
+  { id: 'bieg-nad-wadolem', events: ['bieg'], label: text('Bieg nad Wądołem', 'Lauf am Wądół'), page: 'zawody/bieg-nad-wadolem', signup: 'bieg' },
+  { id: 'biegi-dzieci', events: ['biegi-dzieci'], label: kidsRuns.name, page: kidsRuns.slug, signup: null },
+  { id: 'festyn', events: ['weekend'], label: text('Festyn i ceremonie', 'Fest und Zeremonien'), page: null, signup: null },
+]
+export function scheduleFilterOf(row: ScheduleItem) { return scheduleFilters.find(filter => filter.events.includes(row.event))! }
+export function schedulePath(lang: Locale, filter?: ScheduleFilter, day?: string) { return `${lang === 'de' ? '/de' : ''}/harmonogram/${filter ? `?zawody=${filter}` : ''}${day ? `#${day}` : ''}` }
 
 export const editionCopy = {
   heroLead: text('Triathlon, pływanie na wodach otwartych i bieg. Dołącz do sportowego weekendu w Lipianach.', 'Triathlon, Freiwasserschwimmen und Laufen. Sei beim Sportwochenende in Lipiany dabei.'),

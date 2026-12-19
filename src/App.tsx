@@ -5,7 +5,7 @@ import { Footer, Header } from './components'
 import { labels, path } from './data'
 import type { Locale } from './data'
 import { events2027 } from './edition'
-import { Athlete2027, ContentReviewNotice, Event2027Page, Home2027, Partners2027, Program2027, Registration2027, Rule2027Page, Rules2027, Spectator2027 } from './edition-pages'
+import { Competitions2027, ContentReviewNotice, Event2027Page, Harmonogram2027, Home2027, Info2027, Partners2027, Registration2027, Rule2027Page, Rules2027 } from './edition-pages'
 import { ContactPage, ContentRoute, MissingPage } from './pages'
 import { ForPartners2027 } from './partner-page'
 import { KidsRuns2027 } from './kids-runs-page'
@@ -23,14 +23,19 @@ class PageBoundary extends Component<{ children: ReactNode }, { failed: boolean 
   componentDidCatch(error: Error, info: ErrorInfo) { console.error(error, info.componentStack) }
   render() { return this.state.failed ? <div className="shell error-page"><h1>Nie udało się wczytać strony</h1><button className="button" onClick={() => window.location.reload()}>Odśwież stronę</button></div> : this.props.children }
 }
+// Dawne adresy → aktualne podstrony (cel może mieć ?filtr i #kotwicę). Te same przekierowania
+// (z kodem 301) ma serwer w public/.htaccess.
 const redirects: Record<string, string> = {
   triathlon: 'zawody/triathlon-lipiany', 'open-water': 'zawody/open-water', bieg: 'zawody/bieg-nad-wadolem',
   'triathlon-dzieci': 'zawody/triathlon-lipiany#dzieci', 'triathlon-dzieci-i-mlodzikow': 'zawody/triathlon-lipiany#dzieci',
-  harmonogram: 'program', trasy: 'program/triathlon-lipiany', 'plan-sytuacyjny': 'program/triathlon-lipiany',
-  'opis-imprezy': 'zawody/triathlon-lipiany', 'pakiet-startowy': 'dla-zawodnika#pakiety', dojazd: 'dla-zawodnika#dojazd',
+  trasy: 'zawody/triathlon-lipiany', 'plan-sytuacyjny': 'zawody/triathlon-lipiany',
+  'opis-imprezy': 'zawody/triathlon-lipiany', 'pakiet-startowy': 'informacje#pakiety', dojazd: 'informacje#dojazd',
   'dane-konta': 'zapisy',
-  'regulaminy-puchar': 'regulaminy', 'bieg-nad-wadolem': 'zawody/bieg-nad-wadolem', 'open-water-13-czerwca-2026': 'zawody/open-water',
+  regulaminy: 'zawody/regulaminy', 'regulaminy-puchar': 'zawody/regulaminy', 'bieg-nad-wadolem': 'zawody/bieg-nad-wadolem', 'open-water-13-czerwca-2026': 'zawody/open-water',
   'biegi-dzieci': kidsRuns.slug,
+  // Do grudnia 2026: cztery strony programu i osobne strony dla zawodnika, kibica i regulaminów.
+  program: 'harmonogram', 'program/triathlon-lipiany': 'harmonogram?zawody=triathlon-lipiany', 'program/open-water': 'harmonogram?zawody=open-water', 'program/bieg-nad-wadolem': 'harmonogram?zawody=bieg-nad-wadolem',
+  'dla-zawodnika': 'informacje', 'dla-kibica': 'informacje#kibice',
 }
 export default function App() {
   const location = useLocation()
@@ -40,7 +45,6 @@ export default function App() {
   const event = events2027.find(event => event.id !== 'dzieci' && event.slug === slug)
   const ruleDocument = ruleDocuments.find(document => slug === `regulaminy/${document.id}`)
   const legacyRule = slug === 'regulaminy' ? ruleDocuments.find(document => location.hash === `#${document.id}`) : undefined
-  const programEvent = events2027.find(event => event.id !== 'dzieci' && event.programSlug === slug)
   const legalDocument = legalDocuments.find(document => document.slug === slug)
   useEffect(() => {
     document.documentElement.lang = lang
@@ -57,25 +61,26 @@ export default function App() {
   }, [location.pathname, location.hash, lang])
   useEffect(() => trackView(location.pathname), [location.pathname])
   let page: ReactNode
-  if (redirects[slug]) {
+  // Stary adres regulaminu z kotwicą (#sprint itd.) w podglądzie roboczym prowadzi do projektu.
+  if (legacyRule && reviewContent && !legacyRule.url) page = <Navigate to={`${lang === 'de' ? '/de' : ''}/regulaminy/${legacyRule.id}/`} replace />
+  else if (redirects[slug]) {
     const [target, hash] = redirects[slug].split('#')
-    page = <Navigate to={path(lang, target) + (hash ? `#${hash}` : location.hash)} replace />
+    const [pathname, query] = target.split('?')
+    page = <Navigate to={path(lang, pathname) + (query ? `?${query}` : '') + (hash ? `#${hash}` : location.hash)} replace />
   } else if (!slug) page = <Home2027 lang={lang} />
   else if (event) page = <Event2027Page lang={lang} event={event} />
-  else if (slug === 'program') page = <Program2027 lang={lang} />
-  else if (programEvent) page = <Program2027 lang={lang} event={programEvent} />
-  else if (slug === 'dla-zawodnika') page = <Athlete2027 lang={lang} />
-  else if (slug === 'dla-kibica') page = <Spectator2027 lang={lang} />
+  else if (slug === 'harmonogram') page = <Harmonogram2027 lang={lang} />
+  else if (slug === 'zawody') page = <Competitions2027 lang={lang} />
+  else if (slug === 'zawody/regulaminy') page = <Rules2027 lang={lang} />
+  else if (slug === 'informacje') page = <Info2027 lang={lang} />
   else if (slug === 'dla-partnerow') page = <ForPartners2027 lang={lang} />
   else if (slug === kidsRuns.slug) page = <KidsRuns2027 lang={lang} />
   else if (slug === 'zapisy') page = <Registration2027 lang={lang} />
   // Przed wzorcem starych adresów (łapie on wszystko, co zaczyna się od „regulamin”).
   else if (legalDocument) page = <LegalPage lang={lang} document={legalDocument} />
-  else if (legacyRule && reviewContent && !legacyRule.url) page = <Navigate to={`${lang === 'de' ? '/de' : ''}/regulaminy/${legacyRule.id}/`} replace />
   // Gotowy regulamin (PDF) zastępuje roboczy szablon; stary adres prowadzi do wykazu.
-  else if (ruleDocument?.url) page = <Navigate to={`${path(lang, 'regulaminy')}#rules-${ruleDocument.event}`} replace />
+  else if (ruleDocument?.url) page = <Navigate to={`${path(lang, 'zawody/regulaminy')}#rules-${ruleDocument.event}`} replace />
   else if (ruleDocument && reviewContent) page = <Rule2027Page lang={lang} document={ruleDocument} />
-  else if (slug === 'regulaminy') page = <Rules2027 lang={lang} />
   else if (slug === 'partnerzy') page = <Partners2027 lang={lang} />
   else if (slug === 'kontakt') page = <ContactPage lang={lang} />
   else if (/^(?:2026\/|category\/|portfolio\/|pl\/|opis-imprezy|regulamin|formularz|rejestracja|blog-home-page|search-results-page|triathlon-lipiany-2024)/.test(slug)) page = <ContentRoute lang={lang} />

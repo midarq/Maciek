@@ -29,7 +29,9 @@ for (const file of pages) await writeFile(join('dist', file), preview(await read
 // plik wejściowy, a aplikacja przekierowuje je na aktualne strony.
 const html = await readFile('dist/index.html', 'utf8')
 const legacyRedirects = JSON.parse(await readFile('src/legacy-redirects.json', 'utf8'))
-const legacyPages = ['dane-konta', 'dojazd', 'kontakt', 'partnerzy', 'regulaminy', 'regulaminy-puchar', 'triathlon-dzieci', 'biegi-dzieci']
+const legacyPages = ['dane-konta', 'dojazd', 'kontakt', 'partnerzy', 'regulaminy', 'regulaminy-puchar', 'triathlon-dzieci', 'biegi-dzieci',
+  // Strony sprzed przebudowy z grudnia 2026 (harmonogram, zawodnik i kibic, regulaminy w zawodach).
+  'program', 'program/triathlon-lipiany', 'program/open-water', 'program/bieg-nad-wadolem', 'dla-zawodnika', 'dla-kibica']
 const routes = new Set([...Object.keys(legacyRedirects), ...legacyPages.flatMap(slug => [`/${slug}/`, `/de/${slug}/`])])
 let created = 0
 for (const route of routes) {

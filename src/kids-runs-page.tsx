@@ -1,9 +1,9 @@
 import { Link } from 'react-router'
 import { contact, path } from './data'
 import type { Locale } from './data'
-import { edition, say } from './edition'
+import { edition, say, schedulePath } from './edition'
 import { Icon, PageIntro, PageMeta } from './components'
-import { Schedule, Section, SignupLink } from './edition-pages'
+import { CompetitionTabs, competitionsCrumb, Schedule, Section, SignupLink } from './edition-pages'
 import { kidsRuns } from './kids-runs'
 import { srcSet } from './images'
 import { photoCredit } from './partner-offer'
@@ -26,7 +26,8 @@ export function KidsRuns2027({ lang }: Props) {
   const rows = edition.schedule.filter(row => row.event === 'biegi-dzieci' || row.id === 'festyn-otwarcie' || row.id === 'festyn-zakonczenie')
   return <>
     <PageMeta lang={lang} title={kidsRuns.fullName[lang]} description={kidsRuns.description[lang]} />
-    <PageIntro lang={lang} crumb={kidsRuns.name[lang]} eyebrow={kidsRuns.eyebrow[lang]} title={kidsRuns.title[lang]} lead={kidsRuns.lead[lang]} tone="biegi-dzieci"
+    <CompetitionTabs lang={lang} current={kidsRuns.slug} />
+    <PageIntro lang={lang} crumb={kidsRuns.name[lang]} parent={competitionsCrumb(lang)} eyebrow={kidsRuns.eyebrow[lang]} title={kidsRuns.title[lang]} lead={kidsRuns.lead[lang]} tone="biegi-dzieci"
       image={photos.hero.src} imageAlt={photos.hero.alt[lang]} credit={photoCredit(lang, photos.hero.credit)} />
 
     <section className="section kids-highlight" aria-label={say(lang, 'Najważniejsze informacje', 'Das Wichtigste')}>
@@ -58,9 +59,9 @@ export function KidsRuns2027({ lang }: Props) {
       <p className="location-line">{kidsRuns.place[lang]}</p>
     </Section>
 
-    <Section id="program" title={say(lang, 'Program', 'Programm')} eyebrow={say(lang, 'Sobota, 12 czerwca', 'Samstag, 12. Juni')}>
+    <Section id="harmonogram" title={say(lang, 'Harmonogram', 'Zeitplan')} eyebrow={say(lang, 'Sobota, 12 czerwca', 'Samstag, 12. Juni')}>
       <Schedule lang={lang} rows={rows} />
-      <Link className="text-link" to={`${path(lang, 'program')}#2027-06-12`}>{say(lang, 'Pełny program soboty', 'Das gesamte Samstagsprogramm')}</Link>
+      <Link className="text-link" to={schedulePath(lang, undefined, '2027-06-12')}>{say(lang, 'Pełny harmonogram soboty', 'Der gesamte Zeitplan am Samstag')}</Link>
     </Section>
 
     <Section id="zapisy" title={say(lang, 'Zapisy', 'Anmeldung')}>
