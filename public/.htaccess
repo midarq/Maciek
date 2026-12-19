@@ -112,6 +112,8 @@ RewriteRule ^de/dla\-zawodnika/?$ /de/informacje/ [R=301,L,NE]
 RewriteRule ^dla\-kibica/?$ /informacje/#kibice [R=301,L,NE]
 RewriteRule ^de/dla\-kibica/?$ /de/informacje/#kibice [R=301,L,NE]
 RewriteRule ^regulaminy/?$ /zawody/regulaminy/ [R=301,L,NE]
+RewriteRule ^zawody/?$ /#zawody [R=301,L,NE]
+RewriteRule ^de/zawody/?$ /de/#zawody [R=301,L,NE]
 RewriteRule ^de/regulaminy/?$ /de/zawody/regulaminy/ [R=301,L,NE]
 # Archiwa starego WordPressa (daty wpisów, autor, kolejne strony listy wpisów,
 # kategorie partnerów), dawny adres strony głównej i szkic opisu Open Water.

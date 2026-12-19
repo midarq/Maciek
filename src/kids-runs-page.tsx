@@ -3,7 +3,7 @@ import { contact, path } from './data'
 import type { Locale } from './data'
 import { edition, say, schedulePath } from './edition'
 import { Icon, PageIntro, PageMeta } from './components'
-import { CompetitionTabs, competitionsCrumb, Schedule, Section, SignupLink } from './edition-pages'
+import { competitionsCrumb, Schedule, Section, SignupLink } from './edition-pages'
 import { kidsRuns } from './kids-runs'
 import { srcSet } from './images'
 import { photoCredit } from './partner-offer'
@@ -26,7 +26,6 @@ export function KidsRuns2027({ lang }: Props) {
   const rows = edition.schedule.filter(row => row.event === 'biegi-dzieci' || row.id === 'festyn-otwarcie' || row.id === 'festyn-zakonczenie')
   return <>
     <PageMeta lang={lang} title={kidsRuns.fullName[lang]} description={kidsRuns.description[lang]} />
-    <CompetitionTabs lang={lang} current={kidsRuns.slug} />
     <PageIntro lang={lang} crumb={kidsRuns.name[lang]} parent={competitionsCrumb(lang)} eyebrow={kidsRuns.eyebrow[lang]} title={kidsRuns.title[lang]} lead={kidsRuns.lead[lang]} tone="biegi-dzieci"
       image={photos.hero.src} imageAlt={photos.hero.alt[lang]} credit={photoCredit(lang, photos.hero.credit)} />
 

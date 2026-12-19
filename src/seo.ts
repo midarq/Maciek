@@ -48,32 +48,27 @@ const pages: PageSeo[] = [
     description: t(
       `Triathlon Lipiany, Wądół Open Water i Bieg nad Wądołem: ${weekend.pl} nad jeziorem Wądół w Lipianach. Sprint, olimpijka, sztafety, pływanie i biegi dzieci.`,
       `Triathlon Lipiany, Wądół Open Water und Lauf am Wądół: ${weekend.de} am Wądół-See in Lipiany (Polen). Sprint, olympische Distanz, Staffeln und Kinderläufe.`) },
-  { slug: 'zawody/triathlon-lipiany', parent: 'zawody', name: t('Triathlon Lipiany', 'Triathlon Lipiany'), image: images.triathlon, events: ['triathlon'],
+  { slug: 'zawody/triathlon-lipiany', name: t('Triathlon Lipiany', 'Triathlon Lipiany'), image: images.triathlon, events: ['triathlon'],
     title: t('Triathlon Lipiany 2027 — Sprint, olimpijka i sztafety', 'Triathlon Lipiany 2027 — Sprint, olympische Distanz, Staffeln'),
     description: t(
       'Niedziela 13 czerwca 2027 nad jeziorem Wądół w Lipianach: Sprint 400 m / 18 km / 4 km, olimpijka 1500 m / 40 km / 10 km, sztafety i triathlon dzieci.',
       'Sonntag, 13. Juni 2027, am Wądół-See in Lipiany: Sprint 400 m / 18 km / 4 km, olympische Distanz 1500 m / 40 km / 10 km, Staffeln und Kindertriathlon.') },
-  { slug: 'zawody/open-water', parent: 'zawody', name: t('Wądół Open Water', 'Wądół Open Water'), image: images.openWater, events: ['open-water'],
+  { slug: 'zawody/open-water', name: t('Wądół Open Water', 'Wądół Open Water'), image: images.openWater, events: ['open-water'],
     title: t('Wądół Open Water 2027 — pływanie 1000 m i 3000 m', 'Wądół Open Water 2027 — Freiwasser 1000 m und 3000 m'),
     description: t(
       'Sobota 12 czerwca 2027: zawody pływackie na wodach otwartych w jeziorze Wądół w Lipianach na dystansach 1000 m i 3000 m. Harmonogram, regulamin i zapisy.',
       'Samstag, 12. Juni 2027: Freiwasserschwimmen im Wądół-See in Lipiany über 1000 m und 3000 m. Zeitplan, Reglement und Anmeldung.') },
-  { slug: 'zawody/bieg-nad-wadolem', parent: 'zawody', name: t('Bieg nad Wądołem', 'Lauf am Wądół'), image: images.run, events: ['bieg'],
+  { slug: 'zawody/bieg-nad-wadolem', name: t('Bieg nad Wądołem', 'Lauf am Wądół'), image: images.run, events: ['bieg'],
     title: t('Bieg nad Wądołem 2027 — około 8 km w Lipianach', 'Lauf am Wądół 2027 — ca. 8 km in Lipiany'),
     description: t(
       'Sobota 12 czerwca 2027: Bieg nad Wądołem w Lipianach, bieg ku czci Alexa na dystansie około 8 km. Harmonogram, regulamin i zapisy.',
       'Samstag, 12. Juni 2027: der Lauf am Wądół in Lipiany zu Ehren von Alex, über etwa 8 km. Zeitplan, Reglement und Anmeldung.') },
-  { slug: kidsRuns.slug, parent: 'zawody', name: kidsRuns.name, image: images.start, events: ['biegi-dzieci'],
+  { slug: kidsRuns.slug, name: kidsRuns.name, image: images.start, events: ['biegi-dzieci'],
     title: t('Biegi Dzieci Lipiany 2027 — bezpłatne biegi dla dzieci', 'Kinderläufe Lipiany 2027 — kostenlose Läufe für Kinder'),
     description: t(
       'Sobota 12 czerwca 2027: bezpłatne biegi dla dzieci i młodzieży podczas festynu rodzinnego w Lipianach. Medal dla każdego, kto ukończy bieg.',
       'Samstag, 12. Juni 2027: kostenlose Läufe für Kinder und Jugendliche beim Familienfest in Lipiany. Eine Medaille für alle, die das Ziel erreichen.') },
-  { slug: 'zawody', name: t('Zawody', 'Wettkämpfe'), image: images.triathlon, events: ['triathlon', 'open-water', 'bieg', 'biegi-dzieci'],
-    title: t('Zawody 2027 — wszystkie starty, dystanse i regulaminy', 'Wettkämpfe 2027 — alle Starts, Distanzen und Reglements'),
-    description: t(
-      `Wszystkie starty ${weekend.pl} w Lipianach: Triathlon Lipiany, Wądół Open Water, Bieg nad Wądołem i biegi dzieci. Godziny, dystanse i regulaminy.`,
-      `Alle Starts am ${weekend.de} in Lipiany: Triathlon Lipiany, Wądół Open Water, Lauf am Wądół und Kinderläufe. Startzeiten, Distanzen, Reglements.`) },
-  { slug: 'zawody/regulaminy', parent: 'zawody', name: t(labels.pl.rules, labels.de.rules), image: images.start,
+  { slug: 'zawody/regulaminy', name: t(labels.pl.rules, labels.de.rules), image: images.start,
     title: t('Regulaminy 2027 — Triathlon Lipiany', 'Reglements 2027 — Triathlon Lipiany'),
     description: t(
       'Regulaminy zawodów 2027 w PDF: triathlon (Sprint, olimpijka, sztafety, dzieci i młodzież), Wądół Open Water, Bieg nad Wądołem i biegi dzieci.',

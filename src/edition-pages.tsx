@@ -2,17 +2,16 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { Link, useLocation, useSearchParams } from 'react-router'
 import { contact, labels, path } from './data'
 import type { Locale, Localized } from './data'
-import { edition, editionCopy, eventById, events2027, eventDistance, eventPath, highlightedStarts, registrationOpen, say, scheduleFilterOf, scheduleFilters, schedulePath, signupUrl, startSlot, text, triathlonVariants, variantStart } from './edition'
+import { edition, editionCopy, events2027, eventDistance, eventPath, highlightedStarts, registrationOpen, say, scheduleFilterOf, scheduleFilters, schedulePath, signupUrl, startSlot, text, triathlonVariants, variantStart } from './edition'
 import type { Event2027, EventId, ScheduleFilter, ScheduleItem, TriathlonVariant } from './edition'
 import { Icon, PageIntro, PageMeta, PartnerGroups } from './components'
 import { srcSet } from './images'
 import { localUrl } from './urls'
 import { archivedSitePlan, archivalVideo, arrivalLater, childrenWaves, confirmations, reviewContent, routeLaps, ruleDocuments, showDetail } from './details'
 import type { RouteMap, RuleDocument } from './details'
-import { RuleDocumentArticle, RulesBundle, RulesDirectory, RulesFor } from './rules'
+import { RuleDocumentArticle, RulesDirectory, RulesFor } from './rules'
 import { faq, firstTriathlon, kidsRuns } from './kids-runs'
 import { photoCredit } from './partner-offer'
-import { CompetitionsVersion, competitionVersions } from './zawody-wersje'
 
 type Props = { lang: Locale }
 const ui = say
@@ -176,7 +175,7 @@ function Preparation({ lang, event, documents = true }: Props & { event: EventId
   return <Section title={ui(lang, 'Przed startem', 'Vor dem Start')}><Resources lang={lang} event={event} maps={false} route={false} documents={documents} facts /><Link className="text-link" to={`${path(lang, 'informacje')}#pakiety`}>{ui(lang, 'Odbiór pakietów, dojazd i przygotowanie do startu', 'Startunterlagen, Anreise und Vorbereitung')}</Link></Section>
 }
 export function Event2027Page({ lang, event }: Props & { event: Event2027 }) {
-  return <><PageMeta lang={lang} title={`${event.name[lang]} 2027`} description={event.description[lang]} /><CompetitionTabs lang={lang} current={event.slug} /><EventHero lang={lang} event={event} />{event.id === 'triathlon' ? <TriathlonContent lang={lang} /> : <>{event.id === 'open-water' ? <OpenWaterContent lang={lang} /> : <RunningContent lang={lang} />}<Preparation lang={lang} event={event.id} />{event.id === 'bieg' && <RunningArchive lang={lang} />}</>}</>
+  return <><PageMeta lang={lang} title={`${event.name[lang]} 2027`} description={event.description[lang]} /><EventHero lang={lang} event={event} />{event.id === 'triathlon' ? <TriathlonContent lang={lang} /> : <>{event.id === 'open-water' ? <OpenWaterContent lang={lang} /> : <RunningContent lang={lang} />}<Preparation lang={lang} event={event.id} />{event.id === 'bieg' && <RunningArchive lang={lang} />}</>}</>
 }
 function VariantPanel({ lang, id, title, distance, open, onToggle, children }: Props & {
   id: TriathlonVariant; title: string; distance: string; open: boolean; onToggle: () => void; children: ReactNode
@@ -305,52 +304,8 @@ export function Harmonogram2027({ lang }: Props) {
 }
 
 // Zakładka „Zawody”: przegląd wszystkich startów, podstrony zawodów i regulaminy pod wspólnym wyborem u góry.
-export const competitionsCrumb = (lang: Locale) => ({ label: ui(lang, 'Zawody', 'Wettkämpfe'), to: path(lang, 'zawody') })
-export function CompetitionTabs({ lang, current }: Props & { current: string }) {
-  const day = (id: string) => dayName(startSlot(id)!.day!, lang)
-  const tabs = [
-    { slug: 'zawody', tone: 'all', label: ui(lang, 'Wszystkie starty', 'Alle Starts'), note: edition.weekend[lang] },
-    ...events2027.filter(event => event.id !== 'dzieci').map(event => ({ slug: event.slug, tone: event.id, label: event.name[lang], note: day(event.id === 'triathlon' ? 'sprint' : event.id === 'open-water' ? '1000' : 'bieg') })),
-    { slug: kidsRuns.slug, tone: 'biegi-dzieci', label: kidsRuns.name[lang], note: day('biegi-dzieci') },
-    { slug: 'zawody/regulaminy', tone: 'rules', label: labels[lang].rules, note: ui(lang, 'Wszystkie dokumenty PDF', 'Alle Dokumente als PDF') },
-  ]
-  // Na wąskim ekranie pasek przewija się w bok: wybrana zakładka ma być widoczna od razu.
-  const list = useRef<HTMLUListElement>(null)
-  useEffect(() => {
-    const element = list.current, active = element?.querySelector('[aria-current="page"]')
-    if (element && active && element.scrollWidth > element.clientWidth) element.scrollLeft += active.getBoundingClientRect().left - element.getBoundingClientRect().left - parseFloat(getComputedStyle(element).paddingLeft)
-  }, [current])
-  return <nav className="competition-tabs" aria-label={ui(lang, 'Wybierz zawody', 'Wettkampf wählen')}><ul className="shell competition-tabs__list" ref={list}>{tabs.map(tab => <li key={tab.slug}><Link className={`competition-tab competition-tab--${tab.tone}`} to={path(lang, tab.slug)} aria-current={tab.slug === current ? 'page' : undefined}><span className="competition-tab__name">{tab.label}</span><span className="competition-tab__note">{tab.note}</span></Link></li>)}</ul></nav>
-}
-// Wszystkie starty w jednej tabeli: dzień, godzina, dystans, regulamin i odnośnik do szczegółów.
-function StartsOverview({ lang }: Props) {
-  const rule = (id: string) => ruleDocuments.find(document => document.id === id)
-  const triathlon = path(lang, 'zawody/triathlon-lipiany'), water = path(lang, 'zawody/open-water')
-  const rows: { start: string; rule: string; name: string; to: string; distance?: string }[] = [
-    { start: '1000', rule: 'open-water', name: 'Wądół Open Water 1000 m', to: `${water}#dystans-1000`, distance: '1000 m' },
-    { start: '3000', rule: 'open-water', name: 'Wądół Open Water 3000 m', to: `${water}#dystans-3000`, distance: '3000 m' },
-    { start: 'bieg', rule: 'bieg', name: eventById('bieg').name[lang], to: path(lang, 'zawody/bieg-nad-wadolem') },
-    { start: 'biegi-dzieci', rule: 'biegi-dzieci', name: ui(lang, 'Biegi dzieci — bezpłatne', 'Kinderläufe — kostenlos'), to: path(lang, kidsRuns.slug), distance: ui(lang, 'trasa dopasowana do wieku', 'Strecke nach Alter') },
-    { start: 'dzieci', rule: 'dzieci', name: ui(lang, 'Triathlon dzieci i młodzieży', 'Kinder- und Jugendtriathlon'), to: `${triathlon}#dzieci`, distance: eventDistance(eventById('dzieci'), lang) },
-    { start: 'olimpijka', rule: 'olimpijka', name: ui(lang, 'Olimpijka', 'Olympische Distanz'), to: `${triathlon}#olimpijka` },
-    { start: 'olimpijka', rule: 'sztafeta-olimpijska', name: ui(lang, 'Sztafeta olimpijska', 'Olympische Staffel'), to: `${triathlon}#sztafety` },
-    { start: 'sprint', rule: 'sprint', name: 'Sprint 4:18:4', to: `${triathlon}#sprint` },
-    { start: 'sprint', rule: 'sztafeta-sprint', name: ui(lang, 'Sztafeta sprint', 'Sprintstaffel'), to: `${triathlon}#sztafety` },
-  ]
-  return <div className="starts-overview">{edition.days.map(day => <section key={day.date}><h3>{day.name[lang]}</h3><div className="schedule-table schedule-list starts-table"><table><thead><tr><th scope="col">{ui(lang, 'Start', 'Start')}</th><th scope="col">{ui(lang, 'Zawody', 'Wettkampf')}</th><th scope="col">{ui(lang, 'Dystans', 'Distanz')}</th><th scope="col">{ui(lang, 'Regulamin', 'Reglement')}</th></tr></thead><tbody>
-    {rows.filter(row => startSlot(row.start)?.day === day.date).map(row => { const document = rule(row.rule); return <tr key={row.rule + row.start}><td className="schedule-time">{startSlot(row.start)?.time || <TablePlaceholder lang={lang} />}</td><td className="schedule-name"><Link to={row.to}>{row.name}</Link></td><td className="starts-table__distance">{row.distance || document?.distances || <TablePlaceholder lang={lang} />}</td><td className="starts-table__rules">{document?.url ? <a href={localUrl(document.url)}>PDF</a> : <TablePlaceholder lang={lang} />}</td></tr> })}
-  </tbody></table></div></section>)}</div>
-}
-export function Competitions2027({ lang }: Props) {
-  // ROBOCZE (19.12): ?wersja=1…3 pokazuje nowe wersje strony do porównania (src/zawody-wersje.tsx).
-  const [params] = useSearchParams(), version = competitionVersions.find(([id]) => id === params.get('wersja'))?.[0]
-  if (version) return <><PageMeta lang={lang} title={ui(lang, 'Zawody 2027', 'Wettkämpfe 2027')} /><PageIntro lang={lang} title={ui(lang, 'Zawody', 'Wettkämpfe')} image="/assets/img/home-hero-triathlon.webp" />
-    <div className="shell"><div className="look-switch"><p className="look-switch__label">Podgląd roboczy</p><div className="look-switch__row"><span>Wersja:</span>{competitionVersions.map(([id, label]) => <Link key={id} to={`?wersja=${id}`} replace aria-current={id === version}>{label}</Link>)}</div></div></div>
-    <CompetitionsVersion lang={lang} version={version} /></>
-  return <><PageMeta lang={lang} title={ui(lang, 'Zawody 2027', 'Wettkämpfe 2027')} /><CompetitionTabs lang={lang} current="zawody" /><PageIntro lang={lang} title={ui(lang, 'Zawody', 'Wettkämpfe')} lead={ui(lang, 'Wybierz zawody powyżej, aby zobaczyć dystanse, trasę, regulamin i zapisy. Poniżej wszystkie starty weekendu w skrócie.', 'Wähle oben einen Wettkampf, um Distanzen, Strecke, Reglement und Anmeldung zu sehen. Unten alle Starts des Wochenendes im Überblick.')} image="/assets/img/home-hero-triathlon.webp" />
-    <Section title={ui(lang, 'Wszystkie starty', 'Alle Starts')} eyebrow={edition.weekend[lang]}><StartsOverview lang={lang} /><div className="section-actions"><RulesBundle lang={lang} /><Link className="text-link" to={path(lang, 'harmonogram')}>{ui(lang, 'Pełny harmonogram weekendu: biura, odprawy, limity i dekoracje', 'Der vollständige Zeitplan: Büros, Besprechungen, Zeitlimits und Siegerehrungen')}</Link></div></Section>
-  </>
-}
+// Przegląd wszystkich zawodów jest na stronie głównej (#zawody); osobnej strony /zawody/ nie ma.
+export const competitionsCrumb = (lang: Locale) => ({ label: ui(lang, 'Zawody', 'Wettkämpfe'), to: `${path(lang)}#zawody` })
 // Tekst informacyjny na dole strony zapisów, pod kartami zawodów (projekt RODO organizatora, grudzień 2026).
 export function FoxterNotice({ lang }: Props) {
   return <aside className="foxter-notice" aria-label={ui(lang, 'Informacja o zapisach i danych', 'Hinweis zur Anmeldung und zum Datenschutz')}><p>{ui(lang, 'Zapisy obsługuje Foxter Group Sp. z o.o. na foxter-sport.pl. Foxter zbiera dane w formularzu i udostępnia organizatorowi zakres potrzebny do przeprowadzenia zawodów. Za organizację wydarzenia i związane z nią przetwarzanie danych odpowiada Stowarzyszenie Epidemia Sportu, ul. Barlinecka 3J, 74-240 Lipiany (info@triathlon-lipiany.pl).', 'Die Anmeldung wird von der Foxter Group Sp. z o.o. auf foxter-sport.pl abgewickelt. Foxter erhebt die Daten im Formular und stellt dem Veranstalter den für die Durchführung der Wettkämpfe nötigen Umfang bereit. Für die Organisation der Veranstaltung und die damit verbundene Datenverarbeitung ist der Verein Stowarzyszenie Epidemia Sportu, ul. Barlinecka 3J, 74-240 Lipiany (info@triathlon-lipiany.pl), verantwortlich.')} {ui(lang, 'Zobacz', 'Siehe')} <Link to={path(lang, 'polityka-prywatnosci')}>{ui(lang, 'Politykę prywatności organizatora', 'Datenschutzerklärung des Veranstalters')}</Link> {ui(lang, 'oraz', 'und')} <a href="https://foxter-sport.pl/polityka-prywatnosci" target="_blank" rel="noopener noreferrer">{ui(lang, 'Politykę prywatności Foxtera', 'Datenschutzerklärung von Foxter')}</a>.</p></aside>
@@ -377,7 +332,7 @@ export function Info2027({ lang }: Props) {
   </>
 }
 export function Rules2027({ lang }: Props) {
-  return <><PageMeta lang={lang} title={ui(lang, 'Regulaminy 2027', 'Reglement 2027')} /><CompetitionTabs lang={lang} current="zawody/regulaminy" /><PageIntro lang={lang} title={labels[lang].rules} parent={competitionsCrumb(lang)} lead={ui(lang, 'Wszystkie regulaminy 2027 w jednym miejscu. Regulamin każdych zawodów jest też na ich stronie.', 'Alle Reglements 2027 an einem Ort. Das Reglement jedes Wettkampfs steht auch auf seiner Seite.')} /><Section title=""><RulesDirectory lang={lang} drafts /></Section></>
+  return <><PageMeta lang={lang} title={ui(lang, 'Regulaminy 2027', 'Reglement 2027')} /><PageIntro lang={lang} title={labels[lang].rules} parent={competitionsCrumb(lang)} lead={ui(lang, 'Wszystkie regulaminy 2027 w jednym miejscu. Regulamin każdych zawodów jest też na ich stronie.', 'Alle Reglements 2027 an einem Ort. Das Reglement jedes Wettkampfs steht auch auf seiner Seite.')} /><Section title=""><RulesDirectory lang={lang} drafts /></Section></>
 }
 export function Rule2027Page({ lang, document }: Props & { document: RuleDocument }) {
   return <><PageMeta lang={lang} title={`${document.name[lang]} — ${ui(lang, 'regulamin', 'Reglement')} 2027`} /><PageIntro lang={lang} title={document.name[lang]} eyebrow={ui(lang, 'Projekt regulaminu 2027', 'Reglemententwurf 2027')}><Link className="text-link" to={path(lang, 'zawody/regulaminy')}>{ui(lang, 'Wszystkie regulaminy', 'Alle Reglements')}</Link></PageIntro><section className="section"><div className="shell"><RuleDocumentArticle lang={lang} document={document} /></div></section></>

@@ -5,7 +5,7 @@ import { Footer, Header } from './components'
 import { labels, path } from './data'
 import type { Locale } from './data'
 import { events2027 } from './edition'
-import { Competitions2027, ContentReviewNotice, Event2027Page, Harmonogram2027, Home2027, Info2027, Partners2027, Registration2027, Rule2027Page, Rules2027 } from './edition-pages'
+import { ContentReviewNotice, Event2027Page, Harmonogram2027, Home2027, Info2027, Partners2027, Registration2027, Rule2027Page, Rules2027 } from './edition-pages'
 import { ContactPage, ContentRoute, MissingPage } from './pages'
 import { ForPartners2027 } from './partner-page'
 import { KidsRuns2027 } from './kids-runs-page'
@@ -36,6 +36,8 @@ const redirects: Record<string, string> = {
   // Do grudnia 2026: cztery strony programu i osobne strony dla zawodnika, kibica i regulaminów.
   program: 'harmonogram', 'program/triathlon-lipiany': 'harmonogram?zawody=triathlon-lipiany', 'program/open-water': 'harmonogram?zawody=open-water', 'program/bieg-nad-wadolem': 'harmonogram?zawody=bieg-nad-wadolem',
   'dla-zawodnika': 'informacje', 'dla-kibica': 'informacje#kibice',
+  // Grudzień 2026: przegląd zawodów to karty na stronie głównej; „Zawody” w menu to lista stron zawodów.
+  zawody: '#zawody',
 }
 export default function App() {
   const location = useLocation()
@@ -70,7 +72,6 @@ export default function App() {
   } else if (!slug) page = <Home2027 lang={lang} />
   else if (event) page = <Event2027Page lang={lang} event={event} />
   else if (slug === 'harmonogram') page = <Harmonogram2027 lang={lang} />
-  else if (slug === 'zawody') page = <Competitions2027 lang={lang} />
   else if (slug === 'zawody/regulaminy') page = <Rules2027 lang={lang} />
   else if (slug === 'informacje') page = <Info2027 lang={lang} />
   else if (slug === 'dla-partnerow') page = <ForPartners2027 lang={lang} />

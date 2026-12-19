@@ -1162,42 +1162,6 @@ h4, h5, h6 { font-size: var(--title-sm); }
 }
 @media print { .cookie-consent { display: none; } }
 
-/* Zakładka „Zawody”: wybór zawodów nad nagłówkiem strony (grudzień 2026). */
-.competition-tabs { padding-top: 24px; }
-.competition-tabs__list { display: flex; gap: 8px; margin: 0 auto; padding-bottom: 4px; list-style: none; overflow-x: auto; scrollbar-width: thin; }
-.competition-tabs__list > li { flex: 1 0 auto; }
-.competition-tab { --tab-color: var(--navy); display: flex; flex-direction: column; justify-content: center; gap: 2px; height: 100%; min-height: 64px; padding: 10px 16px; border: 1px solid var(--line); border-top: 4px solid var(--tab-color); border-radius: 4px; background: var(--white); color: var(--ink); text-decoration: none; white-space: nowrap; }
-.competition-tab--triathlon { --tab-color: var(--yellow); }
-.competition-tab--open-water { --tab-color: var(--blue); }
-.competition-tab--bieg, .competition-tab--biegi-dzieci { --tab-color: var(--green); }
-.competition-tab__name { font-size: 18px; font-weight: 700; line-height: 1.2; }
-.competition-tab__note { color: var(--muted); font-size: 14px; line-height: 1.3; }
-.competition-tab:hover { border-color: var(--tab-color); border-top-color: var(--tab-color); box-shadow: 0 6px 18px #0f293612; }
-.competition-tab[aria-current="page"] { border-color: var(--navy); border-top-color: var(--tab-color); background: var(--navy); color: var(--white); }
-.competition-tab[aria-current="page"] .competition-tab__note { color: #c9d3da; }
-.subpage .competition-tabs__list.shell { padding-inline: 0; }
-.subpage .competition-tabs + .page-intro { padding-top: 16px; }
-
-/* Harmonogram: filtr zawodów i etykiety punktów. */
-
-/* Zawody: wszystkie starty w jednej tabeli. */
-.starts-overview { display: grid; gap: 32px; }
-.starts-overview h3 { margin-bottom: 8px; }
-.subpage .starts-table .schedule-name a { color: var(--ink); text-decoration-color: var(--line); text-underline-offset: 4px; }
-.subpage .starts-table .schedule-name a:hover { color: var(--blue); text-decoration-color: currentColor; }
-.starts-table__distance { color: var(--muted); font-size: 16px; }
-.starts-table__rules { font-size: 16px; font-weight: 600; white-space: nowrap; }
-.starts-table__rules a { color: var(--blue); }
-.starts-overview + .section-actions .rules-bundle { margin: 0; }
-@media (max-width: 767px) {
-  .competition-tabs { padding-top: 12px; }
-  .subpage .competition-tabs__list.shell { padding-inline: var(--gutter); scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); }
-  .competition-tabs__list > li { flex: 0 0 auto; scroll-snap-align: start; }
-  .competition-tab { min-height: 56px; padding: 8px 12px; }
-  .competition-tab__name { font-size: 16px; }
-  .competition-tab__note { font-size: 13px; }
-  .subpage .starts-table .starts-table__distance, .subpage .starts-table .starts-table__rules { grid-column: 2; margin-top: 6px; font-size: 15px; }
-}
 /* Harmonogram weekendu (Harmonogram2027): sobota po lewej, niedziela po prawej, na telefonie pod sobą.
    Zwarta lista: cienkie linie, pionowy pasek w kolorze zawodów, miejsce na szaro obok nazwy, starty pogrubione. */
 .weekend-schedule__row { --c: #8b98a1; }

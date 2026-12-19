@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link, useLocation } from 'react-router'
 import { contact, labels, partnerGroups, partners, path } from './data'
@@ -40,15 +40,40 @@ export function Brand({ lang }: { lang: Locale }) {
   </Link>
 }
 
+// Rozwijane menu na komputerze (otwiera się po najechaniu, kliknięciu lub strzałką w dół).
+function Dropdown({ title, items, open, setOpen }: { title: string; items: { label: string; to: string }[]; open: boolean; setOpen: (value: boolean) => void }) {
+  const { pathname } = useLocation()
+  const currentPath = pathname.replace(/\/index\.html$/, '/')
+  const ref = useRef<HTMLDivElement>(null)
+  const button = useRef<HTMLButtonElement>(null)
+  const id = useId()
+  useEffect(() => {
+    const close = (event: globalThis.MouseEvent) => { if (!ref.current?.contains(event.target as Node)) setOpen(false) }
+    document.addEventListener('click', close)
+    return () => document.removeEventListener('click', close)
+  }, [])
+  return <div className="dropdown" data-active={items.some(item => item.to === currentPath) || undefined} ref={ref} onMouseEnter={() => setOpen(true)} onMouseLeave={() => { if (!ref.current?.contains(document.activeElement)) setOpen(false) }} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false) }} onKeyDown={event => {
+    if (event.key === 'Escape') { setOpen(false); button.current?.focus(); event.preventDefault() }
+    if (event.key === 'ArrowDown' && event.target === button.current) { setOpen(true); requestAnimationFrame(() => ref.current?.querySelector<HTMLAnchorElement>('a')?.focus()); event.preventDefault() }
+  }}>
+    <button className="nav-link" ref={button} aria-expanded={open} aria-controls={id} onClick={event => { if (event.detail === 0) setOpen(!open); else setOpen(true) }}>{title}<Icon name="chevron" /></button>
+    <div className="dropdown__panel" id={id} hidden={!open}>
+      {items.map(item => <Link key={item.to} to={item.to} aria-current={item.to === currentPath ? 'page' : undefined} onClick={() => setOpen(false)}>{item.label}</Link>)}
+    </div>
+  </div>
+}
+
 export function Header({ lang, slug }: { lang: Locale; slug: string }) {
   const t = labels[lang]
   const location = useLocation()
   const [mobile, setMobile] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
-  // Zakładka „Zawody” obejmuje też podstrony poszczególnych zawodów i regulaminy.
+  const [openEvents, setOpenEvents] = useState(false)
+  // „Zawody” nie ma własnej strony: rozwija listę stron zawodów i regulaminów (przegląd wszystkich zawodów jest na stronie głównej).
   const section = slug.split('/')[0]
   const items = [...menu2027.map(item => ({ slug: item.slug, label: item.label[lang] })), { slug: 'dla-partnerow', label: partnerOffer.menu[lang] }]
-  useEffect(() => { setMobile(false) }, [location.pathname])
+  const eventItems = [...events2027.filter(event => event.id !== 'dzieci').map(event => ({ label: event.name[lang], to: eventPath(event, lang) })), { label: kidsRuns.name[lang], to: path(lang, kidsRuns.slug) }, { label: t.rules, to: path(lang, 'zawody/regulaminy') }]
+  useEffect(() => { setMobile(false); setOpenEvents(false) }, [location.pathname])
   useEffect(() => {
     if (mobile) { dialog.current?.showModal(); document.body.style.overflow = 'hidden' }
     else { dialog.current?.close(); document.body.style.overflow = '' }
@@ -75,7 +100,7 @@ export function Header({ lang, slug }: { lang: Locale; slug: string }) {
       <div className="shell header__inner">
         <Brand lang={lang} />
         <nav className="desktop-nav" aria-label={lang === 'pl' ? 'Menu główne' : 'Hauptmenü'}>
-          {items.map(item => <Link className="nav-link" key={item.slug} to={path(lang, item.slug)} aria-current={section === item.slug ? 'page' : undefined}>{item.label}</Link>)}
+          {items.map(item => item.slug === 'zawody' ? <Dropdown key={item.slug} title={item.label} items={eventItems} open={openEvents} setOpen={setOpenEvents} /> : <Link className="nav-link" key={item.slug} to={path(lang, item.slug)} aria-current={section === item.slug ? 'page' : undefined}>{item.label}</Link>)}
         </nav>
         <div className="header__actions">
           <div className="header__languages">{language}</div>
@@ -90,7 +115,7 @@ export function Header({ lang, slug }: { lang: Locale; slug: string }) {
       <div className="mobile-menu__top"><Brand lang={lang} /><button className="icon-button" onClick={() => setMobile(false)} aria-label={t.close}><Icon name="close" /></button></div>
       <nav className="mobile-menu__nav" aria-label={t.menu}>
         <Link to={path(lang)}>{t.home}</Link>
-        {items.map(item => <Link key={item.slug} to={path(lang, item.slug)} aria-current={section === item.slug ? 'page' : undefined}>{item.label}</Link>)}
+        {items.map(item => item.slug === 'zawody' ? <details key={item.slug}><summary>{item.label}<Icon name="chevron" /></summary><div>{eventItems.map(event => <Link key={event.to} to={event.to} aria-current={path(lang, slug) === event.to ? 'page' : undefined}>{event.label}</Link>)}</div></details> : <Link key={item.slug} to={path(lang, item.slug)} aria-current={section === item.slug ? 'page' : undefined}>{item.label}</Link>)}
       </nav>
       <div className="mobile-menu__bottom">{language}<div className="mobile-menu__end">{slug !== 'zapisy' && <Link className="button" to={path(lang, 'zapisy')}>{t.signup}</Link>}<FacebookLink lang={lang} /></div></div>
     </dialog>
@@ -111,7 +136,7 @@ export function Footer({ lang }: { lang: Locale }) {
       </nav>
       <nav className="footer__group footer__information" aria-label={t.information}>
         <h2>{t.information}</h2>
-        <div className="footer__links footer__links--columns">{[...menu2027.map(item => ({ slug: item.slug, name: item.label[lang] })), { slug: 'zawody/regulaminy', name: t.rules }, { slug: 'dla-partnerow', name: partnerOffer.menu[lang] }, { slug: 'partnerzy', name: t.partners }, { slug: 'kontakt', name: t.contact }, ...legalDocuments.map(document => ({ slug: document.slug, name: document.title[lang] }))].map(item => <Link key={item.slug} to={path(lang, item.slug)}>{item.name}</Link>)}<CookieSettingsButton lang={lang} /></div>
+        <div className="footer__links footer__links--columns">{[...menu2027.filter(item => item.slug !== 'zawody').map(item => ({ slug: item.slug, name: item.label[lang] })), { slug: 'zawody/regulaminy', name: t.rules }, { slug: 'dla-partnerow', name: partnerOffer.menu[lang] }, { slug: 'partnerzy', name: t.partners }, { slug: 'kontakt', name: t.contact }, ...legalDocuments.map(document => ({ slug: document.slug, name: document.title[lang] }))].map(item => <Link key={item.slug} to={path(lang, item.slug)}>{item.name}</Link>)}<CookieSettingsButton lang={lang} /></div>
       </nav>
       <div className="footer__group footer__contact-group">
         <h2>{t.contact}</h2>
