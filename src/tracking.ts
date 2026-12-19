@@ -6,9 +6,9 @@ export const tracking = {
   // Identyfikator pomiaru GA4 („G-…”): Administracja → Strumienie danych → strona.
   ga4: 'G-RVR1M1DE6W' as string | null,
   // Identyfikator piksela Meta (same cyfry): Menedżer zdarzeń → źródło danych → Ustawienia.
-  metaPixel: null as string | null,
+  metaPixel: '1715190336881143' as string | null,
   // Dzień uruchomienia (RRRR-MM-DD): od niego obowiązuje polityka prywatności z opisem cookies.
-  since: '2026-12-17' as string | null,
+  since: '2026-12-19' as string | null,
 }
 export const trackingEnabled = Boolean(tracking.ga4 || tracking.metaPixel)
 

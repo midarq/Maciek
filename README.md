@@ -137,7 +137,7 @@ od `since`). Kliknięcie linku do Foxtera wysyła do GA4 zdarzenie `zapisz_sie`
 (parametry `zawody`, `dystans`, `strona`), a do Meta zdarzenie `Lead`; wejście na
 stronę zawodów wysyła do Meta `ViewContent`. Test na własnym komputerze: w konsoli
 przeglądarki `localStorage.setItem('tl-test-zgody', '1')`. GA4 działa od 17.12.2026
-(`G-RVR1M1DE6W`), piksela Meta jeszcze nie ma. Dodanie usługi zmienia wersję zgody,
+(`G-RVR1M1DE6W`), piksel Meta od 19.12.2026 (`1715190336881143`, portfolio Triathlon). Dodanie usługi zmienia wersję zgody,
 więc baner zapyta wszystkich odwiedzających jeszcze raz.
 
 Brakujące informacje edycji 2027 mają wartość `null` lub pustą listę.
