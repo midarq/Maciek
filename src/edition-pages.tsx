@@ -265,6 +265,8 @@ function WeekendSchedule({ lang, rows, notes }: Props & { rows: ScheduleItem[]; 
   })}</div>
   {notes && <ImportantNotes lang={lang} />}</>
 }
+const filterLooks: [string, string][] = [['1', '1. Zakładki z kreską'], ['2', '2. Pasek na dole ekranu'], ['3', '3. Z boku, pionowo'], ['4', '4. Linijka tekstu']]
+const kidsColors: [string, string, string][] = [['fiolet', 'Fioletowy', '#7b4fd6'], ['roz', 'Różowy', '#e0457b'], ['pomarancz', 'Pomarańczowy', '#f07c1d'], ['turkus', 'Turkusowy', '#0fa3a3']]
 // Harmonogram całego weekendu z filtrem zawodów (?zawody=…). Pasek filtrów i nazwy dni przyklejają się przy przewijaniu.
 // Opis festynu jest na stronie Zawodnik i kibic (#kibice).
 export function Harmonogram2027({ lang }: Props) {
@@ -272,19 +274,28 @@ export function Harmonogram2027({ lang }: Props) {
   const list = useRef<HTMLElement>(null)
   const active = scheduleFilters.find(filter => filter.id === params.get('zawody')) || null
   const rows = active ? edition.schedule.filter(row => active.events.includes(row.event)) : edition.schedule
+  // ROBOCZE (19.12): ?filtry=1…4 = wygląd filtrów, ?kolor=… = kolor dzieci. Po wyborze zostaje jedna wersja.
+  const preview = params.has('filtry') || params.has('kolor'), look = filterLooks.find(([id]) => id === params.get('filtry'))?.[0] || '1', kids = kidsColors.find(([id]) => id === params.get('kolor'))?.[0] || 'fiolet'
+  const withParam = (key: string, value: string) => { const next = new URLSearchParams(params); next.set(key, value); return `?${next}` }
   const choose = (id: ScheduleFilter | null) => {
     const next = new URLSearchParams(params); if (id) next.set('zawody', id); else next.delete('zawody')
     setParams(next, { replace: true, preventScrollReset: true })
     // Przewinięty w dół (pasek przyklejony) wraca na początek listy, bo inna kategoria może być krótsza.
     if (list.current && list.current.getBoundingClientRect().top < 0) list.current.scrollIntoView()
   }
+  const notes = !active || active.id === 'triathlon-lipiany' || active.id === 'dzieci'
+  const bar = <div className="schedule-bar" role="group" aria-label={ui(lang, 'Pokaż zawody', 'Wettkämpfe anzeigen')}>{look === '4' && <span className="schedule-bar__label">{ui(lang, 'Pokaż:', 'Anzeigen:')}</span>}
+    <button type="button" className="schedule-chip" aria-pressed={!active} onClick={() => choose(null)}>{ui(lang, 'Wszystko', 'Alles')}</button>
+    {scheduleFilters.map(filter => <button type="button" key={filter.id} className={`schedule-chip schedule-tone--${filter.id}`} aria-pressed={active?.id === filter.id} onClick={() => choose(filter.id)}><span className="schedule-chip__dot" aria-hidden="true" />{filter.label[lang]}</button>)}
+  </div>
   return <><PageMeta lang={lang} title={ui(lang, 'Harmonogram 2027', 'Zeitplan 2027')} /><PageIntro lang={lang} title={ui(lang, 'Harmonogram weekendu', 'Zeitplan des Wochenendes')} crumb={labels[lang].program} image="/assets/img/weekend-program.jpg" />
-    <section className="section weekend-schedule-section" ref={list}><div className="shell">
-      <div className="schedule-bar" role="group" aria-label={ui(lang, 'Pokaż zawody', 'Wettkämpfe anzeigen')}>
-        <button type="button" className="schedule-chip" aria-pressed={!active} onClick={() => choose(null)}>{ui(lang, 'Wszystko', 'Alles')}</button>
-        {scheduleFilters.map(filter => <button type="button" key={filter.id} className={`schedule-chip schedule-tone--${filter.id}`} aria-pressed={active?.id === filter.id} onClick={() => choose(filter.id)}><span className="schedule-chip__dot" aria-hidden="true" />{filter.label[lang]}</button>)}
-      </div>
-      <WeekendSchedule lang={lang} rows={rows} notes={!active || active.id === 'triathlon-lipiany'} />
+    {preview && <div className="shell"><div className="look-switch"><p className="look-switch__label">Podgląd roboczy</p>
+      <div className="look-switch__row"><span>Filtry:</span>{filterLooks.map(([id, label]) => <Link key={id} to={withParam('filtry', id)} replace preventScrollReset aria-current={id === look}>{label}</Link>)}</div>
+      <div className="look-switch__row"><span>Kolor dzieci:</span>{kidsColors.map(([id, label, color]) => <Link key={id} to={withParam('kolor', id)} replace preventScrollReset aria-current={id === kids}><i style={{ background: color }} />{label}</Link>)}</div>
+    </div></div>}
+    <section className={`section weekend-schedule-section schedule-filters--${look}`} data-kids={kids} ref={list}><div className="shell">
+      {look === '3' ? <div className="schedule-layout">{bar}<div><WeekendSchedule lang={lang} rows={rows} notes={notes} /></div></div>
+        : <>{look !== '2' && bar}<WeekendSchedule lang={lang} rows={rows} notes={notes} />{look === '2' && bar}</>}
     </div></section>
   </>
 }

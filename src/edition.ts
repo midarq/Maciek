@@ -205,12 +205,13 @@ export const menu2027 = [
 
 // Filtr harmonogramu (/harmonogram/?zawody=…): które wiersze edition.schedule należą do których zawodów.
 // Niedzielny triathlon dzieci jest częścią Triathlonu Lipiany; „festyn” to wspólne punkty weekendu.
-export type ScheduleFilter = 'triathlon-lipiany' | 'open-water' | 'bieg-nad-wadolem' | 'biegi-dzieci' | 'festyn'
+export type ScheduleFilter = 'triathlon-lipiany' | 'open-water' | 'bieg-nad-wadolem' | 'dzieci' | 'festyn'
 export const scheduleFilters: { id: ScheduleFilter; events: ScheduleItem['event'][]; label: Localized; page: string | null; signup: EventId | null }[] = [
-  { id: 'triathlon-lipiany', events: ['triathlon', 'dzieci'], label: text('Triathlon Lipiany', 'Triathlon Lipiany'), page: 'zawody/triathlon-lipiany', signup: 'triathlon' },
+  { id: 'triathlon-lipiany', events: ['triathlon'], label: text('Triathlon Lipiany', 'Triathlon Lipiany'), page: 'zawody/triathlon-lipiany', signup: 'triathlon' },
   { id: 'open-water', events: ['open-water'], label: text('Wądół Open Water', 'Wądół Open Water'), page: 'zawody/open-water', signup: 'open-water' },
   { id: 'bieg-nad-wadolem', events: ['bieg'], label: text('Bieg nad Wądołem', 'Lauf am Wądół'), page: 'zawody/bieg-nad-wadolem', signup: 'bieg' },
-  { id: 'biegi-dzieci', events: ['biegi-dzieci'], label: kidsRuns.name, page: kidsRuns.slug, signup: null },
+  // Dzieci: triathlon dzieci (niedziela) i biegi dzieci (sobota) — wspólny kolor i jeden filtr.
+  { id: 'dzieci', events: ['dzieci', 'biegi-dzieci'], label: text('Dzieci', 'Kinder'), page: kidsRuns.slug, signup: null },
   { id: 'festyn', events: ['weekend'], label: text('Festyn i ceremonie', 'Fest und Zeremonien'), page: null, signup: null },
 ]
 export function scheduleFilterOf(row: ScheduleItem) { return scheduleFilters.find(filter => filter.events.includes(row.event))! }
