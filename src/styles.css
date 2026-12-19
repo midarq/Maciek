@@ -739,6 +739,9 @@ a.event-signup[data-zawody="dzieci"]:hover, a.event-signup[data-zawody="dzieci"]
 .subpage .variant-maps > p { margin-bottom: 16px; color: var(--muted); font-size: 16px; }
 .subpage .route-map-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin: 16px 0 0; }
 .subpage .route-map-grid--single { grid-template-columns: 1fr; max-width: 420px; }
+.subpage .route-map-grid--pair { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.subpage .route-map .route-placeholder { max-width: none; aspect-ratio: 16/11; border: 0; border-radius: 0; }
+.subpage .route-map .route-placeholder span { display: none; }
 .subpage .route-map { min-width: 0; margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
 .subpage .route-map .route-map__image { display: block; min-height: 0; }
 .subpage .route-map img { width: 100%; border: 0; aspect-ratio: 16/11; object-fit: contain; }
@@ -862,6 +865,8 @@ a.event-signup[data-zawody="dzieci"]:hover, a.event-signup[data-zawody="dzieci"]
   .subpage .route-map-grid { grid-template-columns: 1fr; gap: 12px; }
   .subpage .route-map { display: grid; grid-template-columns: 112px minmax(0,1fr); align-items: center; }
   .subpage .route-map img { width: 112px; height: 100px; aspect-ratio: auto; }
+  .subpage .route-map .route-placeholder { width: 112px; height: 100px; aspect-ratio: auto; }
+  .subpage .route-map .route-placeholder strong { display: none; }
   .subpage .route-map figcaption { padding: 12px; }
   .subpage .variant-maps { margin-block: 24px; }
   .subpage .schedule-list table, .subpage .schedule-list tbody { display: block; }
