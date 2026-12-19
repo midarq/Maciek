@@ -65,8 +65,8 @@ export const events2027: Event2027[] = [
 export const edition = {
   year: 2027,
   weekend: text('12–13 czerwca 2027', '12.–13. Juni 2027'),
-  // title: nagłówek dnia w programie weekendu; notes: informacje pod tabelą
-  // (**…** — wyróżnienie). Niedziela według dokumentu organizatora z 10.12.2026.
+  // title: nagłówek dnia w programie weekendu; notes: „Ważne informacje” (**…** — wyróżnienie).
+  // notes roboczo nigdzie niewyświetlane (19.12 zdjęte z harmonogramu, czekają na nowe miejsce). Niedziela według dokumentu organizatora z 10.12.2026.
   days: [
     { date: '2027-06-12', name: text('Sobota, 12 czerwca', 'Samstag, 12. Juni') },
     { date: '2027-06-13', name: text('Niedziela, 13 czerwca', 'Sonntag, 13. Juni'), title: text('Niedziela, 13 czerwca 2027 — Triathlon Lipiany', 'Sonntag, 13. Juni 2027 — Triathlon Lipiany'), notes: [

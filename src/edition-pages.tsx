@@ -144,13 +144,6 @@ function Slot({ lang, id }: Props & { id: string }) {
   const row = variantStart(id)
   return <div className="start-slot"><p className="eyebrow">{id === 'dzieci' ? ui(lang, 'Początek rywalizacji', 'Wettkampfbeginn') : ui(lang, 'Start', 'Start')}</p><strong>{row?.time || <TablePlaceholder lang={lang} />}</strong>{row?.day && <span>{dayName(row.day, lang)}</span>}{row?.place && <p>{row.place[lang]}</p>}</div>
 }
-function Emphasis({ value }: { value: string }) {
-  return <>{value.split('**').map((part, index) => index % 2 ? <strong key={index}>{part}</strong> : part)}</>
-}
-function ImportantNotes({ lang }: Props) {
-  const notes = edition.days.flatMap(day => day.notes || [])
-  return notes.length ? <aside className="schedule-notes" aria-labelledby="wazne-informacje"><h2 id="wazne-informacje">{ui(lang, 'Ważne informacje', 'Wichtige Hinweise')}</h2><ul>{notes.map(note => <li key={note.pl}><Emphasis value={note[lang]} /></li>)}</ul></aside> : null
-}
 export function Schedule({ lang, rows }: Props & { rows: ScheduleItem[] }) {
   const days = [...new Set(rows.map(row => row.day))]
   if (days.length > 1) return <div className="schedule-groups">{days.map(day => <section key={day || 'other'}><h3>{day ? dayName(day, lang) : ui(lang, 'Pozostałe punkty', 'Weitere Programmpunkte')}</h3><Schedule lang={lang} rows={rows.filter(row => row.day === day)} /></section>)}</div>
@@ -302,12 +295,10 @@ export function Harmonogram2027({ lang }: Props) {
     // Przewinięty w dół wraca na początek listy, bo inna kategoria może być krótsza.
     if (list.current && list.current.getBoundingClientRect().top < 0) list.current.scrollIntoView()
   }
-  const notes = !active || active.id === 'triathlon-lipiany' || active.id === 'dzieci'
   return <><PageMeta lang={lang} title={ui(lang, 'Harmonogram 2027', 'Zeitplan 2027')} /><PageIntro lang={lang} title={ui(lang, 'Harmonogram weekendu', 'Zeitplan des Wochenendes')} crumb={labels[lang].program} image="/assets/img/weekend-program.jpg" />
     <section className="section weekend-schedule-section" ref={list}><div className="shell">
       <WeekendSchedule lang={lang} rows={rows} />
       <div className="schedule-corner"><SchedulePick lang={lang} active={active} choose={choose} /></div>
-      {notes && <ImportantNotes lang={lang} />}
     </div></section>
   </>
 }
