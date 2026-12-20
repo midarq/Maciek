@@ -81,8 +81,8 @@ const pages: PageSeo[] = [
   { slug: 'informacje', name: t('Zawodnik i kibic', 'Teilnehmer und Zuschauer'), image: images.start,
     title: t('Zawodnik i kibic — informacje na weekend w Lipianach', 'Teilnehmer und Zuschauer — Infos zum Wochenende in Lipiany'),
     description: t(
-      `Przygotuj weekend w Lipianach ${weekend.pl}: odbiór pakietów w biurze zawodów, co zabrać, dojazd, kibicowanie, festyn i odpowiedzi na częste pytania.`,
-      `Bereite das Wochenende in Lipiany am ${weekend.de} vor: Startunterlagen im Wettkampfbüro, Ausrüstung, Anreise, Zuschauen, Familienfest und häufige Fragen.`) },
+      `Przygotuj weekend w Lipianach ${weekend.pl}: odbiór pakietów w biurze zawodów, co zabrać, dojazd, kibicowanie i festyn.`,
+      `Bereite das Wochenende in Lipiany am ${weekend.de} vor: Startunterlagen im Wettkampfbüro, Ausrüstung, Anreise, Zuschauen und Familienfest.`) },
   { slug: 'dla-partnerow', name: t('Dla partnerów', 'Für Partner'), image: images.start,
     title: t('Dla partnerów — współpraca z Triathlonem Lipiany 2027', 'Für Partner — Zusammenarbeit mit dem Triathlon Lipiany 2027'),
     description: t(

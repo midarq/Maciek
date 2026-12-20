@@ -40,11 +40,15 @@ const sprintNoSwim = noSwim('ok. 2,5 km (1 pętla)', 'ca. 2,5 km (1 Runde)')
 const olympicNoSwim = noSwim('ok. 5 km (2 pętle po ok. 2,5 km)', 'ca. 5 km (2 Runden à ca. 2,5 km)')
 const fee = (pl: string, de: string) => ({ label: label.fee, value: t(pl, de) })
 
+// Sprint i olimpijka mają te same klasyfikacje (Sprint dodatkowo K1/M1 i „Mój pierwszy triathlon” — osobny wiersz).
+const individualClassification = t('OPEN, kategorie wiekowe, najlepsza zawodniczka i zawodnik powiatu pyrzyckiego', 'OPEN, Altersklassen, beste Teilnehmerin und bester Teilnehmer des Kreises Pyrzyce')
+
 export const ruleFacts: Record<string, RuleFact[]> = {
   sprint: [
     { label: label.limits, value: t(`${sprintLimits.pl} · całość 1 h 40 min (do 13:25)`, `${sprintLimits.de} · gesamt 1 Std. 40 Min. (bis 13:25 Uhr)`) },
     { label: label.entry, value: t(`ukończone 16 lat w dniu startu; ${minorConsent.pl}; najmłodsza kategoria K1/M1: 16–17 lat`, `vollendetes 16. Lebensjahr am Wettkampftag; ${minorConsent.de}; jüngste Altersklasse K1/M1: 16–17 Jahre`) },
-    { label: label.classification, value: t('OPEN, kategorie wiekowe, najlepsza zawodniczka i zawodnik powiatu pyrzyckiego oraz dodatkowa klasyfikacja „Mój pierwszy triathlon” (kobiety i mężczyźni, bez dopłaty; statuetki za miejsca I–III)', 'OPEN, Altersklassen, beste Teilnehmerin und bester Teilnehmer des Kreises Pyrzyce sowie die Zusatzwertung „Mein erster Triathlon“ (Frauen und Männer, ohne Aufpreis; Pokale für die Plätze 1–3)') },
+    { label: label.classification, value: individualClassification },
+    { label: t('Mój pierwszy triathlon', 'Mein erster Triathlon'), value: t('dla osób, które nigdy wcześniej nie wystartowały indywidualnie w oficjalnym triathlonie (starty w sztafecie, duathlonie, aquathlonie oraz zawodach pływackich, kolarskich i biegowych nie wykluczają); osobno kobiety i mężczyźni, bez dopłaty; statuetki za miejsca I–III', 'für alle, die noch nie einzeln bei einem offiziellen Triathlon gestartet sind (Starts in einer Staffel, im Duathlon, Aquathlon oder bei Schwimm-, Rad- und Laufwettkämpfen schließen nicht aus); getrennt für Frauen und Männer, ohne Aufpreis; Pokale für die Plätze 1–3') },
     { label: label.capacity, value: t('220 zawodników', '220 Teilnehmende') },
     fee('219 zł (opłacone pakiety 1–40) · 249 zł (41–140) · 279 zł (141–220)', '219 zł (bezahlte Startplätze 1–40) · 249 zł (41–140) · 279 zł (141–220)'),
     { label: label.deadline, value: triathlonDeadline },
@@ -55,6 +59,7 @@ export const ruleFacts: Record<string, RuleFact[]> = {
   olimpijka: [
     { label: label.limits, value: olympicLimits },
     { label: label.entry, value: t('ukończone 18 lat w dniu zawodów', 'vollendetes 18. Lebensjahr am Wettkampftag') },
+    { label: label.classification, value: individualClassification },
     { label: label.capacity, value: t('220 zawodników', '220 Teilnehmende') },
     fee('259 zł (opłacone pakiety 1–40) · 299 zł (41–140) · 339 zł (141–220)', '259 zł (bezahlte Startplätze 1–40) · 299 zł (41–140) · 339 zł (141–220)'),
     { label: label.deadline, value: triathlonDeadline },
@@ -119,15 +124,10 @@ export const ruleFacts: Record<string, RuleFact[]> = {
   ],
 }
 
-// Strona triathlonu: zasady wspólne dla Sprintu, olimpijki i sztafet są raz, nad wariantami;
-// w każdym wariancie zostaje tylko to, czym się różni (limity, warunki, klasyfikacja, miejsca, opłaty).
+// Strona triathlonu: zasady wspólne dla Sprintu, olimpijki i sztafet są raz, w „Zasadach”;
+// w tabelach porównawczych zostaje tylko to, czym warianty się różnią (limity, warunki, klasyfikacja, miejsca, opłaty).
 const commonLabels = [label.deadline, label.refund, label.noSwim, label.onSite].map(item => item.pl)
 const own = (facts: RuleFact[]) => facts.filter(fact => !commonLabels.includes(fact.label.pl))
-// Sztafety: dwa regulaminy w jednej tabeli; inne wartości jako „Sprint — …; olimpijka — …”.
-const relayPair = (sprint: RuleFact[], olympic: RuleFact[]): RuleFact[] => own(sprint).map(fact => {
-  const other = own(olympic).find(item => item.label.pl === fact.label.pl)
-  return !other || other.value.pl === fact.value.pl ? fact : { label: fact.label, value: t(`Sprint — ${fact.value.pl}; olimpijka — ${other.value.pl}`, `Sprint — ${fact.value.de}; olympische Distanz — ${other.value.de}`) }
-})
 export const triathlonFacts = {
   common: [
     { label: label.deadline, value: triathlonDeadline },
@@ -140,7 +140,10 @@ export const triathlonFacts = {
   ] as RuleFact[],
   sprint: own(ruleFacts.sprint),
   olimpijka: own(ruleFacts.olimpijka),
-  sztafety: [...relayPair(ruleFacts['sztafeta-sprint'], ruleFacts['sztafeta-olimpijska']), { label: label.refund, value: t('w sztafecie olimpijskiej opłaty nie można przenieść na inną drużynę', 'in der olympischen Staffel kann die Gebühr nicht auf ein anderes Team übertragen werden') }] as RuleFact[],
+  'sztafeta-sprint': own(ruleFacts['sztafeta-sprint']),
+  'sztafeta-olimpijska': own(ruleFacts['sztafeta-olimpijska']),
+  // Tylko regulamin sztafety olimpijskiej (cz. IV pkt 10); regulamin sztafety sprint o tym nie mówi.
+  relayTransfer: t('W sztafecie olimpijskiej opłaty startowej nie można przenieść na inną drużynę.', 'In der olympischen Staffel kann die Startgebühr nicht auf ein anderes Team übertragen werden.'),
   // Wiek i roczniki są w tabeli kategorii, zgoda opiekuna w wierszu dla rodzica — bez powtarzania warunków udziału.
   dzieci: ruleFacts.dzieci.filter(fact => fact.label.pl !== label.entry.pl),
 }

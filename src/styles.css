@@ -408,15 +408,8 @@ a.event-signup[data-zawody="dzieci"]:hover, a.event-signup[data-zawody="dzieci"]
 .audience-card .race-card__title-accent { color: var(--info-color); }
 .audience-card .race-card__stripe { background: var(--info-color); }
 .audience-card:hover { box-shadow: 0 0 0 1px var(--blue), 0 16px 45px #0f293616; }
-.distance-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; margin-block: 24px; max-width: 760px; }
-.distance-grid > div { padding: 18px; background: var(--paper); border-top: 3px solid var(--accent); }
-.distance-grid dt { color: var(--muted); font-size: var(--text-small); }
-.distance-grid dd { margin: 8px 0 0; font: italic 700 var(--title-md)/var(--line-ui) var(--font-family); }
 .first-triathlon, .party-note { padding: 24px; margin-block: 24px; background: var(--paper); border-left: 3px solid var(--accent); }
 .first-triathlon p, .party-note p { margin-top: 12px; font-size: var(--text-base); line-height: var(--line-body); color: var(--muted); }
-.start-slot { margin-block: 20px; padding-block: 16px; border-top: 1px solid var(--line); }
-.start-slot > span { font-size: var(--text-caption); font-weight: 600; text-transform: uppercase; letter-spacing: var(--tracking-label); }
-.start-slot > strong { display: block; margin-top: 10px; }
 .resource-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px; margin-block: 28px; }
 .resource-grid h3 { font-size: var(--title-md); margin-block: 18px 10px; }
 .resource-grid p, .resource-grid li { line-height: var(--line-body); font-size: var(--text-base); }
@@ -435,9 +428,6 @@ a.event-signup[data-zawody="dzieci"]:hover, a.event-signup[data-zawody="dzieci"]
 .route-placeholder strong { color: var(--ink); font-size: 22px; font-style: italic; }
 .route-placeholder span { font-size: 15px; }
 .route-note { margin-top: 16px; }
-.variant-maps { margin-block: 28px; }
-.variant-maps h3 { margin-bottom: 12px; }
-.event-resources > section > h3 { margin-bottom: 16px; }
 .rule-draft { margin-block: 16px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 4px; background: #fff; scroll-margin-top: calc(var(--header-height) + 24px); }
 .rule-draft summary { cursor: pointer; padding-block: 8px; font-weight: 600; }
 .rule-draft__body { padding-block: 20px 4px; }
@@ -535,9 +525,6 @@ a.event-signup[data-zawody="dzieci"]:hover, a.event-signup[data-zawody="dzieci"]
 @media (max-width:767px) {
   .edition-race-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
   .resource-grid, .water-distances, .rules-list { grid-template-columns: 1fr; gap: 18px; }
-  .distance-grid { gap: 10px; }
-  .distance-grid > div { padding: 14px 10px; }
-  .distance-grid dt { font-size: var(--text-small); }
   .schedule-table thead { display: none; }
   .schedule-table table, .schedule-table tbody, .schedule-table tr, .schedule-table td { display: block; width: 100%; }
   .schedule-table tr { padding: 12px 16px; margin-bottom: 14px; border: 1px solid var(--line); border-radius: 4px; background: var(--white); }
@@ -626,9 +613,8 @@ a.event-signup[data-zawody="dzieci"]:hover, a.event-signup[data-zawody="dzieci"]
   .breadcrumb { margin-bottom: 16px; }
   .page-intro > .shell > p { margin-top: 12px; }
   .page-intro .button { margin-top: 18px; }
-  .distance-grid, .resource-grid { margin-block: 18px; }
+  .resource-grid { margin-block: 18px; }
   .first-triathlon, .party-note, .distance-option { padding: 16px; margin-block: 18px; }
-  .start-slot { margin-block: 14px; padding-block: 12px; }
   .info-block { padding-block: 20px; margin-bottom: 18px; }
   .info-block h2 { margin-bottom: 12px; }
   .program-day { margin-block: 24px; }
@@ -709,34 +695,19 @@ a.event-signup[data-zawody="dzieci"]:hover, a.event-signup[data-zawody="dzieci"]
 .subpage .section-nav::after { top: auto; bottom: 0; }
 .subpage .section-nav a { display: inline-flex; align-items: center; min-height: 44px; border-bottom: 2px solid transparent; text-decoration: none; font-size: 18px; font-weight: 600; }
 .subpage .section-nav a[aria-current], .subpage .section-nav a:hover { border-bottom-color: var(--green); }
-.subpage .section-nav a[href="#dzieci"][aria-current], .subpage .section-nav a[href="#dzieci"]:hover { border-bottom-color: var(--purple); }
 .subpage .edition-prose, .subpage .course-description { max-width: 68ch; margin-block: 0 24px; color: var(--muted); }
 .subpage .prose-stack p + p { margin-top: 16px; }
 .subpage .info-panel { padding: 0; margin: 0; border: 0; border-radius: 0; background: transparent; min-width: 0; }
 .subpage .info-panel p + p, .subpage .info-panel h3 + p { margin-top: 16px; }
 .subpage .resource-grid { display: grid; grid-template-columns: 1fr; gap: 32px; margin-block: 32px; }
 .subpage .resource-grid > :first-child { margin-top: 0; }
-.subpage .event-resources > .resource-grid { margin-top: 32px; }
-.subpage .event-resources:first-child > .resource-grid:first-child { margin-top: 0; }
 .subpage .detail-list { margin: 20px 0 0; }
 .subpage .detail-list > div { display: grid; grid-template-columns: 180px minmax(0,1fr); gap: 24px; padding-block: 12px; border-bottom: 1px solid var(--line); }
 .subpage .detail-list > div:last-child { border-bottom: 0; }
 .subpage .detail-list dt { color: var(--muted); font-size: 16px; }
 .subpage .detail-list dd { margin: 0; text-align: left; font-size: 16px; }
-.subpage .distance-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); max-width: none; gap: 0; margin: 0 0 24px; }
-.subpage .distance-grid > div { padding: 0 20px; border: 0; border-left: 1px solid var(--line); background: transparent; }
-.subpage .distance-grid > div:first-child { padding-left: 0; border-left: 0; }
-.subpage .distance-grid dt { color: var(--muted); font-size: 14px; }
-.subpage .distance-grid dd { margin: 6px 0 0; font-size: 32px; line-height: 1.15; white-space: nowrap; }
 .subpage .variant-info { margin: 0 0 24px; }
 .subpage .variant-info > .info-panel { margin-top: 24px; }
-.subpage .start-slot { display: grid; grid-template-columns: 100px minmax(0,1fr); gap: 4px 24px; padding: 20px 0; margin: 0; border-top: 1px solid var(--line); }
-.subpage .start-slot .eyebrow { grid-column: 1; margin: 0; }
-.subpage .start-slot > strong { grid-column: 1; grid-row: 2; margin: 0; font-size: 24px; line-height: 1.2; }
-.subpage .start-slot > span { grid-column: 2; grid-row: 1; color: var(--muted); font-size: 16px; text-transform: none; letter-spacing: 0; }
-.subpage .start-slot > p:last-child:not(.eyebrow) { grid-column: 2; grid-row: 2; margin: 0; color: var(--muted); font-size: 16px; }
-.subpage .variant-maps { margin: 32px 0; }
-.subpage .variant-maps > p { margin-bottom: 16px; color: var(--muted); font-size: 16px; }
 .subpage .route-map-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin: 16px 0 0; }
 .subpage .route-map-grid--single { grid-template-columns: 1fr; max-width: 420px; }
 .subpage .route-map-grid--pair { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -802,39 +773,25 @@ a.event-signup[data-zawody="dzieci"]:hover, a.event-signup[data-zawody="dzieci"]
 .subpage .rule-document .detail-list { margin-block: 24px; }
 .subpage .rule-document .detail-list dd { max-width: none; text-align: left; }
 .subpage .rule-document .children-table table { min-width: 0; }
+/* Tabela porównawcza wariantów triathlonu (CompareTable): nagłówek kolumny = nazwa, dystanse i start. */
+.subpage .compare-table table { table-layout: fixed; }
+.subpage .compare-table thead td { width: 180px; }
+.subpage .compare-table thead th { color: var(--ink); font-size: 14px; font-weight: 500; }
+.subpage .compare-table thead th strong { display: block; margin-bottom: 4px; font-size: 22px; font-style: italic; line-height: 1.15; }
+.subpage .compare-table thead th span { display: block; color: var(--muted); }
+.subpage .compare-table tbody th { color: var(--muted); font-weight: 500; }
+.subpage .compare-table td > div > span { display: block; }
+.subpage .compare-table td > div > span + span { margin-top: 4px; }
+.subpage .compare-table__none { color: var(--muted); }
+.subpage .compare-note { margin: -8px 0 0; color: var(--muted); font-size: 16px; }
+/* Dzieci = fiolet: nagłówek tabeli kategorii. */
+.subpage .kids-section .children-table thead { background: #ebe4fb; color: #4b2f8f; }
 .subpage .contact-layout { grid-template-columns: 200px minmax(0,1fr); gap: 40px; }
 .subpage .contact-form { padding: 24px; background: #fff; border: 1px solid var(--line); border-radius: 4px; }
 .subpage .contact-form input:not([type=checkbox]), .subpage .contact-form textarea { background: #fff; }
 .subpage .contact-details > a { font-size: 18px; overflow-wrap: anywhere; }
 .subpage .contact-strip { display: flex; flex-wrap: wrap; gap: 16px 32px; font-size: 18px; }
 .subpage .triathlon-course { margin: 24px 0 0; }
-/* Warianty triathlonu są dalszym ciągiem „Zasad”: bez kreski sekcji, akordeon ma własną linię. */
-.subpage .triathlon-options { padding-top: 0; }
-#main.subpage > .triathlon-options::before { content: none; }
-.subpage .variant-accordion { border-top: 1px solid var(--line); }
-.subpage .variant-accordion__item { border-bottom: 1px solid var(--line); }
-.subpage .variant-accordion__toggle { display: grid; grid-template-columns: var(--section-label) minmax(0,1fr) 112px 24px; align-items: center; gap: var(--section-gap); width: 100%; padding: 24px 16px; border-left: 3px solid transparent; background: transparent; text-align: left; font-size: 18px; font-weight: 500; font-style: normal; line-height: 1.3; letter-spacing: 0; }
-.subpage .variant-accordion__toggle:hover { background: #116fb608; }
-.subpage .variant-accordion__toggle[aria-expanded="true"] { border-left-color: var(--green); background: #84c4410a; }
-.subpage #dzieci .variant-accordion__toggle[aria-expanded="true"] { border-left-color: var(--purple); background: #7b4fd60d; }
-.subpage .variant-accordion__toggle:focus-visible { outline-offset: -3px; }
-.subpage .variant-accordion__name { font-size: 30px; font-weight: 700; font-style: italic; line-height: 1.15; }
-.subpage .variant-accordion__label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 14px; }
-.subpage .variant-accordion__time { white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
-.subpage .variant-accordion__time .variant-accordion__label { font-weight: 500; }
-.subpage .variant-accordion__symbol { position: relative; width: 24px; height: 24px; }
-.subpage .variant-accordion__symbol::before, .subpage .variant-accordion__symbol::after { content: ''; position: absolute; top: 11px; left: 4px; width: 16px; height: 2px; background: currentColor; }
-.subpage .variant-accordion__symbol::after { transform: rotate(90deg); }
-.subpage .variant-accordion__toggle[aria-expanded="true"] .variant-accordion__symbol::after { display: none; }
-.subpage .variant-accordion__panel { padding: 28px 16px 32px calc(var(--section-label) + var(--section-gap) + 19px); }
-.subpage .variant-accordion__panel > :last-child { margin-bottom: 0; }
-.subpage .variant-preparation { display: grid; gap: 32px; padding-top: 28px; border-top: 1px solid var(--line); }
-.subpage .variant-preparation .text-link { margin-top: 16px; }
-.subpage .variant-preparation .document-card .text-link { margin-top: 0; }
-.subpage .variant-preparation .signup-placeholder { margin-top: 16px; }
-.subpage .relay-course { margin-block: 32px; }
-.subpage .relay-course > .variant-maps { margin-block: 16px 0; }
-.subpage .relay-course > .variant-maps > h3 { font-size: 18px; font-weight: 600; font-style: normal; }
 @media (max-width: 1023px) {
   .subpage { --section-label: 170px; --section-gap: 24px; }
   .subpage .equipment-grid { grid-template-columns: 1fr; }
@@ -858,10 +815,6 @@ a.event-signup[data-zawody="dzieci"]:hover, a.event-signup[data-zawody="dzieci"]
   .subpage .section-nav { gap: 4px 20px; padding-block: 8px; }
   .subpage .section-nav a { font-size: 16px; }
   .subpage .resource-grid { gap: 24px; margin-block: 24px; }
-  .subpage .distance-grid > div { padding-inline: 12px; }
-  .subpage .distance-grid dd { font-size: 28px; }
-  .subpage .start-slot { grid-template-columns: 84px minmax(0,1fr); gap: 4px 16px; }
-  .subpage .start-slot > span, .subpage .start-slot > p:last-child:not(.eyebrow) { font-size: 15px; }
   .subpage .detail-list > div { grid-template-columns: 112px minmax(0,1fr); gap: 16px; }
   .subpage .detail-list dt, .subpage .detail-list dd { font-size: 15px; }
   .subpage .route-map-grid { grid-template-columns: 1fr; gap: 12px; }
@@ -870,7 +823,6 @@ a.event-signup[data-zawody="dzieci"]:hover, a.event-signup[data-zawody="dzieci"]
   .subpage .route-map .route-placeholder { width: 112px; height: 100px; aspect-ratio: auto; }
   .subpage .route-map .route-placeholder strong { display: none; }
   .subpage .route-map figcaption { padding: 12px; }
-  .subpage .variant-maps { margin-block: 24px; }
   .subpage .schedule-list table, .subpage .schedule-list tbody { display: block; }
   .subpage .schedule-list thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .subpage .schedule-list tr { display: grid; grid-template-columns: 78px minmax(0,1fr); gap: 0 12px; padding-block: 14px; border-bottom: 1px solid var(--line); }
@@ -886,20 +838,6 @@ a.event-signup[data-zawody="dzieci"]:hover, a.event-signup[data-zawody="dzieci"]
   .subpage .rule-document .detail-list > div { grid-template-columns: 1fr; gap: 4px; }
   .subpage .contact-strip { display: grid; gap: 12px; }
   .subpage .contact-form { padding: 20px; }
-  .subpage .variant-accordion__toggle { grid-template-columns: minmax(0,1fr) 92px 20px; gap: 12px 16px; padding: 20px 12px; }
-  .subpage .variant-accordion__name { grid-column: 1 / 3; font-size: 26px; }
-  .subpage .variant-accordion__distance { grid-column: 1; grid-row: 2; font-size: 16px; }
-  .subpage .variant-accordion__time { grid-column: 2; grid-row: 2; align-self: start; font-size: 18px; }
-  .subpage .variant-accordion__symbol { grid-column: 3; grid-row: 1 / 3; width: 20px; }
-  .subpage .variant-accordion__symbol::before, .subpage .variant-accordion__symbol::after { left: 2px; }
-  .subpage .variant-accordion__label { margin-bottom: 4px; }
-  .subpage .variant-accordion__panel { padding: 24px 0 28px; }
-  .subpage .variant-preparation { gap: 24px; padding-top: 24px; }
-}
-@media print {
-  .subpage .variant-accordion__panel[hidden] { display: block !important; }
-  .subpage .variant-accordion__toggle { break-after: avoid; background: transparent; }
-  .subpage .variant-accordion__symbol { display: none; }
 }
 
 /* Dla partnerów: duże zdjęcia, krótkie akapity i naprzemienne sekcje
@@ -1021,9 +959,16 @@ a.event-signup[data-zawody="dzieci"]:hover, a.event-signup[data-zawody="dzieci"]
   .subpage .children-table td { display: grid; grid-template-columns: 96px minmax(0,1fr); gap: 10px; padding: 6px 0; border: 0; }
   .subpage .children-table td::before { content: attr(data-label); font-size: var(--text-caption); font-weight: 600; color: var(--muted); }
   .subpage .children-table td[colspan] { display: block; }
+  /* Porównanie wariantów: nagłówki (nazwa, dystanse, start) zostają nad kartami, scalone komórki mają podpis. */
+  .subpage .compare-table thead { display: block; background: transparent; }
+  .subpage .compare-table thead tr { display: grid; grid-template-columns: repeat(auto-fit,minmax(0,1fr)); gap: 12px; margin-bottom: 14px; padding: 0; border: 0; background: transparent; }
+  .subpage .compare-table thead td { display: none; }
+  .subpage .compare-table thead th { padding: 0; border: 0; }
+  .subpage .compare-table thead th strong { font-size: 20px; }
+  .subpage .compare-table td[colspan] { display: grid; }
 }
 
-/* Nowości 2027: „Mój pierwszy triathlon” (A1), biegi dzieci (A2), FAQ,
+/* Nowości 2027: „Mój pierwszy triathlon” (A1), biegi dzieci (A2),
    informacja o Foxterze i strony prawne. */
 .check-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .check-list li { display: grid; grid-template-columns: 22px minmax(0,1fr); gap: 10px; align-items: start; }
@@ -1031,32 +976,21 @@ a.event-signup[data-zawody="dzieci"]:hover, a.event-signup[data-zawody="dzieci"]
 .check-list--light { max-width: 72ch; margin-bottom: 24px; }
 .subpage .check-list li { font-size: 17px; }
 
-.first-triathlon-panel { position: relative; margin: 32px 0; padding: 36px 40px 45px; overflow: hidden; border-radius: 6px; color: #fff; background: var(--navy); }
+.first-triathlon-panel { position: relative; display: grid; grid-template-columns: minmax(0,1fr) min(46%,400px); gap: 32px; align-items: center; margin: 32px 0; padding: 36px 40px 45px; overflow: hidden; border-radius: 6px; color: #fff; background: var(--navy); }
 .first-triathlon-panel > .discipline-stripe { position: absolute; left: 0; right: 0; bottom: 0; }
 .subpage .first-triathlon-panel .eyebrow { color: var(--green); }
 .subpage .first-triathlon-panel h3 { font-size: 32px; font-style: italic; margin-bottom: 16px; }
-.subpage .first-triathlon-panel h4 { margin: 28px 0 14px; font-size: 20px; }
 .subpage .first-triathlon-panel p { max-width: 68ch; color: #d7e1e7; font-size: 18px; }
-.subpage .first-triathlon-panel .check-list li { color: #fff; }
 .subpage .first-triathlon-panel .first-triathlon-panel__call { margin: 24px 0 16px; color: #fff; font-size: 22px; font-weight: 700; font-style: italic; }
-.first-triathlon-panel__rules { margin-top: 24px; border-top: 1px solid #ffffff26; }
-.first-triathlon-panel__rules summary { display: flex; align-items: center; min-height: 48px; padding-top: 4px; cursor: pointer; font-size: 18px; font-weight: 600; }
-.first-triathlon-panel__rules ul { display: grid; gap: 8px; max-width: 72ch; margin: 8px 0 16px; padding-left: 1.1em; }
-.subpage .first-triathlon-panel__rules li { color: #d7e1e7; font-size: 16px; }
-.subpage .first-triathlon-panel .text-link { min-height: 44px; color: #9fd0f5; }
 .subpage .first-triathlon-panel .missing { color: #c9d3da; }
 .first-triathlon-panel :focus-visible { outline-color: #fff; }
-.first-triathlon-panel { display: flow-root; }
-.first-triathlon-panel__photo { float: right; width: min(46%, 400px); margin: 6px 0 20px 32px; }
+.first-triathlon-panel__photo { margin: 0; }
 .first-triathlon-panel__photo img { display: block; width: 100%; height: auto; border-radius: 4px; }
 .first-triathlon-panel__photo figcaption { margin-top: 8px; color: #c9d3da; font-size: 14px; }
-.first-triathlon-panel__rules { clear: both; }
 @media (max-width: 767px) {
-  .first-triathlon-panel__photo { float: none; width: auto; margin: 0 0 24px; }
+  .first-triathlon-panel { grid-template-columns: 1fr; gap: 24px; }
+  .first-triathlon-panel__photo { order: -1; }
 }
-.first-triathlon-note { max-width: 72ch; margin: 24px 0 0; padding: 14px 18px; border-left: 3px solid var(--yellow); background: rgba(253, 184, 19, .12); }
-.subpage .first-triathlon-note { font-size: 16px; }
-.first-triathlon-note a { color: var(--blue); font-weight: 600; }
 
 .news-section { padding-block: 48px; }
 .news-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
@@ -1076,15 +1010,6 @@ a.event-signup[data-zawody="dzieci"]:hover, a.event-signup[data-zawody="dzieci"]
 .form-note { max-width: 72ch; color: var(--muted); font-size: 14px; line-height: 1.5; }
 .form-note a { color: var(--blue); }
 
-.faq-list { max-width: 76ch; border-top: 1px solid var(--line); }
-.faq-item { border-bottom: 1px solid var(--line); }
-.faq-item summary { position: relative; display: flex; align-items: center; min-height: 56px; padding: 12px 40px 12px 0; cursor: pointer; font-size: 19px; font-weight: 600; line-height: 1.3; list-style: none; }
-.faq-item summary::-webkit-details-marker { display: none; }
-.faq-item summary::before, .faq-item summary::after { content: ''; position: absolute; top: 50%; right: 8px; width: 16px; height: 2px; background: currentColor; }
-.faq-item summary::after { transform: rotate(90deg); }
-.faq-item[open] summary::after { display: none; }
-.faq-item summary:hover { color: var(--blue); }
-.faq-item > p { padding: 0 0 18px; color: var(--muted); }
 
 .subpage .kids-highlight { padding-block: 0 40px; }
 .kids-highlight__box { position: relative; padding: 32px 40px 45px; overflow: hidden; border-radius: 6px; color: #fff; background: var(--navy); }
@@ -1135,12 +1060,8 @@ a.event-signup[data-zawody="dzieci"]:hover, a.event-signup[data-zawody="dzieci"]
   .kids-actions { display: grid; justify-items: stretch; }
   .kids-actions .button, .kids-actions .signup-state, .kids-actions .signup-state .button { width: 100%; }
   .subpage .kids-route { font-size: 18px; }
-  .faq-item summary { font-size: 17px; }
   .subpage .legal-section .section-heading h2 { font-size: 22px; }
   .subpage .legal-body p, .subpage .legal-body li { font-size: 16px; }
-}
-@media print {
-  .faq-item:not([open]) > p, .first-triathlon-panel__rules:not([open]) > :not(summary) { display: block; }
 }
 
 /* Baner zgód na cookies (src/cookie-consent.tsx): na dole ekranu, nad treścią,

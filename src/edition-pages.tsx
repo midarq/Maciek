@@ -7,10 +7,10 @@ import type { Event2027, EventId, ScheduleFilter, ScheduleItem, TriathlonVariant
 import { Icon, PageIntro, PageMeta, PartnerGroups, SignupJump } from './components'
 import { srcSet } from './images'
 import { localUrl } from './urls'
-import { archivedSitePlan, arrivalLater, childrenWaves, confirmations, reviewContent, routeLaps, ruleDocuments, showDetail } from './details'
+import { archivedSitePlan, arrivalLater, childrenWaves, reviewContent, routeLaps, ruleDocuments, showDetail } from './details'
 import type { RouteMap, RuleDocument } from './details'
 import { RuleDocumentArticle, RulesDirectory } from './rules'
-import { faq, firstTriathlon, kidsRuns } from './kids-runs'
+import { firstTriathlon, kidsRuns } from './kids-runs'
 import { photoCredit } from './partner-offer'
 import { ruleFacts, triathlonFacts } from './rule-facts'
 import type { RuleFact } from './rule-facts'
@@ -43,18 +43,18 @@ function ArchivalSitePlan({ lang }: Props) {
   return <figure className="site-plan-card"><a href={localUrl(archivedSitePlan)} target="_blank" rel="noopener noreferrer"><img src={localUrl(archivedSitePlan)} alt={ui(lang, 'Archiwalny plan: start, strefa zmian, meta i parking przy biurze', 'Archivierter Lageplan: Start, Wechselzone, Ziel und Parkplatz am Wettkampfbüro')} width="1400" height="910" loading="lazy" /></a><figcaption><strong>{ui(lang, 'Archiwalny plan sytuacyjny', 'Archivierter Lageplan')}</strong><span>{ui(lang, 'Materiał z poprzedniej edycji. Plan 2027 do uzupełnienia.', 'Material einer früheren Ausgabe. Lageplan 2027 wird ergänzt.')}</span><a href={localUrl(archivedSitePlan)} target="_blank" rel="noopener noreferrer">{ui(lang, 'Otwórz plan', 'Lageplan öffnen')}</a></figcaption></figure>
 }
 // Wyróżniona sekcja Sprintu (instrukcja A1). Przycisk prowadzi do formularza Sprintu.
+// „Mój pierwszy triathlon”: tylko zaproszenie z zapisem; kto się liczy jako debiutant — w tabeli Sprintu.
 function FirstTriathlon({ lang }: Props) {
-  const copy = firstTriathlon, sprintRules = ruleDocuments.find(document => document.id === 'sprint')
+  const copy = firstTriathlon
   return <aside className="first-triathlon-panel" id="moj-pierwszy-triathlon" aria-labelledby="moj-pierwszy-triathlon-title">
+    <div className="first-triathlon-panel__copy">
+      <p className="eyebrow">{copy.eyebrow[lang]}</p>
+      <h3 id="moj-pierwszy-triathlon-title">{copy.title[lang]}</h3>
+      <p>{copy.paragraph[lang]}</p>
+      <p className="first-triathlon-panel__call">{copy.call[lang]}</p>
+      <SignupLink lang={lang} url={signupUrl('triathlon', 'sprint')} label={copy.button[lang]} open={registrationOpen('triathlon')} event="triathlon" variant="sprint" />
+    </div>
     <figure className="first-triathlon-panel__photo"><img src={localUrl(copy.photo.src)} srcSet={srcSet(copy.photo.src)} sizes="(max-width: 767px) calc(100vw - 40px), 400px" width={copy.photo.width} height={copy.photo.height} alt={copy.photo.alt[lang]} loading="lazy" decoding="async" /><figcaption>{photoCredit(lang, copy.photo.credit)}</figcaption></figure>
-    <p className="eyebrow">{copy.eyebrow[lang]}</p>
-    <h3 id="moj-pierwszy-triathlon-title">{copy.title[lang]}</h3>
-    <div className="prose-stack">{copy.paragraphs.map(paragraph => <p key={paragraph.pl}>{paragraph[lang]}</p>)}</div>
-    <h4>{copy.offerTitle[lang]}</h4>
-    <ul className="check-list">{copy.offer.map(item => <li key={item.pl}><Icon name="check" />{item[lang]}</li>)}</ul>
-    <p className="first-triathlon-panel__call">{copy.call[lang]}</p>
-    <SignupLink lang={lang} url={signupUrl('triathlon', 'sprint')} label={copy.button[lang]} open={registrationOpen('triathlon')} event="triathlon" variant="sprint" />
-    <details className="first-triathlon-panel__rules"><summary>{copy.rulesTitle[lang]}</summary><ul>{copy.rules.map(rule => <li key={rule.pl}>{rule[lang]}</li>)}</ul>{sprintRules?.url && <a className="text-link" href={localUrl(sprintRules.url)}>{ui(lang, 'Regulamin Sprintu 4:18:4 (PDF) — części III–VI', 'Reglement Sprint 4:18:4 (PDF auf Polnisch) — Teile III–VI')}</a>}</details>
     <span className="discipline-stripe" aria-hidden="true"><span /><span /><span /></span>
   </aside>
 }
@@ -137,7 +137,7 @@ function AccentTitle({ title, accent }: { title: string; accent: string }) {
 // Nowości 2027 (instrukcje A1 i A2) w tym samym stylu co karty zawodów i „Sport i spotkanie”: zdjęcie z tytułem, pasek w kolorze, krótki tekst; cała karta jest linkiem.
 function NewsCards({ lang }: Props) {
   const cards = [
-    { slug: 'first', to: `${path(lang, 'zawody/triathlon-lipiany')}#sprint`, photo: firstTriathlon.photo, title: firstTriathlon.eyebrow[lang], accent: ui(lang, 'pierwszy triathlon', 'erster Triathlon'), label: ui(lang, 'Nowość 2027 · Sprint 4:18:4', 'Neu 2027 · Sprint 4:18:4'), text: ui(lang, 'Startujesz po raz pierwszy? W Sprincie 4:18:4 prowadzimy dodatkową klasyfikację dla debiutantów.', 'Dein erster Start? Im Sprint 4:18:4 gibt es eine Zusatzwertung für Einsteiger.') },
+    { slug: 'first', to: `${path(lang, 'zawody/triathlon-lipiany')}#moj-pierwszy-triathlon`, photo: firstTriathlon.photo, title: firstTriathlon.eyebrow[lang], accent: ui(lang, 'pierwszy triathlon', 'erster Triathlon'), label: ui(lang, 'Nowość 2027 · Sprint 4:18:4', 'Neu 2027 · Sprint 4:18:4'), text: ui(lang, 'Startujesz po raz pierwszy? W Sprincie 4:18:4 prowadzimy dodatkową klasyfikację dla debiutantów.', 'Dein erster Start? Im Sprint 4:18:4 gibt es eine Zusatzwertung für Einsteiger.') },
     { slug: 'kids', to: path(lang, kidsRuns.slug), photo: kidsRuns.photos.boysFinish, title: kidsRuns.title[lang], accent: ui(lang, 'biegi dzieci', 'Kinderläufe'), label: ui(lang, 'Sobota, 12 czerwca · udział bezpłatny', 'Samstag, 12. Juni · kostenlos'), text: `${kidsRuns.description[lang]} ${ui(lang, 'Miejsca ograniczone.', 'Die Plätze sind begrenzt.')}` },
   ]
   return <div className="news-grid">{cards.map(card => <Link className={`race-card audience-card news-card--${card.slug}`} to={card.to} key={card.slug}>
@@ -228,57 +228,62 @@ function OpenWaterPage({ lang, event }: Props & { event: Event2027 }) {
     })} />
     <EventPackage lang={lang} event="open-water" /><EventLinks lang={lang} events={['open-water']} filters={['open-water']} /></>
 }
-function VariantPanel({ lang, id, title, distance, open, onToggle, children }: Props & {
-  id: TriathlonVariant; title: string; distance: string; open: boolean; onToggle: () => void; children: ReactNode
-}) {
-  return <section className="variant-accordion__item" id={id} data-open={open || undefined}>
-    <h2><button className="variant-accordion__toggle" id={`${id}-toggle`} type="button" aria-expanded={open} aria-controls={`${id}-panel`} onClick={onToggle}>
-      <span className="variant-accordion__name">{title}</span>
-      <span className="variant-accordion__distance"><span className="variant-accordion__label">{ui(lang, 'Pływanie / rower / bieg', 'Schwimmen / Rad / Laufen')}</span><span>{distance}</span></span>
-      <span className="variant-accordion__time"><span className="variant-accordion__label">{id === 'dzieci' ? ui(lang, 'Początek', 'Beginn') : 'Start'}</span><span>{variantStart(id)?.time || <TablePlaceholder lang={lang} />}</span></span>
-      <span className="variant-accordion__symbol" aria-hidden="true" />
-    </button></h2>
-    <div className="variant-accordion__panel" id={`${id}-panel`} role="region" aria-labelledby={`${id}-toggle`} hidden={!open}>{children}</div>
-  </section>
+// Tabela porównawcza wariantów: wiersz na zasadę, kolumna na wariant. Ta sama wartość w sąsiednich
+// kolumnach to jedna komórka, więc nic się nie powtarza; na telefonie wiersze stają się kartami (styl tabeli kategorii dzieci).
+type CompareColumn = { id?: string; title: string; meta: string[]; facts: RuleFact[] }
+function CompareTable({ lang, columns }: Props & { columns: CompareColumn[] }) {
+  const rows = [...new Map(columns.flatMap(column => column.facts.map(fact => [fact.label.pl, fact.label[lang]] as const))).entries()]
+  return <div className="children-table compare-table"><table>
+    <thead><tr><td />{columns.map(column => <th scope="col" id={column.id} key={column.title}><strong>{column.title}</strong>{column.meta.map(line => <span key={line}>{line}</span>)}</th>)}</tr></thead>
+    <tbody>{rows.map(([key, name]) => {
+      const cells: { value: string | null; from: number; span: number }[] = []
+      columns.forEach((column, index) => {
+        const value = column.facts.find(fact => fact.label.pl === key)?.value[lang] ?? null, last = cells[cells.length - 1]
+        if (last && last.value === value) last.span++
+        else cells.push({ value, from: index, span: 1 })
+      })
+      return <tr key={key}><th scope="row">{name}</th>{cells.map(cell => <td key={cell.from} colSpan={cell.span > 1 ? cell.span : undefined} data-label={columns.slice(cell.from, cell.from + cell.span).map(column => column.title).join(ui(lang, ' i ', ' und '))}>
+        <div>{cell.value ? cell.value.split(' · ').map(line => <span key={line}>{line}</span>) : <span className="compare-table__none">—</span>}</div>
+      </td>)}</tr>
+    })}</tbody>
+  </table></div>
 }
-// Triathlon: zasady wspólne dla dorosłych raz, w tabeli; pod nią warianty (rozwijane jak dotąd) tylko z tym, czym się różnią.
-// Odległości i godziny startu są w nagłówkach wariantów, trasy w „Trasie”, pakiety w „Pakiecie startowym”, regulaminy na dole.
+// Triathlon bez rozwijania: Zasady (wspólne) → Sprint i olimpijka (porównanie + debiutanci) → Sztafety (porównanie)
+// → Dzieci i młodzież → Trasa → Pakiet startowy → Regulamin i harmonogram. Dystanse i godziny startu są w nagłówkach tabel.
 // Sztafety korzystają z tras Sprintu i olimpijki, więc trasy są trzy: Sprint, olimpijka i dzieci.
 function TriathlonPage({ lang, event }: Props & { event: Event2027 }) {
-  const { hash } = useLocation()
-  const panelForHash = (value: string): TriathlonVariant | null => ['sprint', 'olimpijka', 'sztafety', 'dzieci'].includes(value.slice(1)) ? value.slice(1) as TriathlonVariant : null
-  const [active, setActive] = useState<TriathlonVariant | null>(() => panelForHash(hash))
-  useEffect(() => { setActive(panelForHash(hash)) }, [hash])
-  const toggle = (id: TriathlonVariant) => () => setActive(current => current === id ? null : id)
   const rows = (facts: RuleFact[]) => facts.map(fact => ({ label: fact.label[lang], value: fact.value[lang] }))
-  const childCourse = edition.children.categories[0], day = startSlot('sprint')?.day
+  const day = startSlot('sprint')?.day
+  const start = (id: TriathlonVariant) => `${ui(lang, 'Start', 'Start')} ${variantStart(id)?.time || pendingLabel(lang)}`
   const kidsName = ui(lang, 'Dzieci i młodzież', 'Kinder und Jugendliche')
   const laps = showDetail('triathlonRoutes') ? triathlonVariants.map(variant => `${variant.name[lang]}: ${routeLaps[variant.id][lang]}`) : []
   const kidsRoute = edition.resources.dzieci.routeDescription?.[lang]
+  const relayShared = (fact: Localized | null, name: Localized): RuleFact[] => fact ? [{ label: name, value: fact }] : []
+  const relayFacts = (id: 'sztafeta-sprint' | 'sztafeta-olimpijska') => [
+    ...relayShared(edition.relay.teamComposition, text('Skład drużyny', 'Teambesetzung')),
+    ...triathlonFacts[id],
+    ...relayShared(edition.relay.rules, text('Zmiany składu', 'Teamänderungen')),
+  ]
   return <><EventHero lang={lang} event={event} />
     <Section id="zasady" title={ui(lang, 'Zasady', 'Regeln')}><Facts rows={[
       { label: ui(lang, 'Termin', 'Termin'), value: day ? dayName(day, lang) : <TablePlaceholder lang={lang} /> },
       { label: ui(lang, 'Miejsce startu', 'Startort'), value: edition.resources.triathlon.startPlace?.[lang] || <TablePlaceholder lang={lang} /> },
       ...rows(triathlonFacts.common),
     ]} /></Section>
-    <Section title="" className="triathlon-options"><div className="variant-accordion">
-      {triathlonVariants.map(variant => <VariantPanel lang={lang} id={variant.id} key={variant.id} title={variant.name[lang]} distance={variant.distances.map(distance => distance.value.replaceAll(' ', '\u00a0')).join(' / ')} open={active === variant.id} onToggle={toggle(variant.id)}>
-        <Facts rows={rows(triathlonFacts[variant.id])} />{variant.id === 'sprint' && <FirstTriathlon lang={lang} />}
-      </VariantPanel>)}
-      <VariantPanel lang={lang} id="sztafety" title={ui(lang, 'Sztafety', 'Staffeln')} distance={ui(lang, 'Sprint lub olimpijka', 'Sprint oder olympische Distanz')} open={active === 'sztafety'} onToggle={toggle('sztafety')}>
-        <p className="edition-prose">{editionCopy.relay[lang]}</p>
-        <Facts rows={[
-          ...(edition.relay.teamComposition ? [{ label: ui(lang, 'Skład drużyny', 'Teambesetzung'), value: edition.relay.teamComposition[lang] }] : []),
-          ...rows(triathlonFacts.sztafety),
-          ...(edition.relay.rules ? [{ label: ui(lang, 'Zmiany składu', 'Teamänderungen'), value: edition.relay.rules[lang] }] : []),
-        ]} />
-      </VariantPanel>
-      <VariantPanel lang={lang} id="dzieci" title={kidsName} distance={childCourse ? `${[childCourse.swim, childCourse.bike, childCourse.run].map(value => value.replaceAll(' ', '\u00a0')).join(' / ')}${reviewContent && !confirmations.childrenCategories ? ui(lang, ' · propozycja', ' · Vorschlag') : ''}` : ui(lang, 'Do potwierdzenia', 'Zu bestätigen')} open={active === 'dzieci'} onToggle={toggle('dzieci')}>
-        <div className="children-table"><table><thead><tr>{[ui(lang, 'Kategoria', 'Altersklasse'), ui(lang, 'Wiek', 'Alter'), ui(lang, 'Roczniki', 'Jahrgänge'), ui(lang, 'Pływanie', 'Schwimmen'), ui(lang, 'Rower', 'Rad'), ui(lang, 'Bieg', 'Laufen'), ui(lang, 'Start', 'Start')].map(title => <th scope="col" key={title}>{title}</th>)}</tr></thead><tbody>{edition.children.categories.length ? edition.children.categories.map(row => <tr key={row.age}><th scope="row">{row.name[lang]}</th><td data-label={ui(lang, 'Wiek', 'Alter')}>{row.age}</td><td data-label={ui(lang, 'Roczniki', 'Jahrgänge')}>{row.birthYears}</td><td data-label={ui(lang, 'Pływanie', 'Schwimmen')}>{row.swim}</td><td data-label={ui(lang, 'Rower', 'Rad')}>{row.bike}</td><td data-label={ui(lang, 'Bieg', 'Laufen')}>{row.run}</td><td data-label={ui(lang, 'Start', 'Start')}>{row.start[lang]}</td></tr>) : <tr><td colSpan={7}><TablePlaceholder lang={lang} /></td></tr>}</tbody></table></div>
-        {edition.children.categories.length > 0 && <p className="children-waves">{childrenWaves[lang]}</p>}
-        <Facts rows={[...rows(triathlonFacts.dzieci), ...(edition.children.guardianRules ? [{ label: ui(lang, 'Rodzic i opiekun', 'Eltern und Begleitung'), value: edition.children.guardianRules[lang] }] : [])]} />
-      </VariantPanel>
-    </div></Section>
+    <Section id="sprint" title={ui(lang, 'Sprint i olimpijka', 'Sprint und olympische Distanz')}>
+      <CompareTable lang={lang} columns={triathlonVariants.map(variant => ({ id: variant.id === 'olimpijka' ? 'olimpijka' : undefined, title: variant.name[lang], meta: [variant.distances.map(distance => distance.value).join(' / '), start(variant.id)], facts: triathlonFacts[variant.id] }))} />
+      <FirstTriathlon lang={lang} />
+    </Section>
+    <Section id="sztafety" title={ui(lang, 'Sztafety', 'Staffeln')}>
+      <p className="edition-prose">{editionCopy.relay[lang]}</p>
+      <CompareTable lang={lang} columns={triathlonVariants.map(variant => ({ title: variant.name[lang], meta: [start(variant.id)], facts: relayFacts(variant.id === 'sprint' ? 'sztafeta-sprint' : 'sztafeta-olimpijska') }))} />
+      <p className="compare-note">{triathlonFacts.relayTransfer[lang]}</p>
+    </Section>
+    <Section id="dzieci" title={kidsName} className="kids-section">
+      <div className="children-table"><table><thead><tr>{[ui(lang, 'Kategoria', 'Altersklasse'), ui(lang, 'Wiek', 'Alter'), ui(lang, 'Roczniki', 'Jahrgänge'), ui(lang, 'Pływanie', 'Schwimmen'), ui(lang, 'Rower', 'Rad'), ui(lang, 'Bieg', 'Laufen'), ui(lang, 'Start', 'Start')].map(title => <th scope="col" key={title}>{title}</th>)}</tr></thead><tbody>{edition.children.categories.length ? edition.children.categories.map(row => <tr key={row.age}><th scope="row">{row.name[lang]}</th><td data-label={ui(lang, 'Wiek', 'Alter')}>{row.age}</td><td data-label={ui(lang, 'Roczniki', 'Jahrgänge')}>{row.birthYears}</td><td data-label={ui(lang, 'Pływanie', 'Schwimmen')}>{row.swim}</td><td data-label={ui(lang, 'Rower', 'Rad')}>{row.bike}</td><td data-label={ui(lang, 'Bieg', 'Laufen')}>{row.run}</td><td data-label={ui(lang, 'Start', 'Start')}>{row.start[lang]}</td></tr>) : <tr><td colSpan={7}><TablePlaceholder lang={lang} /></td></tr>}</tbody></table></div>
+      {edition.children.categories.length > 0 && <p className="children-waves">{childrenWaves[lang]}</p>}
+      <Facts rows={[...rows(triathlonFacts.dzieci), ...(edition.children.guardianRules ? [{ label: ui(lang, 'Rodzic i opiekun', 'Eltern und Begleitung'), value: edition.children.guardianRules[lang] }] : [])]} />
+    </Section>
     <EventRoute lang={lang} event="triathlon" distances={[
       ...triathlonVariants.map(variant => ({ name: variant.name[lang], maps: edition.resources.triathlon.maps.filter(map => map.variant === variant.id) })),
       { name: kidsName, maps: edition.resources.dzieci.maps },
@@ -365,13 +370,12 @@ function Directions({ lang }: Props) {
 // Jedna strona dla zawodnika i kibica. Godziny są w harmonogramie, dystanse i regulaminy w zakładce „Zawody”.
 export function Info2027({ lang }: Props) {
   const title = ui(lang, 'Zawodnik i kibic', 'Teilnehmer und Zuschauer')
-  return <><PageMeta lang={lang} title={`${title} 2027`} /><PageIntro lang={lang} title={title} lead={ui(lang, 'Praktyczne informacje na weekend w Lipianach: biuro zawodów i pakiety, co zabrać, dojazd, kibicowanie i najczęstsze pytania.', 'Praktische Informationen für das Wochenende in Lipiany: Wettkampfbüro und Startunterlagen, Ausrüstung, Anreise, Zuschauen und häufige Fragen.')} image="/assets/img/weekend-spectators.jpg"><div className="button-row"><Link className="text-link" to={path(lang, 'harmonogram')}>{ui(lang, 'Godziny: harmonogram', 'Uhrzeiten: Zeitplan')}</Link><Link className="text-link" to={path(lang, 'zawody')}>{ui(lang, 'Dystanse i regulaminy: zawody', 'Distanzen und Reglements: Wettkämpfe')}</Link></div></PageIntro>
-    <SectionNav lang={lang} items={[['pakiety', ui(lang, 'Biuro i pakiety', 'Büro und Startunterlagen')], ['co-zabrac', ui(lang, 'Co zabrać', 'Ausrüstung')], ['dojazd', ui(lang, 'Dojazd', 'Anreise')], ['kibice', ui(lang, 'Dla kibiców', 'Für Zuschauer')], ['faq', ui(lang, 'Pytania', 'FAQ')], ['kontakt', labels[lang].contact]]} />
+  return <><PageMeta lang={lang} title={`${title} 2027`} /><PageIntro lang={lang} title={title} lead={ui(lang, 'Praktyczne informacje na weekend w Lipianach: biuro zawodów i pakiety, co zabrać, dojazd i kibicowanie.', 'Praktische Informationen für das Wochenende in Lipiany: Wettkampfbüro und Startunterlagen, Ausrüstung, Anreise und Zuschauen.')} image="/assets/img/weekend-spectators.jpg"><div className="button-row"><Link className="text-link" to={path(lang, 'harmonogram')}>{ui(lang, 'Godziny: harmonogram', 'Uhrzeiten: Zeitplan')}</Link><Link className="text-link" to={path(lang, 'zawody')}>{ui(lang, 'Dystanse i regulaminy: zawody', 'Distanzen und Reglements: Wettkämpfe')}</Link></div></PageIntro>
+    <SectionNav lang={lang} items={[['pakiety', ui(lang, 'Biuro i pakiety', 'Büro und Startunterlagen')], ['co-zabrac', ui(lang, 'Co zabrać', 'Ausrüstung')], ['dojazd', ui(lang, 'Dojazd', 'Anreise')], ['kibice', ui(lang, 'Dla kibiców', 'Für Zuschauer')], ['kontakt', labels[lang].contact]]} />
     <Section id="pakiety" title={ui(lang, 'Odbiór pakietów', 'Abholung der Startunterlagen')} eyebrow={ui(lang, 'Dla zawodnika · biuro zawodów', 'Für Teilnehmer · Wettkampfbüro')}><div className="resource-grid">{edition.logistics.office.map((paragraph, index) => <section className={`info-panel info-panel--${index ? 'yellow' : 'blue'}`} key={index}><h3>{edition.days[index].name[lang]}</h3>{paragraph ? <p>{paragraph[lang]}</p> : <Missing lang={lang} what={ui(lang, 'miejsce i godziny biura', 'Ort und Öffnungszeiten des Büros')} />}</section>)}</div></Section>
     <Section id="co-zabrac" title={ui(lang, 'Co zabrać na start', 'Was du mitbringen solltest')} eyebrow={ui(lang, 'Dla zawodnika', 'Für Teilnehmer')}><div className="equipment-grid">{events2027.map(event => <section className={`info-panel equipment-card equipment-card--${event.id}`} key={event.id}><h3>{event.name[lang]}</h3><Paragraphs lang={lang} items={edition.resources[event.id].equipment} /></section>)}</div></Section>
     <Section id="dojazd" title={ui(lang, 'Dojazd i parkingi', 'Anreise und Parken')} eyebrow="Lipiany"><Directions lang={lang} /></Section>
     <Section id="kibice" title={ui(lang, 'Kibicowanie', 'Zuschauen')} eyebrow={ui(lang, 'Dla kibica', 'Für Zuschauer')}><div className="resource-grid"><section className="info-panel"><h3>{ui(lang, 'Punkty kibicowania', 'Zuschauerpunkte')}</h3><Paragraphs lang={lang} items={edition.logistics.spectatorPoints} /></section><section className="info-panel info-panel--green"><h3>{ui(lang, 'Aktywności i festyn', 'Aktivitäten und Fest')}</h3><Paragraphs lang={lang} items={edition.logistics.spectatorActivities} /><Link className="text-link" to={path(lang, kidsRuns.slug)}>{ui(lang, 'Bezpłatne biegi dzieci', 'Kostenlose Kinderläufe')}</Link></section>{reviewContent && <section className="info-panel"><h3>{ui(lang, 'Spotkanie uczestników', 'Treffen für Teilnehmer')}</h3><PendingDetails lang={lang} fields={[text('Miejsce i godzina', 'Ort und Uhrzeit'), text('Uczestnicy i zasady wstępu', 'Teilnehmer und Eintritt'), text('Część festynu czy osobne wydarzenie', 'Teil des Festes oder eigene Veranstaltung')]} />{edition.party.audience && <p>{edition.party.audience}</p>}{edition.party.entryRules && <p>{edition.party.entryRules}</p>}</section>}</div><Link className="text-link" to={path(lang, 'harmonogram')}>{ui(lang, 'Kiedy kibicować: harmonogram weekendu', 'Wann zuschauen: Zeitplan des Wochenendes')}</Link></Section>
-    <Section id="faq" title={ui(lang, 'Najczęstsze pytania', 'Häufige Fragen')} eyebrow={ui(lang, 'Nowości 2027', 'Neu 2027')}><div className="faq-list">{faq.map(item => <details className="faq-item" key={item.question.pl}><summary>{item.question[lang]}</summary><p>{item.answer[lang]}</p></details>)}</div><div className="section-actions"><Link className="text-link" to={`${path(lang, 'zawody/triathlon-lipiany')}#sprint`}>{ui(lang, 'Mój pierwszy triathlon — Sprint 4:18:4', 'Mein erster Triathlon — Sprint 4:18:4')}</Link><Link className="text-link" to={path(lang, kidsRuns.slug)}>{ui(lang, 'Bezpłatne biegi dzieci', 'Kostenlose Kinderläufe')}</Link></div></Section>
     <Section id="kontakt" title={labels[lang].contact}><div className="contact-strip"><a href={`mailto:${contact.email}`}>{contact.email}</a><a href="tel:+48607602807">{contact.phone}</a><Link className="text-link" to={path(lang, 'kontakt')}>{ui(lang, 'Kontakt z organizatorem', 'Veranstalter kontaktieren')}</Link></div></Section>
   </>
 }

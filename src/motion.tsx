@@ -27,7 +27,7 @@ function useReducedMotion() {
   return reduced
 }
 
-const revealSelector = '.home-hero__content > *, .section-heading, .weekend-overview__heading, .race-card, .partner-group, .page-intro > .shell, .info-block > h2, .program-day > h2, .subpage .document-card, .subpage .info-panel, .distance-grid > div, .distance-option, .party-note, .resource-grid > section, .rules-list > section, .partner-heading, .partner-photo, .partner-tile, .partner-step, .partner-contact__box'
+const revealSelector = '.home-hero__content > *, .section-heading, .weekend-overview__heading, .race-card, .partner-group, .page-intro > .shell, .info-block > h2, .program-day > h2, .subpage .document-card, .subpage .info-panel, .distance-option, .party-note, .resource-grid > section, .rules-list > section, .partner-heading, .partner-photo, .partner-tile, .partner-step, .partner-contact__box'
 
 function usePageReveal(pageKey: string, reduced: boolean) {
   useLayoutEffect(() => {
