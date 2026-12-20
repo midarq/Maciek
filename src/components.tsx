@@ -40,15 +40,10 @@ export function Brand({ lang }: { lang: Locale }) {
   </Link>
 }
 
-// „Zapisz się” prowadzi do kart zawodów na stronie głównej (#zawody), bo tam są przyciski zapisu; osobnej strony zapisów nie ma.
-// Na stronie głównej tylko przewija do kart (link do tego samego adresu nie przewinąłby ponownie).
+// Ogólne „Zapisz się” (menu, menu na telefonie, strona główna) prowadzi na listę naszych zawodów w Foxterze.
+// data-zawody="wszystkie" — tak kliknięcie liczy GA4/Meta (tracking.ts).
 export function SignupJump({ lang, className, onClick }: { lang: Locale; className: string; onClick?: () => void }) {
-  const { pathname } = useLocation()
-  const home = path(lang)
-  return <Link className={className} to={`${home}#zawody`} onClick={event => {
-    onClick?.()
-    if (pathname.replace(/index\.html$/, '') === home) { event.preventDefault(); window.setTimeout(() => document.getElementById('zawody')?.scrollIntoView(), 30) }
-  }}>{labels[lang].signup}</Link>
+  return <a className={className} href={edition.registration.all} data-zawody="wszystkie" onClick={() => onClick?.()}>{labels[lang].signup}</a>
 }
 
 // Rozwijane menu na komputerze (otwiera się po najechaniu, kliknięciu lub strzałką w dół).

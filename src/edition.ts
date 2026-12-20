@@ -79,6 +79,9 @@ export const edition = {
   heroImage: '/assets/img/home-hero-panorama.webp',
   heroMobileImage: '/assets/img/home-hero-triathlon.webp',
   registration: {
+    // Ogólne „Zapisz się” (menu, strona główna): lista wydarzeń Foxtera z filtrem na Lipiany — same nasze
+    // zawody (sprawdzone 20.12.2026); osobnej strony organizatora Foxter nie ma.
+    all: 'https://foxter-sport.pl/events?city=Lipiany',
     // Strony zapisów w Foxterze (przekazane 10.12.2026). Zapisy dzieci są na
     // stronie triathlonu, razem z pozostałymi dystansami niedzieli. Osobne
     // formularze dystansów (np. bezpośrednio do Sprintu) wpisz w variants.

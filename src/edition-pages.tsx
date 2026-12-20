@@ -72,8 +72,8 @@ export function Unconfirmed({ lang, what }: Props & { what: string }) {
 export function SignupLink({ lang, url, label, compact = false, open = true, event, variant }: Props & { url: string | null; label?: string; compact?: boolean; open?: boolean; event?: string; variant?: string }) {
   const title = label || labels[lang].signup
   const soon = ui(lang, 'Zapisy wkrótce', 'Anmeldung in Kürze')
-  if (url && !open) return <a className="button event-signup event-signup--soon" href={url} data-zawody={event} data-dystans={variant} title={ui(lang, 'Strona zawodów w Foxterze', 'Wettkampfseite bei Foxter')}>{soon}<Icon name="external" /></a>
-  if (url) return <a className="button event-signup" href={url} data-zawody={event} data-dystans={variant}>{title}<Icon name="external" /></a>
+  if (url && !open) return <a className="button event-signup event-signup--soon" href={url} data-zawody={event} data-dystans={variant} title={ui(lang, 'Strona zawodów w Foxterze', 'Wettkampfseite bei Foxter')}>{soon}</a>
+  if (url) return <a className="button event-signup" href={url} data-zawody={event} data-dystans={variant}>{title}</a>
   if (compact) return <p className="signup-placeholder">{title}: {soon}</p>
   return <div className="signup-state"><button className="button event-signup" type="button" data-zawody={event} disabled>{soon}</button>{reviewContent && <Missing lang={lang} what={ui(lang, `link do zapisów (${title})`, `Anmeldelink (${title})`)} />}</div>
 }
