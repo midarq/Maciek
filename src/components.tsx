@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import { Link, useLocation } from 'react-router'
 import { contact, labels, partnerGroups, partners, path } from './data'
 import type { Locale } from './data'
-import { edition, events2027, eventPath, menu2027 } from './edition'
+import { edition, events2027, eventPath, menu2027, registrationOpen, signupUrl } from './edition'
 import { kidsRuns } from './kids-runs'
 import { legalDocuments } from './legal'
 import { CookieSettingsButton } from './cookie-consent'
@@ -40,10 +40,14 @@ export function Brand({ lang }: { lang: Locale }) {
   </Link>
 }
 
-// Ogólne „Zapisz się” (menu, menu na telefonie, strona główna) prowadzi na listę naszych zawodów w Foxterze.
-// data-zawody="wszystkie" — tak kliknięcie liczy GA4/Meta (tracking.ts).
-export function SignupJump({ lang, className, onClick }: { lang: Locale; className: string; onClick?: () => void }) {
-  return <a className={className} href={edition.registration.all} data-zawody="wszystkie" onClick={() => onClick?.()}>{labels[lang].signup}</a>
+// „Zapisz się” w menu, w menu na telefonie i na stronie głównej. Na stronie zawodów prowadzi do ich zapisów
+// (event), wszędzie indziej na listę naszych zawodów w Foxterze. data-zawody liczy kliknięcie w GA4/Meta (tracking.ts).
+// Zawody bez formularza (dziś biegi dzieci) pokazują nieklikalne „Zapisy wkrótce”.
+export type SignupTarget = { id: string; url: string | null; open: boolean }
+export function SignupJump({ lang, className, onClick, event }: { lang: Locale; className: string; onClick?: () => void; event?: SignupTarget }) {
+  const soon = lang === 'pl' ? 'Zapisy wkrótce' : 'Anmeldung in Kürze'
+  if (event && !event.url) return <span className={`${className} signup-soon`} data-zawody={event.id} aria-disabled="true">{soon}</span>
+  return <a className={className} href={event?.url || edition.registration.all} data-zawody={event?.id || 'wszystkie'} onClick={() => onClick?.()}>{event && !event.open ? soon : labels[lang].signup}</a>
 }
 
 // Rozwijane menu na komputerze (otwiera się po najechaniu, kliknięciu lub strzałką w dół).
@@ -78,9 +82,9 @@ export function Header({ lang, slug }: { lang: Locale; slug: string }) {
   // „Zawody” nie ma własnej strony: rozwija listę stron zawodów i regulaminów (przegląd wszystkich zawodów jest na stronie głównej).
   const section = slug.split('/')[0]
   const items = [...menu2027.map(item => ({ slug: item.slug, label: item.label[lang] })), { slug: 'dla-partnerow', label: partnerOffer.menu[lang] }]
-  const eventItems = [...events2027.filter(event => event.id !== 'dzieci').map(event => ({ label: event.name[lang], to: eventPath(event, lang) })), { label: kidsRuns.name[lang], to: path(lang, kidsRuns.slug) }]
-  // Na stronach zawodów ogólny „Zapisz się” zastępuje pasek zawodów z ich własnym zapisem.
-  const competition = eventItems.some(item => item.to === path(lang, slug))
+  const eventItems = [...events2027.filter(event => event.id !== 'dzieci').map(event => ({ label: event.name[lang], to: eventPath(event, lang), signup: { id: event.id, url: signupUrl(event.id), open: registrationOpen(event.id) } })), { label: kidsRuns.name[lang], to: path(lang, kidsRuns.slug), signup: { id: 'biegi-dzieci', url: kidsRuns.signupUrl, open: true } }]
+  // Na stronie zawodów „Zapisz się” w menu prowadzi do zapisów właśnie tych zawodów.
+  const competition = eventItems.find(item => item.to === path(lang, slug))?.signup
   useEffect(() => { setMobile(false); setOpenEvents(false) }, [location.pathname])
   useEffect(() => {
     if (mobile) { dialog.current?.showModal(); document.body.style.overflow = 'hidden' }
@@ -113,7 +117,7 @@ export function Header({ lang, slug }: { lang: Locale; slug: string }) {
         <div className="header__actions">
           <div className="header__languages">{language}</div>
           <button className="icon-button burger" type="button" onClick={() => setMobile(true)} aria-label={t.menu} aria-expanded={mobile} aria-controls="mobile-menu"><Icon name="menu" /></button>
-          {!competition && <SignupJump lang={lang} className="button header__signup" />}
+          <SignupJump lang={lang} className="button header__signup" event={competition} />
           <FacebookLink lang={lang} className="header__social" />
         </div>
       </div>
@@ -124,7 +128,7 @@ export function Header({ lang, slug }: { lang: Locale; slug: string }) {
         <Link to={path(lang)}>{t.home}</Link>
         {items.map(item => item.slug === 'zawody' ? <details key={item.slug}><summary>{item.label}<Icon name="chevron" /></summary><div>{eventItems.map(event => <Link key={event.to} to={event.to} aria-current={path(lang, slug) === event.to ? 'page' : undefined}>{event.label}</Link>)}</div></details> : <Link key={item.slug} to={path(lang, item.slug)} aria-current={section === item.slug ? 'page' : undefined}>{item.label}</Link>)}
       </nav>
-      <div className="mobile-menu__bottom">{language}<div className="mobile-menu__end">{!competition && <SignupJump lang={lang} className="button" onClick={() => setMobile(false)} />}<FacebookLink lang={lang} /></div></div>
+      <div className="mobile-menu__bottom">{language}<div className="mobile-menu__end"><SignupJump lang={lang} className="button" onClick={() => setMobile(false)} event={competition} /><FacebookLink lang={lang} /></div></div>
     </dialog>
   </>
 }
