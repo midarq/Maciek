@@ -80,9 +80,6 @@ export function SignupLink({ lang, url, label, compact = false, open = true, eve
 export function SignupButton({ lang, event, variant, label, compact = false }: Props & { event: EventId; variant?: string; label?: string; compact?: boolean }) {
   return <SignupLink lang={lang} url={signupUrl(event, variant)} label={label} compact={compact} open={registrationOpen(event)} event={event} variant={variant} />
 }
-function FoxterNote({ lang }: Props) {
-  return <p className="signup-note">{ui(lang, 'Zapisy prowadzi Foxter Sport — przejdziesz do serwisu foxter-sport.pl.', 'Die Anmeldung läuft über Foxter Sport — du wechselst zu foxter-sport.pl.')}</p>
-}
 function CardTitle({ lang, event }: Props & { event: Event2027 }) {
   const accent = event.titleAccent[lang]
   return <h3 className="race-card__title">{event.titleLines.map((line, index) => {
@@ -160,10 +157,24 @@ function RouteFigure({ lang, name, map, note }: Props & { name: string; map?: Ro
     <figcaption><strong>{name}</strong>{map ? <a href={localUrl(map.url)} download>{ui(lang, 'Pobierz mapę', 'Karte herunterladen')}</a> : note || pendingLabel(lang)}</figcaption></figure>
 }
 function EventHero({ lang, event }: Props & { event: Event2027 }) {
-  return <PageIntro lang={lang} title={event.name[lang]} parent={competitionsCrumb(lang)} lead={event.description[lang]} image={event.image} tone={event.id} meta={eventDistance(event, lang)}><div className="button-row"><SignupButton lang={lang} event={event.id} /></div>{signupUrl(event.id) && <FoxterNote lang={lang} />}</PageIntro>
+  return <PageIntro lang={lang} title={event.name[lang]} parent={competitionsCrumb(lang)} lead={event.description[lang]} image={event.image} tone={event.id} meta={eventDistance(event, lang)} />
+}
+// Pasek zawodów: wysuwa się spod menu, gdy zdjęcie z tytułem zniknie z ekranu, i niesie jedyny ogólny „Zapisz się”
+// na stronie zawodów (w menu tych stron przycisku nie ma). html.has-event-bar dolicza jego wysokość do przewijania do kotwic.
+function EventBar({ name, children }: { name: string; children: ReactNode }) {
+  const [visible, setVisible] = useState(false)
+  useEffect(() => {
+    const root = document.documentElement, hero = document.querySelector('.page-intro')
+    root.classList.add('has-event-bar')
+    const header = parseFloat(getComputedStyle(root).getPropertyValue('--header-height')) || 80
+    const observer = hero ? new IntersectionObserver(([entry]) => setVisible(!entry.isIntersecting && entry.boundingClientRect.top < header), { rootMargin: `-${header}px 0px 0px 0px` }) : null
+    if (hero) observer?.observe(hero)
+    return () => { root.classList.remove('has-event-bar'); observer?.disconnect() }
+  }, [name])
+  return <div className="event-bar" data-visible={visible || undefined} aria-hidden={!visible} inert={!visible}><div className="shell event-bar__inner"><strong className="event-bar__name">{name}</strong>{children}</div></div>
 }
 export function Event2027Page({ lang, event }: Props & { event: Event2027 }) {
-  return <><PageMeta lang={lang} title={`${event.name[lang]} 2027`} description={event.description[lang]} />{event.id === 'bieg' ? <RunPage lang={lang} event={event} /> : event.id === 'open-water' ? <OpenWaterPage lang={lang} event={event} /> : <TriathlonPage lang={lang} event={event} />}</>
+  return <><PageMeta lang={lang} title={`${event.name[lang]} 2027`} description={event.description[lang]} /><EventBar name={event.name[lang]}><SignupButton lang={lang} event={event.id} /></EventBar>{event.id === 'bieg' ? <RunPage lang={lang} event={event} /> : event.id === 'open-water' ? <OpenWaterPage lang={lang} event={event} /> : <TriathlonPage lang={lang} event={event} />}</>
 }
 // Wspólny schemat stron zawodów (wybrany 20.12.2026; bieg, Open Water i triathlon):
 // zdjęcie z zapisem → Zasady → Trasa (mapa albo pusta mapa) → Pakiet startowy → na dole regulamin i harmonogram przefiltrowany na te zawody.
@@ -296,9 +307,8 @@ export function KidsRuns2027({ lang }: Props) {
   const photo = kidsRuns.photos.boysFinish, start = startSlot('biegi-dzieci')
   const facts = ruleFacts['biegi-dzieci'] || [], fact = (pl: string) => facts.filter(item => item.label.pl === pl).map(item => ({ label: item.label[lang], value: item.value[lang] }))
   return <><PageMeta lang={lang} title={kidsRuns.fullName[lang]} description={kidsRuns.description[lang]} />
-    <PageIntro lang={lang} title={kidsRuns.name[lang]} parent={competitionsCrumb(lang)} lead={kidsRuns.description[lang]} image={photo.src} imageAlt={photo.alt[lang]} credit={photoCredit(lang, photo.credit)} tone="biegi-dzieci">
-      <div className="button-row"><SignupLink lang={lang} url={kidsRuns.signupUrl} label={ui(lang, 'Zapisz dziecko', 'Kind anmelden')} event="biegi-dzieci" /></div>{kidsRuns.signupUrl && <FoxterNote lang={lang} />}
-    </PageIntro>
+    <PageIntro lang={lang} title={kidsRuns.name[lang]} parent={competitionsCrumb(lang)} lead={kidsRuns.description[lang]} image={photo.src} imageAlt={photo.alt[lang]} credit={photoCredit(lang, photo.credit)} tone="biegi-dzieci" />
+    <EventBar name={kidsRuns.name[lang]}><SignupLink lang={lang} url={kidsRuns.signupUrl} label={ui(lang, 'Zapisz dziecko', 'Kind anmelden')} event="biegi-dzieci" /></EventBar>
     <EventRules lang={lang} rows={[
       { label: ui(lang, 'Start', 'Start'), value: start?.day && start.time ? `${dayName(start.day, lang)}, ${start.time}` : <TablePlaceholder lang={lang} /> },
       { label: ui(lang, 'Start i meta', 'Start und Ziel'), value: kidsRuns.place[lang] },

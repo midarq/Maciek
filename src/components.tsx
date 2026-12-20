@@ -84,6 +84,8 @@ export function Header({ lang, slug }: { lang: Locale; slug: string }) {
   const section = slug.split('/')[0]
   const items = [...menu2027.map(item => ({ slug: item.slug, label: item.label[lang] })), { slug: 'dla-partnerow', label: partnerOffer.menu[lang] }]
   const eventItems = [...events2027.filter(event => event.id !== 'dzieci').map(event => ({ label: event.name[lang], to: eventPath(event, lang) })), { label: kidsRuns.name[lang], to: path(lang, kidsRuns.slug) }]
+  // Na stronach zawodów ogólny „Zapisz się” zastępuje pasek zawodów z ich własnym zapisem.
+  const competition = eventItems.some(item => item.to === path(lang, slug))
   useEffect(() => { setMobile(false); setOpenEvents(false) }, [location.pathname])
   useEffect(() => {
     if (mobile) { dialog.current?.showModal(); document.body.style.overflow = 'hidden' }
@@ -116,7 +118,7 @@ export function Header({ lang, slug }: { lang: Locale; slug: string }) {
         <div className="header__actions">
           <div className="header__languages">{language}</div>
           <button className="icon-button burger" type="button" onClick={() => setMobile(true)} aria-label={t.menu} aria-expanded={mobile} aria-controls="mobile-menu"><Icon name="menu" /></button>
-          <SignupJump lang={lang} className="button header__signup" />
+          {!competition && <SignupJump lang={lang} className="button header__signup" />}
           <FacebookLink lang={lang} className="header__social" />
         </div>
       </div>
@@ -127,7 +129,7 @@ export function Header({ lang, slug }: { lang: Locale; slug: string }) {
         <Link to={path(lang)}>{t.home}</Link>
         {items.map(item => item.slug === 'zawody' ? <details key={item.slug}><summary>{item.label}<Icon name="chevron" /></summary><div>{eventItems.map(event => <Link key={event.to} to={event.to} aria-current={path(lang, slug) === event.to ? 'page' : undefined}>{event.label}</Link>)}</div></details> : <Link key={item.slug} to={path(lang, item.slug)} aria-current={section === item.slug ? 'page' : undefined}>{item.label}</Link>)}
       </nav>
-      <div className="mobile-menu__bottom">{language}<div className="mobile-menu__end"><SignupJump lang={lang} className="button" onClick={() => setMobile(false)} /><FacebookLink lang={lang} /></div></div>
+      <div className="mobile-menu__bottom">{language}<div className="mobile-menu__end">{!competition && <SignupJump lang={lang} className="button" onClick={() => setMobile(false)} />}<FacebookLink lang={lang} /></div></div>
     </dialog>
   </>
 }

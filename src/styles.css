@@ -686,6 +686,22 @@ a.event-signup:is([data-zawody="dzieci"], [data-zawody="biegi-dzieci"]):is(:hove
 .subpage .content-section > .shell { display: grid; grid-template-columns: var(--section-label) minmax(0,1fr); gap: var(--section-gap); align-items: start; }
 .subpage .content-section--plain > .shell { display: block; }
 .subpage .section-heading { position: sticky; top: calc(var(--header-height) + 24px); margin: 0; min-width: 0; }
+/* Pasek zawodów (EventBar): wysuwa się spod menu po przewinięciu zdjęcia z tytułem; z nim przewijanie do kotwic
+   i przyklejone tytuły sekcji zostawiają miejsce na pasek. */
+html.has-event-bar { --event-bar-height: 64px; scroll-padding-top: calc(var(--header-height) + var(--event-bar-height) + 20px); }
+.has-event-bar .subpage .section-heading { top: calc(var(--header-height) + var(--event-bar-height) + 24px); }
+.event-bar { position: fixed; z-index: 90; top: var(--header-height); left: 0; right: 0; height: var(--event-bar-height, 64px); background: var(--white); border-bottom: 1px solid var(--line); box-shadow: 0 8px 20px #0b0d1212; transform: translateY(-100%); visibility: hidden; transition: transform .2s ease, visibility 0s linear .2s; }
+.event-bar[data-visible] { transform: none; visibility: visible; transition: transform .2s ease; }
+.event-bar__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 100%; }
+.event-bar__name { min-width: 0; padding-right: .2em; overflow: hidden; font-size: 26px; font-weight: 700; font-style: italic; line-height: 1.1; letter-spacing: -.02em; text-overflow: ellipsis; white-space: nowrap; }
+.event-bar .button { min-height: 44px; padding: 8px 20px; gap: 14px; }
+.event-bar .signup-state { margin: 0; }
+@media (max-width: 767px) {
+  html.has-event-bar { --event-bar-height: 58px; }
+  .event-bar__name { font-size: 21px; }
+  .event-bar .button { min-height: 40px; padding: 8px 14px; gap: 10px; font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .event-bar, .event-bar[data-visible] { transition: none; } }
 .subpage .section-heading h2 { overflow-wrap: break-word; hyphens: auto; }
 .subpage .section-body { min-width: 0; }
 .subpage .section-body > :first-child { margin-top: 0; }
@@ -994,7 +1010,6 @@ a.event-signup:is([data-zawody="dzieci"], [data-zawody="biegi-dzieci"]):is(:hove
 .foxter-notice p { max-width: 110ch; color: var(--muted); font-size: 14px; line-height: 1.5; }
 .foxter-notice p + p { margin-top: 8px; }
 .foxter-notice a { color: inherit; }
-.signup-note { margin-top: 10px; color: var(--muted); font-size: 14px; line-height: 1.4; }
 .form-note { max-width: 72ch; color: var(--muted); font-size: 14px; line-height: 1.5; }
 .form-note a { color: var(--blue); }
 
