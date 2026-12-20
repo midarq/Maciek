@@ -808,7 +808,9 @@ a.event-signup[data-zawody="dzieci"]:hover, a.event-signup[data-zawody="dzieci"]
 .subpage .contact-details > a { font-size: 18px; overflow-wrap: anywhere; }
 .subpage .contact-strip { display: flex; flex-wrap: wrap; gap: 16px 32px; font-size: 18px; }
 .subpage .triathlon-course { margin: 24px 0 0; }
-.subpage .triathlon-options { padding-top: 24px; }
+/* Warianty triathlonu są dalszym ciągiem „Zasad”: bez kreski sekcji, akordeon ma własną linię. */
+.subpage .triathlon-options { padding-top: 0; }
+#main.subpage > .triathlon-options::before { content: none; }
 .subpage .variant-accordion { border-top: 1px solid var(--line); }
 .subpage .variant-accordion__item { border-bottom: 1px solid var(--line); }
 .subpage .variant-accordion__toggle { display: grid; grid-template-columns: var(--section-label) minmax(0,1fr) 112px 24px; align-items: center; gap: var(--section-gap); width: 100%; padding: 24px 16px; border-left: 3px solid transparent; background: transparent; text-align: left; font-size: 18px; font-weight: 500; font-style: normal; line-height: 1.3; letter-spacing: 0; }

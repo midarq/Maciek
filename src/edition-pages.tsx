@@ -9,10 +9,10 @@ import { srcSet } from './images'
 import { localUrl } from './urls'
 import { archivedSitePlan, arrivalLater, childrenWaves, confirmations, reviewContent, routeLaps, ruleDocuments, showDetail } from './details'
 import type { RouteMap, RuleDocument } from './details'
-import { RuleDocumentArticle, RulesDirectory, RulesFor } from './rules'
+import { RuleDocumentArticle, RulesDirectory } from './rules'
 import { faq, firstTriathlon, kidsRuns } from './kids-runs'
 import { photoCredit } from './partner-offer'
-import { ruleFacts } from './rule-facts'
+import { ruleFacts, triathlonFacts } from './rule-facts'
 import type { RuleFact } from './rule-facts'
 
 type Props = { lang: Locale }
@@ -150,10 +150,6 @@ function NewsSection({ lang }: Props) {
   return <section className="section news-section"><div className="shell"><header className="section-heading"><p className="eyebrow">{ui(lang, 'Nowości 2027', 'Neu 2027')}</p><h2>{ui(lang, 'Dla debiutantów i najmłodszych', 'Für Einsteiger und die Jüngsten')}</h2></header><NewsCards lang={lang} /></div></section>
 }
 function dayName(date: string, lang: Locale) { return edition.days.find(day => day.date === date)?.name[lang] || new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'de-DE', { dateStyle: 'long' }).format(new Date(`${date}T12:00:00`)) }
-function Slot({ lang, id }: Props & { id: string }) {
-  const row = variantStart(id)
-  return <div className="start-slot"><p className="eyebrow">{id === 'dzieci' ? ui(lang, 'Początek rywalizacji', 'Wettkampfbeginn') : ui(lang, 'Start', 'Start')}</p><strong>{row?.time || <TablePlaceholder lang={lang} />}</strong>{row?.day && <span>{dayName(row.day, lang)}</span>}{row?.place && <p>{row.place[lang]}</p>}</div>
-}
 export function Schedule({ lang, rows }: Props & { rows: ScheduleItem[] }) {
   const days = [...new Set(rows.map(row => row.day))]
   if (days.length > 1) return <div className="schedule-groups">{days.map(day => <section key={day || 'other'}><h3>{day ? dayName(day, lang) : ui(lang, 'Pozostałe punkty', 'Weitere Programmpunkte')}</h3><Schedule lang={lang} rows={rows.filter(row => row.day === day)} /></section>)}</div>
@@ -170,27 +166,13 @@ function RouteFigure({ lang, name, map, note }: Props & { name: string; map?: Ro
   return <figure className="route-map">{map ? <a className="route-map__image" href={localUrl(map.url)} target="_blank" rel="noopener noreferrer" aria-label={`${map.name[lang]} — ${ui(lang, 'powiększ', 'vergrößern')}`}><img src={localUrl(map.url)} alt={map.alt[lang]} width="1169" height="826" loading="lazy" decoding="async" /></a> : <RoutePlaceholder lang={lang} />}
     <figcaption><strong>{name}</strong>{map ? <a href={localUrl(map.url)} download>{ui(lang, 'Pobierz mapę', 'Karte herunterladen')}</a> : note || pendingLabel(lang)}</figcaption></figure>
 }
-function VariantMaps({ lang, variant }: Props & { variant: 'sprint' | 'olimpijka' }) {
-  return <div className="variant-maps"><h3>{ui(lang, 'Mapy trasy', 'Streckenkarten')}</h3>{showDetail('triathlonRoutes') && <p>{routeLaps[variant][lang]}</p>}<MapGallery lang={lang} maps={edition.resources.triathlon.maps.filter(map => map.variant === variant)} /></div>
-}
-function WaterRoute({ lang, distance }: Props & { distance: string }) {
-  return distance === '1000' ? <>{showDetail('openWater1000Route') && <p>{ui(lang, 'Jedna pętla o długości 1000 m wyznaczona bojami.', 'Eine mit Bojen markierte Runde über 1000 m.')}</p>}<MapGallery lang={lang} maps={edition.resources['open-water'].maps.filter(map => map.variant === '1000')} /></> : <PendingDetails lang={lang} fields={[text('Liczba i długość pętli', 'Anzahl und Länge der Runden'), text('Kierunek opływania boi', 'Schwimmrichtung und Reihenfolge der Bojen'), text('Mapa 3000 m', 'Streckenkarte 3000 m')]} />
-}
-function Resources({ lang, event, routeOnly = false, maps = true, route = true, documents = true, facts = false }: Props & { event: EventId; routeOnly?: boolean; maps?: boolean; route?: boolean; documents?: boolean; facts?: boolean }) {
-  const data = edition.resources[event]
-  return <div className="event-resources">{route && <div className="course-description"><h3>{ui(lang, 'Trasa', 'Strecke')}</h3>{data.routeDescription ? <p>{data.routeDescription[lang]}</p> : <Missing lang={lang} what={ui(lang, 'opis trasy', 'Streckenbeschreibung')} />}</div>}
-    {maps && (event === 'triathlon' ? <>{(['sprint', 'olimpijka'] as const).map(variant => <VariantMaps key={variant} lang={lang} variant={variant} />)}</> : event === 'open-water' ? <div className="resource-grid">{edition.openWaterDistances.map(distance => <section className="info-panel" key={distance}><h3>{distance} m</h3><WaterRoute lang={lang} distance={distance} /></section>)}</div> : <MapGallery lang={lang} maps={data.maps} />)}
-    <div className="resource-grid">{!routeOnly && <section className="info-panel"><h3>{ui(lang, 'Pakiet startowy', 'Startpaket')}</h3><Paragraphs lang={lang} items={data.package} /></section>}{documents && <section className="info-panel"><h3>{ui(lang, 'Regulaminy', 'Reglement')}</h3><RulesFor lang={lang} event={event} facts={facts} /></section>}</div>
-  </div>
-}
-// schedule: link do harmonogramu przy zapisie; strony na wspólnym schemacie mają go na dole.
-function EventHero({ lang, event, schedule = true }: Props & { event: Event2027; schedule?: boolean }) {
-  return <PageIntro lang={lang} title={event.name[lang]} parent={competitionsCrumb(lang)} lead={event.description[lang]} image={event.image} tone={event.id} meta={eventDistance(event, lang)}><div className="button-row"><SignupButton lang={lang} event={event.id} />{schedule && <Link className="text-link" to={schedulePath(lang, scheduleFilters.find(filter => filter.signup === event.id)?.id)}>{ui(lang, 'Harmonogram zawodów', 'Zeitplan des Wettkampfs')}</Link>}</div>{signupUrl(event.id) && <FoxterNote lang={lang} />}</PageIntro>
+function EventHero({ lang, event }: Props & { event: Event2027 }) {
+  return <PageIntro lang={lang} title={event.name[lang]} parent={competitionsCrumb(lang)} lead={event.description[lang]} image={event.image} tone={event.id} meta={eventDistance(event, lang)}><div className="button-row"><SignupButton lang={lang} event={event.id} /></div>{signupUrl(event.id) && <FoxterNote lang={lang} />}</PageIntro>
 }
 export function Event2027Page({ lang, event }: Props & { event: Event2027 }) {
-  return <><PageMeta lang={lang} title={`${event.name[lang]} 2027`} description={event.description[lang]} />{event.id === 'bieg' ? <RunPage lang={lang} event={event} /> : event.id === 'open-water' ? <OpenWaterPage lang={lang} event={event} /> : <><EventHero lang={lang} event={event} /><TriathlonContent lang={lang} /></>}</>
+  return <><PageMeta lang={lang} title={`${event.name[lang]} 2027`} description={event.description[lang]} />{event.id === 'bieg' ? <RunPage lang={lang} event={event} /> : event.id === 'open-water' ? <OpenWaterPage lang={lang} event={event} /> : <TriathlonPage lang={lang} event={event} />}</>
 }
-// Wspólny schemat stron zawodów (wybrany 20.12.2026; bieg i Open Water, triathlon dojdzie):
+// Wspólny schemat stron zawodów (wybrany 20.12.2026; bieg, Open Water i triathlon):
 // zdjęcie z zapisem → Zasady → Trasa (mapa albo pusta mapa) → Pakiet startowy → na dole regulamin i harmonogram przefiltrowany na te zawody.
 function EventRules({ lang, rows, facts }: Props & { rows: { label: string; value: ReactNode }[]; facts: RuleFact[] }) {
   return <Section id="zasady" title={ui(lang, 'Zasady', 'Regeln')}><Facts rows={[...rows, ...facts.map(fact => ({ label: fact.label[lang], value: fact.value[lang] }))]} /></Section>
@@ -198,32 +180,37 @@ function EventRules({ lang, rows, facts }: Props & { rows: { label: string; valu
 function RoutePlaceholder({ lang }: Props) {
   return <div className="route-placeholder" role="img" aria-label={ui(lang, 'Mapa trasy — wkrótce', 'Streckenkarte — folgt')}><Icon name="pin" /><strong>{ui(lang, 'Mapa trasy', 'Streckenkarte')}</strong><span>{pendingLabel(lang)}</span></div>
 }
-// distances: osobna mapa dla każdego dystansu (Open Water); bez nich jedna mapa i opis trasy pod nią.
-function EventRoute({ lang, event, distances }: Props & { event: EventId; distances?: { name: string; map?: RouteMap; note?: string | null }[] }) {
+type RouteItem = { name: string; maps: RouteMap[]; note?: string | null }
+// distances: mapy osobno dla każdego dystansu albo wariantu (bez mapy — pusta mapa z nazwą); notes: opisy pod mapami.
+// Bez distances: jedna mapa i opis trasy pod nią.
+function EventRoute({ lang, event, distances, notes }: Props & { event: EventId; distances?: RouteItem[]; notes?: (string | null | undefined)[] }) {
   const data = edition.resources[event], description = data.routeDescription?.[lang]
-  if (distances) return <Section id="trasa" title={ui(lang, 'Trasa', 'Strecke')}><div className="route-map-grid route-map-grid--pair">{distances.map(item => <RouteFigure lang={lang} {...item} key={item.name} />)}</div>{description && <p className="route-note">{description}</p>}</Section>
+  if (distances) {
+    const figures = distances.flatMap(item => item.maps.length ? item.maps.map(map => <RouteFigure lang={lang} name={map.name[lang]} map={map} key={map.id} />) : [<RouteFigure lang={lang} name={item.name} note={item.note} key={item.name} />])
+    return <Section id="trasa" title={ui(lang, 'Trasa', 'Strecke')}><div className={`route-map-grid${figures.length === 2 ? ' route-map-grid--pair' : ''}`}>{figures}</div>{(notes ?? [description]).filter(Boolean).map(note => <p className="route-note" key={note}>{note}</p>)}</Section>
+  }
   return <Section id="trasa" title={ui(lang, 'Trasa', 'Strecke')}>{data.maps.length ? <MapGallery lang={lang} maps={data.maps} /> : <RoutePlaceholder lang={lang} />}<p className="route-note">{description || <Missing lang={lang} what={ui(lang, 'opis trasy', 'Streckenbeschreibung')} />}</p></Section>
 }
-function EventPackage({ lang, event }: Props & { event: EventId }) {
-  return <Section id="pakiet" title={ui(lang, 'Pakiet startowy', 'Startpaket')}><Paragraphs lang={lang} items={edition.resources[event].package} /></Section>
+// groups: kilka pakietów w tabeli (triathlon dorosłych i dzieci); bez nich — jeden opis.
+function EventPackage({ lang, event, groups }: Props & { event: EventId; groups?: { label: string; event: EventId }[] }) {
+  return <Section id="pakiet" title={ui(lang, 'Pakiet startowy', 'Startpaket')}>{groups ? <Facts rows={groups.map(group => ({ label: group.label, value: edition.resources[group.event].package?.map(item => item[lang]).join(' ') || <TablePlaceholder lang={lang} /> }))} /> : <Paragraphs lang={lang} items={edition.resources[event].package} />}</Section>
 }
-function EventLinks({ lang, event, filter }: Props & { event: EventId; filter: ScheduleFilter }) {
-  const schedule = scheduleFilters.find(item => item.id === filter)!
+function EventLinks({ lang, events, filters }: Props & { events: EventId[]; filters: ScheduleFilter[] }) {
   const rows = [
-    ...ruleDocuments.filter(document => document.event === event && document.kind !== 'form').map(document => ({ title: `${ui(lang, 'Regulamin', 'Reglement')}: ${document.name[lang]}`, meta: ui(lang, 'PDF · 2027', 'PDF auf Polnisch · 2027'), link: document.url ? <a className="text-link" href={localUrl(document.url)}>{ui(lang, 'Otwórz regulamin', 'Reglement öffnen')}</a> : <TablePlaceholder lang={lang} /> })),
-    { title: `${ui(lang, 'Harmonogram', 'Zeitplan')}: ${schedule.label[lang]}`, meta: ui(lang, 'Wszystkie godziny w harmonogramie weekendu', 'Alle Zeiten im Wochenend-Zeitplan'), link: <Link className="text-link" to={schedulePath(lang, filter)}>{ui(lang, 'Zobacz harmonogram', 'Zum Zeitplan')}</Link> },
+    ...ruleDocuments.filter(document => (events as string[]).includes(document.event) && document.kind !== 'form').map(document => ({ title: `${ui(lang, 'Regulamin', 'Reglement')}: ${document.name[lang]}`, meta: ui(lang, 'PDF · 2027', 'PDF auf Polnisch · 2027'), link: document.url ? <a className="text-link" href={localUrl(document.url)}>{ui(lang, 'Otwórz regulamin', 'Reglement öffnen')}</a> : <TablePlaceholder lang={lang} /> })),
+    ...filters.map(filter => ({ title: `${ui(lang, 'Harmonogram', 'Zeitplan')}: ${scheduleFilters.find(item => item.id === filter)!.label[lang]}`, meta: ui(lang, 'Wszystkie godziny w harmonogramie weekendu', 'Alle Zeiten im Wochenend-Zeitplan'), link: <Link className="text-link" to={schedulePath(lang, filter)}>{ui(lang, 'Zobacz harmonogram', 'Zum Zeitplan')}</Link> })),
     { title: ui(lang, 'Odbiór pakietów, co zabrać i dojazd', 'Startunterlagen, Ausrüstung und Anreise'), meta: ui(lang, 'Zawodnik i kibic', 'Teilnehmer und Zuschauer'), link: <Link className="text-link" to={`${path(lang, 'informacje')}#pakiety`}>{ui(lang, 'Przejdź', 'Öffnen')}</Link> },
   ]
   return <Section id="dokumenty" title={ui(lang, 'Regulamin i harmonogram', 'Reglement und Zeitplan')}><div className="document-grid">{rows.map(row => <article className="document-card" key={row.title}><div className="document-card__copy"><h3>{row.title}</h3><div className="document-meta"><span>{row.meta}</span></div></div>{row.link}</article>)}</div></Section>
 }
 function RunPage({ lang, event }: Props & { event: Event2027 }) {
   const start = startSlot('bieg'), place = edition.resources.bieg.startPlace?.[lang]
-  return <><EventHero lang={lang} event={event} schedule={false} />
+  return <><EventHero lang={lang} event={event} />
     <EventRules lang={lang} facts={ruleFacts.bieg || []} rows={[
       { label: ui(lang, 'Start', 'Start'), value: start?.day && start.time ? `${dayName(start.day, lang)}, ${start.time}` : <TablePlaceholder lang={lang} /> },
       { label: ui(lang, 'Start i meta', 'Start und Ziel'), value: place || <TablePlaceholder lang={lang} /> },
     ]} />
-    <EventRoute lang={lang} event="bieg" /><EventPackage lang={lang} event="bieg" /><EventLinks lang={lang} event="bieg" filter="bieg-nad-wadolem" /></>
+    <EventRoute lang={lang} event="bieg" /><EventPackage lang={lang} event="bieg" /><EventLinks lang={lang} events={['bieg']} filters={['bieg-nad-wadolem']} /></>
 }
 // Open Water: oba dystanse w jednej tabeli zasad (godziny, limity i opłaty obok siebie) i dwie mapy obok siebie.
 // Sprzęt jest w „Co zabrać” na stronie Zawodnik i kibic; zapis jeden, pod zdjęciem (Foxter nie ma osobnych linków na dystanse).
@@ -231,16 +218,15 @@ function OpenWaterPage({ lang, event }: Props & { event: Event2027 }) {
   const starts = edition.openWaterDistances.map(distance => ({ distance, slot: startSlot(distance) }))
   const day = starts[0]?.slot?.day, place = edition.resources['open-water'].startPlace?.[lang]
   const maps = edition.resources['open-water'].maps
-  return <><EventHero lang={lang} event={event} schedule={false} />
+  return <><EventHero lang={lang} event={event} />
     <EventRules lang={lang} facts={ruleFacts['open-water'] || []} rows={[
       { label: ui(lang, 'Start', 'Start'), value: day ? `${dayName(day, lang)}: ${starts.map(item => `${item.distance} m — ${item.slot?.time || pendingLabel(lang)}`).join(' · ')}` : <TablePlaceholder lang={lang} /> },
       { label: ui(lang, 'Start i meta', 'Start und Ziel'), value: place || <TablePlaceholder lang={lang} /> },
     ]} />
     <EventRoute lang={lang} event="open-water" distances={edition.openWaterDistances.map(distance => {
-      const map = maps.find(item => item.variant === distance)
-      return { name: `${distance} m`, map, note: distance === '1000' && showDetail('openWater1000Route') ? ui(lang, 'Jedna pętla o długości 1000 m wyznaczona bojami.', 'Eine mit Bojen markierte Runde über 1000 m.') : null }
+      return { name: `${distance} m`, maps: maps.filter(item => item.variant === distance), note: distance === '1000' && showDetail('openWater1000Route') ? ui(lang, 'Jedna pętla o długości 1000 m wyznaczona bojami.', 'Eine mit Bojen markierte Runde über 1000 m.') : null }
     })} />
-    <EventPackage lang={lang} event="open-water" /><EventLinks lang={lang} event="open-water" filter="open-water" /></>
+    <EventPackage lang={lang} event="open-water" /><EventLinks lang={lang} events={['open-water']} filters={['open-water']} /></>
 }
 function VariantPanel({ lang, id, title, distance, open, onToggle, children }: Props & {
   id: TriathlonVariant; title: string; distance: string; open: boolean; onToggle: () => void; children: ReactNode
@@ -255,41 +241,50 @@ function VariantPanel({ lang, id, title, distance, open, onToggle, children }: P
     <div className="variant-accordion__panel" id={`${id}-panel`} role="region" aria-labelledby={`${id}-toggle`} hidden={!open}>{children}</div>
   </section>
 }
-function VariantPreparation({ lang, variant }: Props & { variant: 'sprint' | 'olimpijka' | 'sztafety' }) {
-  return <div className="variant-preparation">
-    <section className="info-panel"><h3>{ui(lang, 'Pakiet startowy', 'Startpaket')}</h3><Paragraphs lang={lang} items={edition.resources.triathlon.package} /><Link className="text-link" to={`${path(lang, 'informacje')}#pakiety`}>{ui(lang, 'Odbiór pakietów, dojazd i przygotowanie do startu', 'Startunterlagen, Anreise und Vorbereitung')}</Link></section>
-    <section className="info-panel"><h3>{ui(lang, 'Regulamin i zapisy', 'Reglement und Anmeldung')}</h3>{variant === 'sztafety' ? <><RulesFor lang={lang} event="triathlon" variant="sztafeta-sprint" facts /><RulesFor lang={lang} event="triathlon" variant="sztafeta-olimpijska" facts /></> : <RulesFor lang={lang} event="triathlon" variant={variant} facts />}<SignupButton compact lang={lang} event="triathlon" variant={variant} /></section>
-  </div>
-}
-function TriathlonContent({ lang }: Props) {
+// Triathlon: zasady wspólne dla dorosłych raz, w tabeli; pod nią warianty (rozwijane jak dotąd) tylko z tym, czym się różnią.
+// Odległości i godziny startu są w nagłówkach wariantów, trasy w „Trasie”, pakiety w „Pakiecie startowym”, regulaminy na dole.
+// Sztafety korzystają z tras Sprintu i olimpijki, więc trasy są trzy: Sprint, olimpijka i dzieci.
+function TriathlonPage({ lang, event }: Props & { event: Event2027 }) {
   const { hash } = useLocation()
   const panelForHash = (value: string): TriathlonVariant | null => ['sprint', 'olimpijka', 'sztafety', 'dzieci'].includes(value.slice(1)) ? value.slice(1) as TriathlonVariant : null
   const [active, setActive] = useState<TriathlonVariant | null>(() => panelForHash(hash))
   useEffect(() => { setActive(panelForHash(hash)) }, [hash])
   const toggle = (id: TriathlonVariant) => () => setActive(current => current === id ? null : id)
-  const childCourse = edition.children.categories[0]
-  return <><SectionNav lang={lang} activeId={active} onSelect={id => setActive(panelForHash(`#${id}`))} items={[["sprint", 'Sprint'], ['olimpijka', ui(lang, 'Olimpijka', 'Olympisch')], ['sztafety', ui(lang, 'Sztafety', 'Staffeln')], ['dzieci', ui(lang, 'Dzieci i młodzież', 'Kinder und Jugendliche')]]} />
-    <Section title={ui(lang, 'Trasa i start', 'Strecke und Start')}><Facts rows={[
-      { label: ui(lang, 'Termin', 'Termin'), value: `${dayName(startSlot('sprint')!.day!, lang)} ${edition.year}` },
+  const rows = (facts: RuleFact[]) => facts.map(fact => ({ label: fact.label[lang], value: fact.value[lang] }))
+  const childCourse = edition.children.categories[0], day = startSlot('sprint')?.day
+  const kidsName = ui(lang, 'Dzieci i młodzież', 'Kinder und Jugendliche')
+  const laps = showDetail('triathlonRoutes') ? triathlonVariants.map(variant => `${variant.name[lang]}: ${routeLaps[variant.id][lang]}`) : []
+  const kidsRoute = edition.resources.dzieci.routeDescription?.[lang]
+  return <><EventHero lang={lang} event={event} />
+    <Section id="zasady" title={ui(lang, 'Zasady', 'Regeln')}><Facts rows={[
+      { label: ui(lang, 'Termin', 'Termin'), value: day ? dayName(day, lang) : <TablePlaceholder lang={lang} /> },
       { label: ui(lang, 'Miejsce startu', 'Startort'), value: edition.resources.triathlon.startPlace?.[lang] || <TablePlaceholder lang={lang} /> },
-    ]} /><p className="edition-prose triathlon-course">{edition.resources.triathlon.routeDescription?.[lang] || <Missing lang={lang} what={ui(lang, 'opis trasy', 'Streckenbeschreibung')} />}</p><p className="first-triathlon-note"><strong>{firstTriathlon.eyebrow[lang]}.</strong> {firstTriathlon.short[lang]} <a href="#sprint" onClick={() => setActive('sprint')}>{ui(lang, 'Szczegóły w części Sprint', 'Details im Abschnitt Sprint')}</a></p></Section>
+      ...rows(triathlonFacts.common),
+    ]} /></Section>
     <Section title="" className="triathlon-options"><div className="variant-accordion">
       {triathlonVariants.map(variant => <VariantPanel lang={lang} id={variant.id} key={variant.id} title={variant.name[lang]} distance={variant.distances.map(distance => distance.value.replaceAll(' ', '\u00a0')).join(' / ')} open={active === variant.id} onToggle={toggle(variant.id)}>
-        <p className="edition-prose">{variant.description[lang]}</p>
-        <dl className="distance-grid">{variant.distances.map(distance => <div key={distance.name.pl}><dt>{distance.name[lang]}</dt><dd>{distance.value}</dd></div>)}</dl>
-        <div className="variant-info"><Slot lang={lang} id={variant.id} /></div>{variant.id === 'sprint' && <FirstTriathlon lang={lang} />}
-        <VariantMaps lang={lang} variant={variant.id} /><VariantPreparation lang={lang} variant={variant.id} />
+        <Facts rows={rows(triathlonFacts[variant.id])} />{variant.id === 'sprint' && <FirstTriathlon lang={lang} />}
       </VariantPanel>)}
       <VariantPanel lang={lang} id="sztafety" title={ui(lang, 'Sztafety', 'Staffeln')} distance={ui(lang, 'Sprint lub olimpijka', 'Sprint oder olympische Distanz')} open={active === 'sztafety'} onToggle={toggle('sztafety')}>
-        <p className="edition-prose">{editionCopy.relay[lang]}</p><Slot lang={lang} id="sztafety" />
-        <div className="resource-grid"><section className="info-panel"><h3>{ui(lang, 'Warianty', 'Varianten')}</h3><Paragraphs lang={lang} items={edition.relay.variants} /></section><section className="info-panel"><h3>{ui(lang, 'Zespół i zgłoszenia', 'Team und Anmeldung')}</h3>{edition.relay.teamComposition ? <p>{edition.relay.teamComposition[lang]}</p> : <Missing lang={lang} />}{edition.relay.rules && <p>{edition.relay.rules[lang]}</p>}</section></div>
-        {triathlonVariants.map(variant => <section className="relay-course" key={variant.id}><h3>{variant.name[lang]}</h3><VariantMaps lang={lang} variant={variant.id} /></section>)}
-        <VariantPreparation lang={lang} variant="sztafety" />
+        <p className="edition-prose">{editionCopy.relay[lang]}</p>
+        <Facts rows={[
+          ...(edition.relay.teamComposition ? [{ label: ui(lang, 'Skład drużyny', 'Teambesetzung'), value: edition.relay.teamComposition[lang] }] : []),
+          ...rows(triathlonFacts.sztafety),
+          ...(edition.relay.rules ? [{ label: ui(lang, 'Zmiany składu', 'Teamänderungen'), value: edition.relay.rules[lang] }] : []),
+        ]} />
       </VariantPanel>
-      <VariantPanel lang={lang} id="dzieci" title={ui(lang, 'Dzieci i młodzież', 'Kinder und Jugendliche')} distance={childCourse ? `${[childCourse.swim, childCourse.bike, childCourse.run].map(value => value.replaceAll(' ', '\u00a0')).join(' / ')}${reviewContent && !confirmations.childrenCategories ? ui(lang, ' · propozycja', ' · Vorschlag') : ''}` : ui(lang, 'Do potwierdzenia', 'Zu bestätigen')} open={active === 'dzieci'} onToggle={toggle('dzieci')}>
-        <p className="edition-prose">{editionCopy.children[lang]}</p><div className="children-table"><table><thead><tr>{[ui(lang, 'Kategoria', 'Altersklasse'), ui(lang, 'Wiek', 'Alter'), ui(lang, 'Roczniki', 'Jahrgänge'), ui(lang, 'Pływanie', 'Schwimmen'), ui(lang, 'Rower', 'Rad'), ui(lang, 'Bieg', 'Laufen'), ui(lang, 'Start', 'Start')].map(title => <th scope="col" key={title}>{title}</th>)}</tr></thead><tbody>{edition.children.categories.length ? edition.children.categories.map(row => <tr key={row.age}><th scope="row">{row.name[lang]}</th><td data-label={ui(lang, 'Wiek', 'Alter')}>{row.age}</td><td data-label={ui(lang, 'Roczniki', 'Jahrgänge')}>{row.birthYears}</td><td data-label={ui(lang, 'Pływanie', 'Schwimmen')}>{row.swim}</td><td data-label={ui(lang, 'Rower', 'Rad')}>{row.bike}</td><td data-label={ui(lang, 'Bieg', 'Laufen')}>{row.run}</td><td data-label={ui(lang, 'Start', 'Start')}>{row.start[lang]}</td></tr>) : <tr><td colSpan={7}><TablePlaceholder lang={lang} /></td></tr>}</tbody></table></div>{edition.children.categories.length > 0 && <p className="children-waves">{childrenWaves[lang]}</p>}<div className="resource-grid"><div><Slot lang={lang} id="dzieci" /></div><section className="info-panel"><h3>{ui(lang, 'Dla rodzica i opiekuna', 'Für Eltern und Begleitpersonen')}</h3>{edition.children.guardianRules ? <p>{edition.children.guardianRules[lang]}</p> : <Missing lang={lang} />}</section></div><Resources lang={lang} event="dzieci" facts /><SignupButton compact lang={lang} event="dzieci" />
+      <VariantPanel lang={lang} id="dzieci" title={kidsName} distance={childCourse ? `${[childCourse.swim, childCourse.bike, childCourse.run].map(value => value.replaceAll(' ', '\u00a0')).join(' / ')}${reviewContent && !confirmations.childrenCategories ? ui(lang, ' · propozycja', ' · Vorschlag') : ''}` : ui(lang, 'Do potwierdzenia', 'Zu bestätigen')} open={active === 'dzieci'} onToggle={toggle('dzieci')}>
+        <div className="children-table"><table><thead><tr>{[ui(lang, 'Kategoria', 'Altersklasse'), ui(lang, 'Wiek', 'Alter'), ui(lang, 'Roczniki', 'Jahrgänge'), ui(lang, 'Pływanie', 'Schwimmen'), ui(lang, 'Rower', 'Rad'), ui(lang, 'Bieg', 'Laufen'), ui(lang, 'Start', 'Start')].map(title => <th scope="col" key={title}>{title}</th>)}</tr></thead><tbody>{edition.children.categories.length ? edition.children.categories.map(row => <tr key={row.age}><th scope="row">{row.name[lang]}</th><td data-label={ui(lang, 'Wiek', 'Alter')}>{row.age}</td><td data-label={ui(lang, 'Roczniki', 'Jahrgänge')}>{row.birthYears}</td><td data-label={ui(lang, 'Pływanie', 'Schwimmen')}>{row.swim}</td><td data-label={ui(lang, 'Rower', 'Rad')}>{row.bike}</td><td data-label={ui(lang, 'Bieg', 'Laufen')}>{row.run}</td><td data-label={ui(lang, 'Start', 'Start')}>{row.start[lang]}</td></tr>) : <tr><td colSpan={7}><TablePlaceholder lang={lang} /></td></tr>}</tbody></table></div>
+        {edition.children.categories.length > 0 && <p className="children-waves">{childrenWaves[lang]}</p>}
+        <Facts rows={[...rows(triathlonFacts.dzieci), ...(edition.children.guardianRules ? [{ label: ui(lang, 'Rodzic i opiekun', 'Eltern und Begleitung'), value: edition.children.guardianRules[lang] }] : [])]} />
       </VariantPanel>
     </div></Section>
+    <EventRoute lang={lang} event="triathlon" distances={[
+      ...triathlonVariants.map(variant => ({ name: variant.name[lang], maps: edition.resources.triathlon.maps.filter(map => map.variant === variant.id) })),
+      { name: kidsName, maps: edition.resources.dzieci.maps },
+    ]} notes={[edition.resources.triathlon.routeDescription?.[lang], ...laps, kidsRoute && `${kidsName}: ${kidsRoute}`]} />
+    <EventPackage lang={lang} event="triathlon" groups={[{ label: ui(lang, 'Sprint, olimpijka i sztafety', 'Sprint, olympische Distanz und Staffeln'), event: 'triathlon' }, { label: kidsName, event: 'dzieci' }]} />
+    <EventLinks lang={lang} events={['triathlon', 'dzieci']} filters={['triathlon-lipiany', 'dzieci']} />
   </>
 }
 // Harmonogram weekendu: sobota po lewej, niedziela po prawej (na telefonie pod sobą).

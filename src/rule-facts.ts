@@ -118,3 +118,29 @@ export const ruleFacts: Record<string, RuleFact[]> = {
     { label: label.classification, value: t('bez pomiaru czasu i klasyfikacji miejsc; medal dla każdego, kto ukończy bieg', 'ohne Zeitmessung und Platzierung; Medaille für alle im Ziel') },
   ],
 }
+
+// Strona triathlonu: zasady wspólne dla Sprintu, olimpijki i sztafet są raz, nad wariantami;
+// w każdym wariancie zostaje tylko to, czym się różni (limity, warunki, klasyfikacja, miejsca, opłaty).
+const commonLabels = [label.deadline, label.refund, label.noSwim, label.onSite].map(item => item.pl)
+const own = (facts: RuleFact[]) => facts.filter(fact => !commonLabels.includes(fact.label.pl))
+// Sztafety: dwa regulaminy w jednej tabeli; inne wartości jako „Sprint — …; olimpijka — …”.
+const relayPair = (sprint: RuleFact[], olympic: RuleFact[]): RuleFact[] => own(sprint).map(fact => {
+  const other = own(olympic).find(item => item.label.pl === fact.label.pl)
+  return !other || other.value.pl === fact.value.pl ? fact : { label: fact.label, value: t(`Sprint — ${fact.value.pl}; olimpijka — ${other.value.pl}`, `Sprint — ${fact.value.de}; olympische Distanz — ${other.value.de}`) }
+})
+export const triathlonFacts = {
+  common: [
+    { label: label.deadline, value: triathlonDeadline },
+    { label: label.refund, value: triathlonRefund },
+    { label: label.noSwim, value: t(
+      'jeśli pływanie nie będzie bezpieczne, organizator może zastąpić je biegiem przed etapem rowerowym: w Sprincie ok. 2,5 km (1 pętla), w olimpijce ok. 5 km (2 pętle po ok. 2,5 km); końcowy bieg bez zmian, a w sztafecie bieg zastępczy pokonuje osoba zgłoszona do pływania',
+      'wenn das Schwimmen nicht sicher möglich ist, kann der Veranstalter es durch einen Lauf vor der Radstrecke ersetzen: im Sprint ca. 2,5 km (1 Runde), auf der olympischen Distanz ca. 5 km (2 Runden à ca. 2,5 km); der abschließende Lauf bleibt gleich, in der Staffel läuft die für das Schwimmen gemeldete Person',
+    ) },
+    onSite,
+  ] as RuleFact[],
+  sprint: own(ruleFacts.sprint),
+  olimpijka: own(ruleFacts.olimpijka),
+  sztafety: [...relayPair(ruleFacts['sztafeta-sprint'], ruleFacts['sztafeta-olimpijska']), { label: label.refund, value: t('w sztafecie olimpijskiej opłaty nie można przenieść na inną drużynę', 'in der olympischen Staffel kann die Gebühr nicht auf ein anderes Team übertragen werden') }] as RuleFact[],
+  // Wiek i roczniki są w tabeli kategorii, zgoda opiekuna w wierszu dla rodzica — bez powtarzania warunków udziału.
+  dzieci: ruleFacts.dzieci.filter(fact => fact.label.pl !== label.entry.pl),
+}
