@@ -83,7 +83,7 @@ export function Header({ lang, slug }: { lang: Locale; slug: string }) {
   // „Zawody” nie ma własnej strony: rozwija listę stron zawodów i regulaminów (przegląd wszystkich zawodów jest na stronie głównej).
   const section = slug.split('/')[0]
   const items = [...menu2027.map(item => ({ slug: item.slug, label: item.label[lang] })), { slug: 'dla-partnerow', label: partnerOffer.menu[lang] }]
-  const eventItems = [...events2027.filter(event => event.id !== 'dzieci').map(event => ({ label: event.name[lang], to: eventPath(event, lang) })), { label: kidsRuns.name[lang], to: path(lang, kidsRuns.slug) }, { label: t.rules, to: path(lang, 'zawody/regulaminy') }]
+  const eventItems = [...events2027.filter(event => event.id !== 'dzieci').map(event => ({ label: event.name[lang], to: eventPath(event, lang) })), { label: kidsRuns.name[lang], to: path(lang, kidsRuns.slug) }]
   useEffect(() => { setMobile(false); setOpenEvents(false) }, [location.pathname])
   useEffect(() => {
     if (mobile) { dialog.current?.showModal(); document.body.style.overflow = 'hidden' }
