@@ -8,7 +8,7 @@ import { Icon, PageIntro, PageMeta, PartnerGroups, SignupJump } from './componen
 import { srcSet } from './images'
 import { localUrl } from './urls'
 import { archivedSitePlan, arrivalLater, childrenWaves, reviewContent, routeLaps, ruleDocuments, showDetail } from './details'
-import type { RouteMap, RuleDocument } from './details'
+import type { RouteMap, RuleDocument, RuleEvent } from './details'
 import { RuleDocumentArticle, RulesDirectory } from './rules'
 import { firstTriathlon, kidsRuns } from './kids-runs'
 import { photoCredit } from './partner-offer'
@@ -75,7 +75,7 @@ export function SignupLink({ lang, url, label, compact = false, open = true, eve
   if (url && !open) return <a className="button event-signup event-signup--soon" href={url} data-zawody={event} data-dystans={variant} title={ui(lang, 'Strona zawodów w Foxterze', 'Wettkampfseite bei Foxter')}>{soon}<Icon name="external" /></a>
   if (url) return <a className="button event-signup" href={url} data-zawody={event} data-dystans={variant}>{title}<Icon name="external" /></a>
   if (compact) return <p className="signup-placeholder">{title}: {soon}</p>
-  return <div className="signup-state"><button className="button event-signup" type="button" disabled>{soon}</button>{reviewContent && <Missing lang={lang} what={ui(lang, `link do zapisów (${title})`, `Anmeldelink (${title})`)} />}</div>
+  return <div className="signup-state"><button className="button event-signup" type="button" data-zawody={event} disabled>{soon}</button>{reviewContent && <Missing lang={lang} what={ui(lang, `link do zapisów (${title})`, `Anmeldelink (${title})`)} />}</div>
 }
 export function SignupButton({ lang, event, variant, label, compact = false }: Props & { event: EventId; variant?: string; label?: string; compact?: boolean }) {
   return <SignupLink lang={lang} url={signupUrl(event, variant)} label={label} compact={compact} open={registrationOpen(event)} event={event} variant={variant} />
@@ -150,13 +150,6 @@ function NewsSection({ lang }: Props) {
   return <section className="section news-section"><div className="shell"><header className="section-heading"><p className="eyebrow">{ui(lang, 'Nowości 2027', 'Neu 2027')}</p><h2>{ui(lang, 'Dla debiutantów i najmłodszych', 'Für Einsteiger und die Jüngsten')}</h2></header><NewsCards lang={lang} /></div></section>
 }
 function dayName(date: string, lang: Locale) { return edition.days.find(day => day.date === date)?.name[lang] || new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'de-DE', { dateStyle: 'long' }).format(new Date(`${date}T12:00:00`)) }
-export function Schedule({ lang, rows }: Props & { rows: ScheduleItem[] }) {
-  const days = [...new Set(rows.map(row => row.day))]
-  if (days.length > 1) return <div className="schedule-groups">{days.map(day => <section key={day || 'other'}><h3>{day ? dayName(day, lang) : ui(lang, 'Pozostałe punkty', 'Weitere Programmpunkte')}</h3><Schedule lang={lang} rows={rows.filter(row => row.day === day)} /></section>)}</div>
-  const startMinutes = (row: ScheduleItem) => { const match = row.time?.match(/(\d{1,2}):(\d{2})/); return match ? Number(match[1]) * 60 + Number(match[2]) : Infinity }
-  const sorted = [...rows].sort((a, b) => startMinutes(a) - startMinutes(b))
-  return <div className="schedule-table schedule-list"><table><thead><tr><th scope="col">{ui(lang, 'Godzina', 'Uhrzeit')}</th><th scope="col">{ui(lang, 'Wydarzenie', 'Programmpunkt')}</th><th scope="col">{ui(lang, 'Miejsce', 'Ort')}</th></tr></thead><tbody>{sorted.length ? sorted.map(row => <tr key={row.id} className={highlightedStarts.includes(row.id) ? 'schedule-row--start' : undefined}><td className="schedule-time">{row.time?.replace('od ', lang === 'de' ? 'ab ' : 'od ').replace('do ', lang === 'de' ? 'bis ' : 'do ') || <TablePlaceholder lang={lang} />}</td><td className="schedule-name">{row.name[lang]}</td><td className="schedule-place">{row.place?.[lang] || <TablePlaceholder lang={lang} />}</td></tr>) : <tr><td><TablePlaceholder lang={lang} /></td></tr>}</tbody></table></div>
-}
 function MapGallery({ lang, maps }: Props & { maps: RouteMap[] }) {
   if (!maps.length) return <p><Missing lang={lang} what={ui(lang, 'mapy trasy', 'Streckenkarten')} /></p>
   return <div className={`route-map-grid${maps.length === 1 ? ' route-map-grid--single' : ''}`}>{maps.map(map => <RouteFigure lang={lang} name={map.name[lang]} map={map} key={map.id} />)}</div>
@@ -174,7 +167,7 @@ export function Event2027Page({ lang, event }: Props & { event: Event2027 }) {
 }
 // Wspólny schemat stron zawodów (wybrany 20.12.2026; bieg, Open Water i triathlon):
 // zdjęcie z zapisem → Zasady → Trasa (mapa albo pusta mapa) → Pakiet startowy → na dole regulamin i harmonogram przefiltrowany na te zawody.
-function EventRules({ lang, rows, facts }: Props & { rows: { label: string; value: ReactNode }[]; facts: RuleFact[] }) {
+function EventRules({ lang, rows, facts = [] }: Props & { rows: { label: string; value: ReactNode }[]; facts?: RuleFact[] }) {
   return <Section id="zasady" title={ui(lang, 'Zasady', 'Regeln')}><Facts rows={[...rows, ...facts.map(fact => ({ label: fact.label[lang], value: fact.value[lang] }))]} /></Section>
 }
 function RoutePlaceholder({ lang }: Props) {
@@ -195,11 +188,16 @@ function EventRoute({ lang, event, distances, notes }: Props & { event: EventId;
 function EventPackage({ lang, event, groups }: Props & { event: EventId; groups?: { label: string; event: EventId }[] }) {
   return <Section id="pakiet" title={ui(lang, 'Pakiet startowy', 'Startpaket')}>{groups ? <Facts rows={groups.map(group => ({ label: group.label, value: edition.resources[group.event].package?.map(item => item[lang]).join(' ') || <TablePlaceholder lang={lang} /> }))} /> : <Paragraphs lang={lang} items={edition.resources[event].package} />}</Section>
 }
-function EventLinks({ lang, events, filters }: Props & { events: EventId[]; filters: ScheduleFilter[] }) {
+// info: ostatni wiersz prowadzi do biura i pakietów (zawody z pakietem w biurze) albo tylko do dojazdu (biegi dzieci).
+function EventLinks({ lang, events, filters, info = 'pakiety' }: Props & { events: RuleEvent[]; filters: ScheduleFilter[]; info?: 'pakiety' | 'dojazd' }) {
   const rows = [
-    ...ruleDocuments.filter(document => (events as string[]).includes(document.event) && document.kind !== 'form').map(document => ({ title: `${ui(lang, 'Regulamin', 'Reglement')}: ${document.name[lang]}`, meta: ui(lang, 'PDF · 2027', 'PDF auf Polnisch · 2027'), link: document.url ? <a className="text-link" href={localUrl(document.url)}>{ui(lang, 'Otwórz regulamin', 'Reglement öffnen')}</a> : <TablePlaceholder lang={lang} /> })),
+    ...ruleDocuments.filter(document => (events as string[]).includes(document.event)).map(document => document.kind === 'form'
+      ? { title: document.name[lang], meta: ui(lang, 'PDF do druku · 1 strona', 'PDF zum Ausdrucken, auf Polnisch · 1 Seite'), link: document.url ? <a className="text-link" href={localUrl(document.url)} download>{ui(lang, 'Pobierz formularz', 'Formular herunterladen')}</a> : <TablePlaceholder lang={lang} /> }
+      : { title: `${ui(lang, 'Regulamin', 'Reglement')}: ${document.name[lang]}`, meta: ui(lang, 'PDF · 2027', 'PDF auf Polnisch · 2027'), link: document.url ? <a className="text-link" href={localUrl(document.url)}>{ui(lang, 'Otwórz regulamin', 'Reglement öffnen')}</a> : <TablePlaceholder lang={lang} /> }),
     ...filters.map(filter => ({ title: `${ui(lang, 'Harmonogram', 'Zeitplan')}: ${scheduleFilters.find(item => item.id === filter)!.label[lang]}`, meta: ui(lang, 'Wszystkie godziny w harmonogramie weekendu', 'Alle Zeiten im Wochenend-Zeitplan'), link: <Link className="text-link" to={schedulePath(lang, filter)}>{ui(lang, 'Zobacz harmonogram', 'Zum Zeitplan')}</Link> })),
-    { title: ui(lang, 'Odbiór pakietów, co zabrać i dojazd', 'Startunterlagen, Ausrüstung und Anreise'), meta: ui(lang, 'Zawodnik i kibic', 'Teilnehmer und Zuschauer'), link: <Link className="text-link" to={`${path(lang, 'informacje')}#pakiety`}>{ui(lang, 'Przejdź', 'Öffnen')}</Link> },
+    info === 'pakiety'
+      ? { title: ui(lang, 'Odbiór pakietów, co zabrać i dojazd', 'Startunterlagen, Ausrüstung und Anreise'), meta: ui(lang, 'Zawodnik i kibic', 'Teilnehmer und Zuschauer'), link: <Link className="text-link" to={`${path(lang, 'informacje')}#pakiety`}>{ui(lang, 'Przejdź', 'Öffnen')}</Link> }
+      : { title: ui(lang, 'Dojazd i parkingi', 'Anreise und Parken'), meta: ui(lang, 'Zawodnik i kibic', 'Teilnehmer und Zuschauer'), link: <Link className="text-link" to={`${path(lang, 'informacje')}#dojazd`}>{ui(lang, 'Przejdź', 'Öffnen')}</Link> },
   ]
   return <Section id="dokumenty" title={ui(lang, 'Regulamin i harmonogram', 'Reglement und Zeitplan')}><div className="document-grid">{rows.map(row => <article className="document-card" key={row.title}><div className="document-card__copy"><h3>{row.title}</h3><div className="document-meta"><span>{row.meta}</span></div></div>{row.link}</article>)}</div></Section>
 }
@@ -290,6 +288,31 @@ function TriathlonPage({ lang, event }: Props & { event: Event2027 }) {
     ]} notes={[edition.resources.triathlon.routeDescription?.[lang], ...laps, kidsRoute && `${kidsName}: ${kidsRoute}`]} />
     <EventPackage lang={lang} event="triathlon" groups={[{ label: ui(lang, 'Sprint, olimpijka i sztafety', 'Sprint, olympische Distanz und Staffeln'), event: 'triathlon' }, { label: kidsName, event: 'dzieci' }]} />
     <EventLinks lang={lang} events={['triathlon', 'dzieci']} filters={['triathlon-lipiany', 'dzieci']} />
+  </>
+}
+// Biegi dzieci (instrukcja A2) na wspólnym schemacie: zdjęcie z zapisem → Zasady → Trasa (bez mapy — ustala ją obsługa
+// na miejscu) → Pakiet startowy → regulamin, zgoda opiekuna i harmonogram dzieci. Treść w kids-runs.ts i rule-facts.ts.
+export function KidsRuns2027({ lang }: Props) {
+  const photo = kidsRuns.photos.boysFinish, start = startSlot('biegi-dzieci')
+  const facts = ruleFacts['biegi-dzieci'] || [], fact = (pl: string) => facts.filter(item => item.label.pl === pl).map(item => ({ label: item.label[lang], value: item.value[lang] }))
+  return <><PageMeta lang={lang} title={kidsRuns.fullName[lang]} description={kidsRuns.description[lang]} />
+    <PageIntro lang={lang} title={kidsRuns.name[lang]} parent={competitionsCrumb(lang)} lead={kidsRuns.description[lang]} image={photo.src} imageAlt={photo.alt[lang]} credit={photoCredit(lang, photo.credit)} tone="biegi-dzieci">
+      <div className="button-row"><SignupLink lang={lang} url={kidsRuns.signupUrl} label={ui(lang, 'Zapisz dziecko', 'Kind anmelden')} event="biegi-dzieci" /></div>{kidsRuns.signupUrl && <FoxterNote lang={lang} />}
+    </PageIntro>
+    <EventRules lang={lang} rows={[
+      { label: ui(lang, 'Start', 'Start'), value: start?.day && start.time ? `${dayName(start.day, lang)}, ${start.time}` : <TablePlaceholder lang={lang} /> },
+      { label: ui(lang, 'Start i meta', 'Start und Ziel'), value: kidsRuns.place[lang] },
+      { label: ui(lang, 'Przebieg', 'Ablauf'), value: kidsRuns.course[lang] },
+      ...fact('Klasyfikacja'), ...fact('Warunki udziału'), ...fact('Limit miejsc'), ...fact('Opłata startowa'), ...fact('Zapisy'),
+      { label: ui(lang, 'Na trasie i na mecie', 'Strecke und Ziel'), value: kidsRuns.onCourse[lang] },
+      { label: ui(lang, 'Strój', 'Kleidung'), value: kidsRuns.outfit[lang] },
+      { label: ui(lang, 'Bezpieczeństwo', 'Sicherheit'), value: kidsRuns.safety[lang] },
+      { label: ui(lang, 'Rezygnacja', 'Rücktritt'), value: <>{kidsRuns.cancel[lang]}: <a href={`mailto:${contact.email}`}>{contact.email}</a></> },
+      { label: ui(lang, 'Triathlon dzieci', 'Kindertriathlon'), value: <>{kidsRuns.sunday[lang]} <Link to={`${path(lang, 'zawody/triathlon-lipiany')}#dzieci`}>{ui(lang, 'Triathlon dzieci i młodzieży', 'Kinder- und Jugendtriathlon')}</Link></> },
+    ]} />
+    <Section id="trasa" title={ui(lang, 'Trasa', 'Strecke')}><p className="edition-prose">{kidsRuns.route[lang]}</p></Section>
+    <Section id="pakiet" title={ui(lang, 'Pakiet startowy', 'Startpaket')}><p className="edition-prose">{kidsRuns.package[lang]}</p></Section>
+    <EventLinks lang={lang} events={['biegi-dzieci']} filters={['dzieci']} info="dojazd" />
   </>
 }
 // Harmonogram weekendu: sobota po lewej, niedziela po prawej (na telefonie pod sobą).

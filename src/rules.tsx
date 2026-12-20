@@ -6,28 +6,19 @@ import { reviewContent, ruleDocuments, rulesBundleUrl } from './details'
 import type { RuleDocument, RuleEvent } from './details'
 import { kidsRuns } from './kids-runs'
 import { localUrl } from './urls'
-import { ruleFacts } from './rule-facts'
 
-type Props = { lang: Locale; event: RuleEvent; variant?: string }
 // Podgląd roboczy pokazuje znacznik braku; zwykły build — neutralny komunikat.
 const pending = (lang: Locale) => <span className="table-placeholder">{reviewContent ? say(lang, 'Do uzupełnienia', 'Wird ergänzt') : say(lang, 'Szczegóły wkrótce', 'Details folgen')}</span>
-function documentsFor(event: RuleEvent, variant?: string) {
-  return ruleDocuments.filter(document => document.event === event && (!variant || document.id === variant))
+function documentsFor(event: RuleEvent) {
+  return ruleDocuments.filter(document => document.event === event)
 }
-function DocumentRows({ lang, documents, heading = 'h4', facts = false }: { lang: Locale; documents: RuleDocument[]; heading?: 'h3' | 'h4'; facts?: boolean }) {
+function DocumentRows({ lang, documents, heading = 'h4' }: { lang: Locale; documents: RuleDocument[]; heading?: 'h3' | 'h4' }) {
   const Heading = heading
   return <div className="document-grid">{documents.map(document => <article className={`document-card document-card--${document.event}`} key={document.id}>
     <div className="document-card__copy"><Heading>{document.name[lang]}</Heading><div className="document-meta">{document.distances && <span>{document.distances}</span>}<span>{document.kind === 'form' ? say(lang, 'PDF do druku · 1 strona', 'PDF zum Ausdrucken, auf Polnisch · 1 Seite') : document.url ? say(lang, 'PDF · 2027', 'PDF auf Polnisch · 2027') : say(lang, 'Projekt 2027', 'Entwurf 2027')}</span></div></div>
     {document.url ? <a className="text-link" href={localUrl(document.url)}>{document.kind === 'form' ? say(lang, 'Pobierz formularz', 'Formular herunterladen') : say(lang, 'Otwórz regulamin', 'Reglement öffnen')}</a> : reviewContent ? <Link className="text-link" to={path(lang, `regulaminy/${document.id}`)}>{say(lang, 'Otwórz projekt', 'Entwurf öffnen')}</Link> : pending(lang)}
-    {facts && document.url && ruleFacts[document.id] && <dl className="detail-list rule-facts">{ruleFacts[document.id].map(fact => <div key={fact.label.pl}><dt>{fact.label[lang]}</dt><dd>{fact.value[lang]}</dd></div>)}</dl>}
   </article>)}</div>
 }
-// facts: pod dokumentem lista najważniejszych ustaleń z regulaminu (rule-facts.ts).
-export function RulesFor({ lang, event, variant, facts = false }: Props & { facts?: boolean }) {
-  const approved = event === 'biegi-dzieci' ? null : edition.resources[event].rules
-  return approved ? <a className="text-link" href={localUrl(approved.url)}>{approved.name[lang]}</a> : <DocumentRows lang={lang} documents={documentsFor(event, variant)} facts={facts} />
-}
-
 export function RuleDocumentArticle({ lang, document }: { lang: Locale; document: RuleDocument }) {
   const row = startSlot(document.startId), data = document.event === 'biegi-dzieci' ? null : edition.resources[document.event]
   const signup = document.event === 'biegi-dzieci' ? kidsRuns.signupUrl : signupUrl(document.event)

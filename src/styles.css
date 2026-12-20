@@ -391,8 +391,9 @@ h4, h5, h6 { font-size: var(--title-sm); }
 .race-card--dzieci { --race-hover: var(--purple-light); }
 .race-card a.event-signup { color: var(--race-ink); background: var(--race-color); }
 .race-card a.event-signup:hover, .race-card a.event-signup:focus-visible { color: var(--race-ink); background: var(--race-hover); }
-a.event-signup[data-zawody="dzieci"] { color: var(--ink); background: var(--purple); }
-a.event-signup[data-zawody="dzieci"]:hover, a.event-signup[data-zawody="dzieci"]:focus-visible { color: var(--ink); background: var(--purple-light); }
+a.event-signup:is([data-zawody="dzieci"], [data-zawody="biegi-dzieci"]) { color: var(--ink); background: var(--purple); }
+a.event-signup:is([data-zawody="dzieci"], [data-zawody="biegi-dzieci"]):is(:hover, :focus-visible) { color: var(--ink); background: var(--purple-light); }
+.subpage .signup-state .button:disabled:is([data-zawody="dzieci"], [data-zawody="biegi-dzieci"]) { color: #3f2d6e; background: #ebe4fb; border-color: #d3c5f4; }
 .edition-prose { max-width: 76ch; line-height: var(--line-body); margin-block: 20px; color: var(--muted); }
 .weekend-overview { background: var(--white); padding-block: 40px; }
 .weekend-overview__heading { margin-bottom: 24px; }
@@ -730,7 +731,6 @@ a.event-signup[data-zawody="dzieci"]:hover, a.event-signup[data-zawody="dzieci"]
 .subpage .distance-option:last-child { padding-bottom: 0; border-bottom: 0; }
 .subpage .distance-option > p { margin-bottom: 20px; }
 .subpage .distance-option .signup-placeholder { margin-top: 20px; }
-.subpage .location-line { font-size: 16px; color: var(--muted); margin-top: 16px; }
 .subpage .program-day { padding-block: 40px; margin: 0; border: 0; border-radius: 0; background: transparent; }
 .subpage .schedule-groups { display: grid; grid-template-columns: 1fr; gap: 32px; }
 .subpage .schedule-list { overflow: visible; margin: 0; }
@@ -927,13 +927,6 @@ a.event-signup[data-zawody="dzieci"]:hover, a.event-signup[data-zawody="dzieci"]
   .subpage .partner-current .text-link { font-size: 18px; }
 }
 
-/* Najważniejsze ustalenia z regulaminu pod dokumentem (rule-facts.ts). */
-.subpage .document-card .rule-facts { grid-column: 1 / -1; margin: 0; }
-.subpage .rule-facts > div { grid-template-columns: minmax(0, 10.5rem) minmax(0, 1fr); padding-block: 10px; }
-.subpage .rule-facts dt, .subpage .rule-facts dd { font-size: 15px; line-height: 1.45; }
-@media (max-width: 767px) {
-  .subpage .rule-facts > div { grid-template-columns: 1fr; gap: 2px; }
-}
 
 /* Niedzielny harmonogram: wyróżnione starty dzieci, olimpijki i dystansu 4:18:4. */
 .subpage .schedule-list tr.schedule-row--start td { background: rgba(253, 184, 19, .14); }
@@ -970,11 +963,6 @@ a.event-signup[data-zawody="dzieci"]:hover, a.event-signup[data-zawody="dzieci"]
 
 /* Nowości 2027: „Mój pierwszy triathlon” (A1), biegi dzieci (A2),
    informacja o Foxterze i strony prawne. */
-.check-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.check-list li { display: grid; grid-template-columns: 22px minmax(0,1fr); gap: 10px; align-items: start; }
-.check-list .icon { width: 22px; height: 22px; margin-top: 2px; color: var(--green); stroke-width: 2.2; }
-.check-list--light { max-width: 72ch; margin-bottom: 24px; }
-.subpage .check-list li { font-size: 17px; }
 
 .first-triathlon-panel { position: relative; display: grid; grid-template-columns: minmax(0,1fr) min(46%,400px); gap: 32px; align-items: center; margin: 32px 0; padding: 36px 40px 45px; overflow: hidden; border-radius: 6px; color: #fff; background: var(--navy); }
 .first-triathlon-panel > .discipline-stripe { position: absolute; left: 0; right: 0; bottom: 0; }
@@ -1011,27 +999,7 @@ a.event-signup[data-zawody="dzieci"]:hover, a.event-signup[data-zawody="dzieci"]
 .form-note a { color: var(--blue); }
 
 
-.subpage .kids-highlight { padding-block: 0 40px; }
-.kids-highlight__box { position: relative; padding: 32px 40px 45px; overflow: hidden; border-radius: 6px; color: #fff; background: var(--navy); }
-.kids-highlight__box > .discipline-stripe { position: absolute; left: 0; right: 0; bottom: 0; }
-.subpage .kids-highlight__box > p { max-width: 60ch; color: #d7e1e7; font-size: 19px; }
-.subpage .kids-highlight__box > p:first-child { margin-bottom: 8px; color: #fff; font-size: 28px; font-weight: 700; font-style: italic; line-height: 1.25; }
-.kids-highlight__box .kids-actions { margin-top: 24px; }
-.kids-highlight__box .button--outline { color: #fff; border-color: #ffffff70; }
-.kids-highlight__box .button--outline:hover { color: var(--ink); background: #fff; }
-.subpage .kids-highlight__box .missing { color: #c9d3da; }
-.kids-highlight__box :focus-visible { outline-color: #fff; }
-.kids-actions { align-items: center; }
-.kids-actions .button .icon { width: 20px; height: 20px; }
-.subpage .section-body > .kids-actions { margin-top: 28px; }
-.subpage .kids-route { padding-left: 16px; border-left: 4px solid var(--purple); color: var(--ink); font-size: 20px; font-weight: 600; }
-.kids-list { display: grid; gap: 10px; max-width: 72ch; margin: 0; padding-left: 1.1em; }
-.subpage .kids-list li { font-size: 17px; }
-.subpage .kids-contact { margin: 24px 0; }
-.subpage .kids-contact a { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); }
-.subpage .page-intro--biegi-dzieci .discipline-stripe span, .kids-highlight__box > .discipline-stripe span, .kids-feature .discipline-stripe span { background: var(--purple); }
-.subpage .kids-feature .partner-copy .partner-highlight { border-left-color: var(--purple); }
-.subpage .kids-highlight .signup-state .button:disabled { color: #3f2d6e; background: #ebe4fb; border-color: #d3c5f4; }
+.subpage .page-intro--biegi-dzieci .discipline-stripe span { background: var(--purple); }
 
 .rules-bundle { margin: 0 0 24px; }
 .subpage .rules-bundle .text-link { min-height: 44px; font-size: 18px; }
@@ -1054,12 +1022,6 @@ a.event-signup[data-zawody="dzieci"]:hover, a.event-signup[data-zawody="dzieci"]
   .subpage .first-triathlon-panel h3 { font-size: 27px; }
   .subpage .first-triathlon-panel p { font-size: 17px; }
   .subpage .first-triathlon-panel .first-triathlon-panel__call { font-size: 20px; }
-  .kids-highlight__box { margin-inline: calc(var(--gutter) * -1); padding: 26px var(--gutter) 37px; border-radius: 0; }
-  .subpage .kids-highlight__box > p { font-size: 17px; }
-  .subpage .kids-highlight__box > p:first-child { font-size: 23px; }
-  .kids-actions { display: grid; justify-items: stretch; }
-  .kids-actions .button, .kids-actions .signup-state, .kids-actions .signup-state .button { width: 100%; }
-  .subpage .kids-route { font-size: 18px; }
   .subpage .legal-section .section-heading h2 { font-size: 22px; }
   .subpage .legal-body p, .subpage .legal-body li { font-size: 16px; }
 }
